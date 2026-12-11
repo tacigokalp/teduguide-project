@@ -28,6 +28,8 @@ export default {
         orange: '#f59e0b',
         purple: '#a78bfa',
         cyan: '#06b6d4',
+        line: 'rgb(255 255 255 / 0.07)', // card borders (prototype C.border)
+        lineHi: 'rgb(255 255 255 / 0.13)',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],

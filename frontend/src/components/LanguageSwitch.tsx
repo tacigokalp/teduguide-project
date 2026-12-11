@@ -11,7 +11,7 @@ export function LanguageSwitch() {
       type="button"
       onClick={() => void i18n.changeLanguage(other)}
       aria-label={`${t('language.switchLabel')}: ${t(`language.${other}`)}`}
-      className="min-h-touch min-w-touch rounded-full bg-card px-4 font-mono text-sm text-text2
+      className="flex h-11 min-w-touch shrink-0 items-center justify-center rounded-xl border border-line bg-card px-3 font-mono text-xs font-semibold text-text2
                  hover:bg-cardHi focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
     >
       {other.toUpperCase()}

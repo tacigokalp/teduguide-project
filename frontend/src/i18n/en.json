@@ -18,7 +18,26 @@
     "quickNav": "Quick actions",
     "youAre": "Your position: floor {{floor}}",
     "noPosition": "Position not set yet",
-    "stepFreeOn": "step-free mode on"
+    "stepFreeOn": "step-free mode on",
+    "quickSub": {
+      "map": "D Block · 7 floors",
+      "on": "On",
+      "off": "Off",
+      "settings": "Voice, language, privacy"
+    },
+    "askHint": "Ask in plain words:",
+    "askExample": "Where is D232?",
+    "recent": "Recent searches",
+    "nearby": "Nearby",
+    "nearest": "Nearest {{what}}",
+    "nearbyNone": "Nothing like that in this building.",
+    "nearbyKinds": {
+      "wc": "Restroom",
+      "cafe": "Café",
+      "library": "Library",
+      "study": "Study space",
+      "prayer": "Prayer room"
+    }
   },
   "language": {
     "switchLabel": "Change language",
@@ -33,7 +52,8 @@
     "go": "Go",
     "home": "Go to the home screen",
     "navigateTo": "Navigate to {{place}}",
-    "blockFloor": "Block {{block}} · floor {{floor}}"
+    "blockFloor": "Block {{block}} · floor {{floor}}",
+    "block": "{{block}} Block"
   },
   "types": {
     "classroom": "Classroom",
@@ -84,7 +104,18 @@
     "noResultsHint": "Try a room code like D232, a person's surname, or a place like “library”.",
     "people": "People",
     "places_one": "{{count}} place",
-    "places_other": "{{count}} places"
+    "places_other": "{{count}} places",
+    "bestMatch": "BEST MATCH",
+    "startRoute": "Start route",
+    "filterLabel": "Filter results",
+    "filters": {
+      "all": "All",
+      "rooms": "Rooms",
+      "offices": "Offices",
+      "people": "People",
+      "facilities": "Facilities"
+    },
+    "suggestions": "Suggestions"
   },
   "voice": {
     "notHeard": "Sorry, I did not hear anything.",
@@ -96,13 +127,17 @@
     "stepFree": "Step-free access",
     "occupants": "Who works here",
     "hours": "Opening hours",
-    "showOnMap": "Show on the map"
+    "showOnMap": "Show on the map",
+    "location": "Location",
+    "access": "Access"
   },
   "person": {
     "title": "Person",
     "noRoom": "Room not known",
     "navigateToOffice": "Navigate to the office",
-    "roomUnknown": "This office is not on our maps yet."
+    "roomUnknown": "This office is not on our maps yet.",
+    "profile": "Staff profile",
+    "office": "Office"
   },
   "map": {
     "title": "{{block}} Block map",
@@ -112,7 +147,24 @@
     "notAligned": "Floor not aligned yet",
     "floors": "Floors",
     "floorN": "Floor {{floor}}",
-    "tapHint": "Tap a blue circle to see the room and get a route."
+    "tapHint": "Tap a room name to see it and get a route. Drag to move along the building.",
+    "eyebrow": "TED University",
+    "locate": "Show me on the map",
+    "roomLabels": "Show room names",
+    "viewing": "Viewing",
+    "youShort": "YOU",
+    "fl": "FL",
+    "no3d": "3D is not available on this device. Switch to 2D.",
+    "viewLabel": "Map view",
+    "onThisFloor": "On floor {{floor}}",
+    "filterRooms": "Enter the name of the room",
+    "views": {
+      "simple": "Map",
+      "3d": "3D"
+    },
+    "startLabel": "{{code}} → START",
+    "recentre": "Re-centre",
+    "compass": "Show which way I am facing"
   },
   "position": {
     "title": "Where are you?",
@@ -152,12 +204,41 @@
     "voiceOff": "Voice off",
     "end": "End",
     "simulate": "Demo: simulate the walk",
-    "steps": "All steps"
+    "steps": "All steps",
+    "navigatingTo": "Navigating to",
+    "then": "Then:",
+    "minutes": "{{min}} min",
+    "arrival": "arrival time",
+    "distance": "distance",
+    "fl": "fl",
+    "accuracy": "accuracy",
+    "manual": "manual",
+    "destination": "Destination",
+    "tl": {
+      "start": "Start",
+      "end": "End",
+      "corridor": "corridor",
+      "stairs": "stairs",
+      "lift": "lift",
+      "label": "Route overview"
+    },
+    "optFast": "Fastest",
+    "optFree": "Step-free",
+    "optNone": "no route",
+    "options": "Route options",
+    "share": "Share route",
+    "shareText": "My route to {{place}} in TEDU Guide",
+    "linkCopied": "Link copied"
   },
   "arrived": {
     "title": "You have arrived",
     "spoken": "You have arrived at {{place}}",
-    "newSearch": "New search"
+    "newSearch": "New search",
+    "side": {
+      "left": "{{place}} is on your left",
+      "right": "{{place}} is on your right",
+      "ahead": "{{place}} is straight ahead"
+    }
   },
   "consent": {
     "title": "Before you start",
@@ -188,7 +269,9 @@
     "privacy": "Privacy",
     "consentGranted": "Position allowed (map, QR code, WiFi in the Android app).",
     "consentManual": "Manual position only.",
-    "changeConsent": "Change privacy choice"
+    "changeConsent": "Change privacy choice",
+    "map3dHint": "Show floors in 3D when the device supports it. Drag to turn, pinch to zoom.",
+    "mapView": "Map view"
   },
   "admin": {
     "title": "Admin",
@@ -222,5 +305,16 @@
       "model": "WiFi",
       "audit": "Log"
     }
+  },
+  "menu": {
+    "label": "Main menu",
+    "home": "Home",
+    "map": "Map",
+    "navigate": "Navigate",
+    "search": "Search"
+  },
+  "floors": {
+    "ground": "Ground floor",
+    "n": "Floor {{n}}"
   }
 }

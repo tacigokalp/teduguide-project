@@ -20,7 +20,7 @@ export function ConsentScreen() {
   };
 
   return (
-    <Screen title={t('consent.title')} back={false}>
+    <Screen title={t('consent.title')} back={false} menu={false}>
       <Card className="space-y-3">
         <p>{t('consent.intro')}</p>
         <ul className="list-disc space-y-2 pl-5">
