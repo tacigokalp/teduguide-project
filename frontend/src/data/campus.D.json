@@ -1,0 +1,2716 @@
+{
+ "_generated_by": "tools/build_web_data.py",
+ "_status": "MEASURED on campus 02.12.2026 (S-04): metersPerPt 0.054 from the D0/D2 gallery (54 m, counted tiles), checked on two floors. Floor -1 measured 0.070 m/pt, so its s = 0.070/0.054 (scaled around its own centre). Crosswise scale not measured separately (PDF may be slightly stretched across); floors -2, -1, 4 still not aligned with the shafts. Compass: plan left = 316 deg (NW), plan top ~ 46 deg (NE). Previous estimate (0.065) kept in calibration.legacy-0.065.json.",
+ "building": {
+  "code": "D",
+  "name": "D Block"
+ },
+ "metersPerPt": 0.054,
+ "floors": [
+  {
+   "floor": -2,
+   "label": "-2",
+   "imageUrl": "/floorplans/D/-2.webp",
+   "bounds": [
+    [
+     4.03,
+     11.88
+    ],
+    [
+     25.41,
+     92.07
+    ]
+   ],
+   "aligned": false
+  },
+  {
+   "floor": -1,
+   "label": "-1",
+   "imageUrl": "/floorplans/D/-1.webp",
+   "bounds": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     28.63,
+     103.95
+    ]
+   ],
+   "aligned": false
+  },
+  {
+   "floor": 0,
+   "label": "G",
+   "imageUrl": "/floorplans/D/0.webp",
+   "bounds": [
+    [
+     2.85,
+     1.5
+    ],
+    [
+     33.68,
+     93.7
+    ]
+   ],
+   "aligned": true
+  },
+  {
+   "floor": 1,
+   "label": "1",
+   "imageUrl": "/floorplans/D/1.webp",
+   "bounds": [
+    [
+     2.35,
+     7.18
+    ],
+    [
+     26.49,
+     95.63
+    ]
+   ],
+   "aligned": true
+  },
+  {
+   "floor": 2,
+   "label": "2",
+   "imageUrl": "/floorplans/D/2.webp",
+   "bounds": [
+    [
+     2.35,
+     7.24
+    ],
+    [
+     26.54,
+     95.63
+    ]
+   ],
+   "aligned": true
+  },
+  {
+   "floor": 3,
+   "label": "3",
+   "imageUrl": "/floorplans/D/3.webp",
+   "bounds": [
+    [
+     1.21,
+     7.38
+    ],
+    [
+     26.42,
+     86.35
+    ]
+   ],
+   "aligned": true
+  },
+  {
+   "floor": 4,
+   "label": "4",
+   "imageUrl": "/floorplans/D/4.webp",
+   "bounds": [
+    [
+     2.35,
+     7.56
+    ],
+    [
+     24.6,
+     95.04
+    ]
+   ],
+   "aligned": false
+  }
+ ],
+ "locations": [
+  {
+   "locationId": 1,
+   "code": "D-2-1",
+   "hasOfficialCode": false,
+   "marker": "1",
+   "name": "Learining Engineering Laboratory",
+   "nameTr": "Öğrenme Mühendisliği Laboratuvarı",
+   "type": "lab",
+   "building": "D",
+   "floor": -2,
+   "x": 34.51,
+   "y": 23.72,
+   "anchors": [
+    [
+     34.51,
+     23.72
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 2,
+   "code": "D-2-2",
+   "hasOfficialCode": false,
+   "marker": "2",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": -2,
+   "x": 36.71,
+   "y": 23.72,
+   "anchors": [
+    [
+     36.71,
+     23.72
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 3,
+   "code": "D-2-3",
+   "hasOfficialCode": false,
+   "marker": "3",
+   "name": "Depo",
+   "nameTr": "Depo",
+   "type": "storage",
+   "building": "D",
+   "floor": -2,
+   "x": 38.79,
+   "y": 23.72,
+   "anchors": [
+    [
+     38.79,
+     23.72
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 4,
+   "code": "D-2-4",
+   "hasOfficialCode": false,
+   "marker": "4",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": -2,
+   "x": 43.2,
+   "y": 18.84,
+   "anchors": [
+    [
+     43.2,
+     18.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 5,
+   "code": "D-2-5",
+   "hasOfficialCode": false,
+   "marker": "5",
+   "name": "Reserve Area",
+   "nameTr": "Rezerv Alanı",
+   "type": "reserved",
+   "building": "D",
+   "floor": -2,
+   "x": 45.38,
+   "y": 18.84,
+   "anchors": [
+    [
+     45.38,
+     18.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 6,
+   "code": "D-2-6",
+   "hasOfficialCode": false,
+   "marker": "6",
+   "name": "Reserve Area",
+   "nameTr": "Rezerv Alanı",
+   "type": "reserved",
+   "building": "D",
+   "floor": -2,
+   "x": 61.81,
+   "y": 18.84,
+   "anchors": [
+    [
+     61.81,
+     18.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 7,
+   "code": "D-2-7",
+   "hasOfficialCode": false,
+   "marker": "7",
+   "name": "Depo",
+   "nameTr": "Depo",
+   "type": "storage",
+   "building": "D",
+   "floor": -2,
+   "x": 63.88,
+   "y": 13.48,
+   "anchors": [
+    [
+     63.88,
+     13.48
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 8,
+   "code": "D-2-8",
+   "hasOfficialCode": false,
+   "marker": "8",
+   "name": "Woman Prayer Room",
+   "nameTr": "Kadın İbadethane",
+   "type": "prayer",
+   "building": "D",
+   "floor": -2,
+   "x": 71.32,
+   "y": 15.13,
+   "anchors": [
+    [
+     71.32,
+     15.13
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 9,
+   "code": "D-2-9",
+   "hasOfficialCode": false,
+   "marker": "9",
+   "name": "Man Prayer Room",
+   "nameTr": "Erkek İbadethane",
+   "type": "prayer",
+   "building": "D",
+   "floor": -2,
+   "x": 76.76,
+   "y": 15.13,
+   "anchors": [
+    [
+     76.76,
+     15.13
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 10,
+   "code": "D-2-10",
+   "hasOfficialCode": false,
+   "marker": "10",
+   "name": "Depo",
+   "nameTr": "Depo",
+   "type": "storage",
+   "building": "D",
+   "floor": -2,
+   "x": 89.91,
+   "y": 9.15,
+   "anchors": [
+    [
+     89.91,
+     9.15
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 11,
+   "code": "CB204",
+   "hasOfficialCode": true,
+   "marker": "11",
+   "name": "Atelier Number CB204",
+   "nameTr": "CB204 Numaralı Atölye",
+   "type": "studio",
+   "building": "D",
+   "floor": -2,
+   "x": 89.91,
+   "y": 6.83,
+   "anchors": [
+    [
+     89.91,
+     6.83
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 12,
+   "code": "D-1-1",
+   "hasOfficialCode": false,
+   "marker": "1",
+   "name": "Fluid Mechanics Laboratory",
+   "nameTr": "Akışkanlar Mekaniği Laboratuvarı",
+   "type": "lab",
+   "building": "D",
+   "floor": -1,
+   "x": 29.33,
+   "y": 26.51,
+   "anchors": [
+    [
+     29.33,
+     26.51
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 13,
+   "code": "D-1-2",
+   "hasOfficialCode": false,
+   "marker": "2",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": -1,
+   "x": 32.18,
+   "y": 26.51,
+   "anchors": [
+    [
+     32.18,
+     26.51
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 14,
+   "code": "D-1-3",
+   "hasOfficialCode": false,
+   "marker": "3",
+   "name": "Man Restroom",
+   "nameTr": "Erkek Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": -1,
+   "x": 34.88,
+   "y": 26.51,
+   "anchors": [
+    [
+     34.88,
+     26.51
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 15,
+   "code": "D-1-4",
+   "hasOfficialCode": false,
+   "marker": "4",
+   "name": "Woman Restroom",
+   "nameTr": "Kadın Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": -1,
+   "x": 40.6,
+   "y": 26.51,
+   "anchors": [
+    [
+     40.6,
+     26.51
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 16,
+   "code": "D-1-5",
+   "hasOfficialCode": false,
+   "marker": "5",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": -1,
+   "x": 40.6,
+   "y": 20.18,
+   "anchors": [
+    [
+     40.6,
+     20.18
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 17,
+   "code": "D-1-6",
+   "hasOfficialCode": false,
+   "marker": "6",
+   "name": "Transportation Services Office",
+   "nameTr": "Ulaşım Hizmetleri Ofisi",
+   "type": "office",
+   "building": "D",
+   "floor": -1,
+   "x": 43.42,
+   "y": 20.18,
+   "anchors": [
+    [
+     43.42,
+     20.18
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 18,
+   "code": "D-1-7",
+   "hasOfficialCode": false,
+   "marker": "7",
+   "name": "Technical Services Office",
+   "nameTr": "Teknik Hizmetler Ofisi",
+   "type": "office",
+   "building": "D",
+   "floor": -1,
+   "x": 47.69,
+   "y": 20.18,
+   "anchors": [
+    [
+     47.69,
+     20.18
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 19,
+   "code": "DB014",
+   "hasOfficialCode": true,
+   "marker": "8",
+   "name": "Amphi Number DB014",
+   "nameTr": "DB014 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": -1,
+   "x": 61.17,
+   "y": 13.15,
+   "anchors": [
+    [
+     61.17,
+     13.15
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 20,
+   "code": "DB016",
+   "hasOfficialCode": true,
+   "marker": "9",
+   "name": "Amphi Number DB016",
+   "nameTr": "DB016 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": -1,
+   "x": 71.08,
+   "y": 13.15,
+   "anchors": [
+    [
+     71.08,
+     13.15
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 21,
+   "code": "DB018",
+   "hasOfficialCode": true,
+   "marker": "10",
+   "name": "Amphi Number DB018",
+   "nameTr": "DB018 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": -1,
+   "x": 80.58,
+   "y": 13.15,
+   "anchors": [
+    [
+     80.58,
+     13.15
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 22,
+   "code": "DB020",
+   "hasOfficialCode": true,
+   "marker": "11",
+   "name": "Amphi Number DB020",
+   "nameTr": "DB020 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": -1,
+   "x": 90.24,
+   "y": 13.15,
+   "anchors": [
+    [
+     90.24,
+     13.15
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 23,
+   "code": "DB022",
+   "hasOfficialCode": true,
+   "marker": "12",
+   "name": "Meeting Room Number DB022",
+   "nameTr": "DB022 Numaralı Toplantı Salonu",
+   "type": "meeting",
+   "building": "D",
+   "floor": -1,
+   "x": 101.22,
+   "y": 4.83,
+   "anchors": [
+    [
+     101.22,
+     4.83
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 24,
+   "code": "D002",
+   "hasOfficialCode": true,
+   "marker": "1",
+   "name": "Office Number D002",
+   "nameTr": "D002 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 10.43,
+   "y": 24.82,
+   "anchors": [
+    [
+     10.43,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 25,
+   "code": "D004",
+   "hasOfficialCode": true,
+   "marker": "2",
+   "name": "Office Number D004",
+   "nameTr": "D004 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 14.56,
+   "y": 24.82,
+   "anchors": [
+    [
+     14.56,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 26,
+   "code": "D006",
+   "hasOfficialCode": true,
+   "marker": "3",
+   "name": "Office Number D006",
+   "nameTr": "D006 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 17.3,
+   "y": 24.82,
+   "anchors": [
+    [
+     17.3,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 27,
+   "code": "D008",
+   "hasOfficialCode": true,
+   "marker": "4",
+   "name": "Office Number D008",
+   "nameTr": "D008 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 20.08,
+   "y": 24.82,
+   "anchors": [
+    [
+     20.08,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 28,
+   "code": "D010",
+   "hasOfficialCode": true,
+   "marker": "5",
+   "name": "Office Number D010",
+   "nameTr": "D010 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 23.04,
+   "y": 24.82,
+   "anchors": [
+    [
+     23.04,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 29,
+   "code": "D012",
+   "hasOfficialCode": true,
+   "marker": "6",
+   "name": "Office Number D012",
+   "nameTr": "D012 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 25.79,
+   "y": 24.82,
+   "anchors": [
+    [
+     25.79,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 30,
+   "code": "D0-7",
+   "hasOfficialCode": false,
+   "marker": "7",
+   "name": "Dean's Office of the Faculty of Architecture and Design",
+   "nameTr": "Mimarlık ve Tasarım Fakültesi Dekanlığı",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 28.36,
+   "y": 24.82,
+   "anchors": [
+    [
+     28.36,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 31,
+   "code": "D0-8",
+   "hasOfficialCode": false,
+   "marker": "8",
+   "name": "Faculty of Architecture and Design Dean's Office Secretariat",
+   "nameTr": "Mimarlık ve Tasarım Fakültesi Dekanlık Sekreterliği",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 34.34,
+   "y": 24.82,
+   "anchors": [
+    [
+     34.34,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 32,
+   "code": "D0-9",
+   "hasOfficialCode": false,
+   "marker": "9",
+   "name": "Kitchenette",
+   "nameTr": "Çay Ocağı",
+   "type": "kitchenette",
+   "building": "D",
+   "floor": 0,
+   "x": 36.86,
+   "y": 24.82,
+   "anchors": [
+    [
+     36.86,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 33,
+   "code": "D0-10",
+   "hasOfficialCode": false,
+   "marker": "10",
+   "name": "Man Restroom",
+   "nameTr": "Erkek Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 0,
+   "x": 39.13,
+   "y": 24.82,
+   "anchors": [
+    [
+     39.13,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 34,
+   "code": "D0-11",
+   "hasOfficialCode": false,
+   "marker": "11",
+   "name": "Woman Restroom",
+   "nameTr": "Kadın Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 0,
+   "x": 44.4,
+   "y": 24.82,
+   "anchors": [
+    [
+     44.4,
+     24.82
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 35,
+   "code": "D0-12",
+   "hasOfficialCode": false,
+   "marker": "12",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": 0,
+   "x": 44.22,
+   "y": 19.06,
+   "anchors": [
+    [
+     44.22,
+     19.06
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 36,
+   "code": "D0-13",
+   "hasOfficialCode": false,
+   "marker": "13",
+   "name": "Cafeteria",
+   "nameTr": "Kafeterya",
+   "type": "cafe",
+   "building": "D",
+   "floor": 0,
+   "x": 57.02,
+   "y": 12.71,
+   "anchors": [
+    [
+     57.02,
+     12.71
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 37,
+   "code": "D026",
+   "hasOfficialCode": true,
+   "marker": "14",
+   "name": "Amphi Number D026",
+   "nameTr": "D026 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": 0,
+   "x": 59.22,
+   "y": 23.28,
+   "anchors": [
+    [
+     59.22,
+     23.28
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 38,
+   "code": "D028",
+   "hasOfficialCode": true,
+   "marker": "15",
+   "name": "Amphi Number D028",
+   "nameTr": "D028 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": 0,
+   "x": 67.72,
+   "y": 23.28,
+   "anchors": [
+    [
+     67.72,
+     23.28
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 39,
+   "code": "D030",
+   "hasOfficialCode": true,
+   "marker": "16",
+   "name": "Amphi Number D030",
+   "nameTr": "D030 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": 0,
+   "x": 76.18,
+   "y": 23.28,
+   "anchors": [
+    [
+     76.18,
+     23.28
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 40,
+   "code": "D032",
+   "hasOfficialCode": true,
+   "marker": "17",
+   "name": "Amphi Number D032",
+   "nameTr": "D032 Numaralı Amfi",
+   "type": "amphitheatre",
+   "building": "D",
+   "floor": 0,
+   "x": 84.67,
+   "y": 23.28,
+   "anchors": [
+    [
+     84.67,
+     23.28
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 41,
+   "code": "D013",
+   "hasOfficialCode": true,
+   "marker": "18",
+   "name": "Office Number D013",
+   "nameTr": "D013 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 31.49,
+   "y": 14.24,
+   "anchors": [
+    [
+     31.49,
+     14.24
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 42,
+   "code": "D011",
+   "hasOfficialCode": true,
+   "marker": "19",
+   "name": "Office Number D011",
+   "nameTr": "D011 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 28.36,
+   "y": 14.24,
+   "anchors": [
+    [
+     28.36,
+     14.24
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 43,
+   "code": "D009",
+   "hasOfficialCode": true,
+   "marker": "20",
+   "name": "Office Number D009",
+   "nameTr": "D009 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 25.79,
+   "y": 14.24,
+   "anchors": [
+    [
+     25.79,
+     14.24
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 44,
+   "code": "D007",
+   "hasOfficialCode": true,
+   "marker": "21",
+   "name": "Office Number D007",
+   "nameTr": "D007 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 23.04,
+   "y": 14.24,
+   "anchors": [
+    [
+     23.04,
+     14.24
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 45,
+   "code": "D005",
+   "hasOfficialCode": true,
+   "marker": "22",
+   "name": "Office Number D005",
+   "nameTr": "D005 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 20.08,
+   "y": 14.24,
+   "anchors": [
+    [
+     20.08,
+     14.24
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 46,
+   "code": "D003",
+   "hasOfficialCode": true,
+   "marker": "23",
+   "name": "Office Number D003",
+   "nameTr": "D003 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 17.3,
+   "y": 14.24,
+   "anchors": [
+    [
+     17.3,
+     14.24
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 47,
+   "code": "D001",
+   "hasOfficialCode": true,
+   "marker": "24",
+   "name": "Office Number D001",
+   "nameTr": "D001 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 0,
+   "x": 14.56,
+   "y": 14.24,
+   "anchors": [
+    [
+     14.56,
+     14.24
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 48,
+   "code": "D102",
+   "hasOfficialCode": true,
+   "marker": "1",
+   "name": "Office Number D102",
+   "nameTr": "D102 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 10.35,
+   "y": 24.84,
+   "anchors": [
+    [
+     10.35,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 49,
+   "code": "D104",
+   "hasOfficialCode": true,
+   "marker": "2",
+   "name": "Office Number D104",
+   "nameTr": "D104 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 14.56,
+   "y": 24.84,
+   "anchors": [
+    [
+     14.56,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 50,
+   "code": "D106",
+   "hasOfficialCode": true,
+   "marker": "3",
+   "name": "Office Number D106",
+   "nameTr": "D106 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 17.37,
+   "y": 24.84,
+   "anchors": [
+    [
+     17.37,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 51,
+   "code": "D108",
+   "hasOfficialCode": true,
+   "marker": "4",
+   "name": "Office Number D108",
+   "nameTr": "D108 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 20.14,
+   "y": 24.84,
+   "anchors": [
+    [
+     20.14,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 52,
+   "code": "D110",
+   "hasOfficialCode": true,
+   "marker": "5",
+   "name": "Office Number D110",
+   "nameTr": "D110 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 23.04,
+   "y": 24.84,
+   "anchors": [
+    [
+     23.04,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 53,
+   "code": "D112",
+   "hasOfficialCode": true,
+   "marker": "6",
+   "name": "Office Number D112",
+   "nameTr": "D112 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 25.82,
+   "y": 24.84,
+   "anchors": [
+    [
+     25.82,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 54,
+   "code": "D1-7",
+   "hasOfficialCode": false,
+   "marker": "7",
+   "name": "Faculty of Education Dean's Office",
+   "nameTr": "Eğitim Fakültesi Dekanlığı",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 28.58,
+   "y": 24.84,
+   "anchors": [
+    [
+     28.58,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 55,
+   "code": "D1-8",
+   "hasOfficialCode": false,
+   "marker": "8",
+   "name": "Faculty of Education Dean's Office Secretariat",
+   "nameTr": "Eğitim Fakültesi Dekanlık Sekreterliği",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 34.24,
+   "y": 24.84,
+   "anchors": [
+    [
+     34.24,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 56,
+   "code": "D1-9",
+   "hasOfficialCode": false,
+   "marker": "9",
+   "name": "Kitchenette",
+   "nameTr": "Çay Ocağı",
+   "type": "kitchenette",
+   "building": "D",
+   "floor": 1,
+   "x": 36.88,
+   "y": 24.84,
+   "anchors": [
+    [
+     36.88,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 57,
+   "code": "D1-10",
+   "hasOfficialCode": false,
+   "marker": "10",
+   "name": "Man Restroom",
+   "nameTr": "Erkek Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 1,
+   "x": 39.1,
+   "y": 24.84,
+   "anchors": [
+    [
+     39.1,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 58,
+   "code": "D1-11",
+   "hasOfficialCode": false,
+   "marker": "11",
+   "name": "Woman Restroom",
+   "nameTr": "Kadın Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 1,
+   "x": 44.29,
+   "y": 24.84,
+   "anchors": [
+    [
+     44.29,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 59,
+   "code": "D1-12",
+   "hasOfficialCode": false,
+   "marker": "12",
+   "name": "Electrical Room",
+   "nameTr": "Elektrik Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": 1,
+   "x": 44.29,
+   "y": 18.91,
+   "anchors": [
+    [
+     44.29,
+     18.91
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 60,
+   "code": "D126",
+   "hasOfficialCode": true,
+   "marker": "13",
+   "name": "Class Number D126",
+   "nameTr": "D126 Numaralı Sınıf",
+   "type": "classroom",
+   "building": "D",
+   "floor": 1,
+   "x": 46.75,
+   "y": 23.03,
+   "anchors": [
+    [
+     46.75,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 61,
+   "code": "D128",
+   "hasOfficialCode": true,
+   "marker": "14",
+   "name": "Studio Number D128",
+   "nameTr": "D128 Numaralı Stüdyo",
+   "type": "studio",
+   "building": "D",
+   "floor": 1,
+   "x": 59.52,
+   "y": 23.03,
+   "anchors": [
+    [
+     59.52,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 62,
+   "code": "D130",
+   "hasOfficialCode": true,
+   "marker": "15",
+   "name": "Studio Number D130",
+   "nameTr": "D130 Numaralı Stüdyo",
+   "type": "studio",
+   "building": "D",
+   "floor": 1,
+   "x": 76.46,
+   "y": 23.03,
+   "anchors": [
+    [
+     76.46,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 63,
+   "code": "D113",
+   "hasOfficialCode": true,
+   "marker": "16",
+   "name": "Office Number D113",
+   "nameTr": "D113 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 31.6,
+   "y": 14.19,
+   "anchors": [
+    [
+     31.6,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 64,
+   "code": "D111",
+   "hasOfficialCode": true,
+   "marker": "17",
+   "name": "Office Number D111",
+   "nameTr": "D111 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 28.58,
+   "y": 14.19,
+   "anchors": [
+    [
+     28.58,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 65,
+   "code": "D109",
+   "hasOfficialCode": true,
+   "marker": "18",
+   "name": "Office Number D109",
+   "nameTr": "D109 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 25.82,
+   "y": 14.19,
+   "anchors": [
+    [
+     25.82,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 66,
+   "code": "D107",
+   "hasOfficialCode": true,
+   "marker": "19",
+   "name": "Office Number D107",
+   "nameTr": "D107 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 23.04,
+   "y": 14.19,
+   "anchors": [
+    [
+     23.04,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 67,
+   "code": "D105",
+   "hasOfficialCode": true,
+   "marker": "20",
+   "name": "Office Number D105",
+   "nameTr": "D105 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 20.14,
+   "y": 14.19,
+   "anchors": [
+    [
+     20.14,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 68,
+   "code": "D103",
+   "hasOfficialCode": true,
+   "marker": "21",
+   "name": "Office Number D103",
+   "nameTr": "D103 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 17.37,
+   "y": 14.19,
+   "anchors": [
+    [
+     17.37,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 69,
+   "code": "D101",
+   "hasOfficialCode": true,
+   "marker": "22",
+   "name": "Office Number D101",
+   "nameTr": "D101 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 14.56,
+   "y": 14.19,
+   "anchors": [
+    [
+     14.56,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 70,
+   "code": "D202",
+   "hasOfficialCode": true,
+   "marker": "1",
+   "name": "Office Number D202",
+   "nameTr": "D202 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 10.35,
+   "y": 24.84,
+   "anchors": [
+    [
+     10.35,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 71,
+   "code": "D204",
+   "hasOfficialCode": true,
+   "marker": "2",
+   "name": "Office Number D204",
+   "nameTr": "D204 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 14.56,
+   "y": 24.84,
+   "anchors": [
+    [
+     14.56,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 72,
+   "code": "D206",
+   "hasOfficialCode": true,
+   "marker": "3",
+   "name": "Office Number D206",
+   "nameTr": "D206 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 17.37,
+   "y": 24.84,
+   "anchors": [
+    [
+     17.37,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 73,
+   "code": "D208",
+   "hasOfficialCode": true,
+   "marker": "4",
+   "name": "Office Number D208",
+   "nameTr": "D208 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 20.14,
+   "y": 24.84,
+   "anchors": [
+    [
+     20.14,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 74,
+   "code": "D210",
+   "hasOfficialCode": true,
+   "marker": "5",
+   "name": "Office Number D210",
+   "nameTr": "D210 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 23.04,
+   "y": 24.84,
+   "anchors": [
+    [
+     23.04,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 75,
+   "code": "D212",
+   "hasOfficialCode": true,
+   "marker": "6",
+   "name": "Office Number D212",
+   "nameTr": "D212 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 25.82,
+   "y": 24.84,
+   "anchors": [
+    [
+     25.82,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 76,
+   "code": "D2-7",
+   "hasOfficialCode": false,
+   "marker": "7",
+   "name": "Faculty of Economics and Administrative Sciences Dean's Office",
+   "nameTr": "İktisadi ve İdari Bilimler Fakültesi Dekanlığı",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 28.58,
+   "y": 24.84,
+   "anchors": [
+    [
+     28.58,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 77,
+   "code": "D2-8",
+   "hasOfficialCode": false,
+   "marker": "8",
+   "name": "Faculty of Economics and Administrative Sciences Dean's Office Secretariat",
+   "nameTr": "İktisadi ve İdari Bilimler Fakültesi Dekanlık Sekreterliği",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 34.24,
+   "y": 24.84,
+   "anchors": [
+    [
+     34.24,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 78,
+   "code": "D2-9",
+   "hasOfficialCode": false,
+   "marker": "9",
+   "name": "Kitchenette",
+   "nameTr": "Çay Ocağı",
+   "type": "kitchenette",
+   "building": "D",
+   "floor": 2,
+   "x": 36.88,
+   "y": 24.84,
+   "anchors": [
+    [
+     36.88,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 79,
+   "code": "D2-10",
+   "hasOfficialCode": false,
+   "marker": "10",
+   "name": "Man Restroom",
+   "nameTr": "Erkek Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 2,
+   "x": 39.1,
+   "y": 24.84,
+   "anchors": [
+    [
+     39.1,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 80,
+   "code": "D2-11",
+   "hasOfficialCode": false,
+   "marker": "11",
+   "name": "Woman Restroom",
+   "nameTr": "Kadın Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 2,
+   "x": 44.29,
+   "y": 24.84,
+   "anchors": [
+    [
+     44.29,
+     24.84
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 81,
+   "code": "D2-12",
+   "hasOfficialCode": false,
+   "marker": "12",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": 2,
+   "x": 44.29,
+   "y": 18.91,
+   "anchors": [
+    [
+     44.29,
+     18.91
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 82,
+   "code": "D224",
+   "hasOfficialCode": true,
+   "marker": "13",
+   "name": "Class Number D224",
+   "nameTr": "D224 Numaralı Sınıf",
+   "type": "classroom",
+   "building": "D",
+   "floor": 2,
+   "x": 46.75,
+   "y": 23.03,
+   "anchors": [
+    [
+     46.75,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 83,
+   "code": "D226",
+   "hasOfficialCode": true,
+   "marker": "14",
+   "name": "Class Number D226",
+   "nameTr": "D226 Numaralı Sınıf",
+   "type": "classroom",
+   "building": "D",
+   "floor": 2,
+   "x": 59.52,
+   "y": 23.03,
+   "anchors": [
+    [
+     59.52,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 84,
+   "code": "D228",
+   "hasOfficialCode": true,
+   "marker": "15",
+   "name": "Class Number D228",
+   "nameTr": "D228 Numaralı Sınıf",
+   "type": "classroom",
+   "building": "D",
+   "floor": 2,
+   "x": 68.24,
+   "y": 23.03,
+   "anchors": [
+    [
+     68.24,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 85,
+   "code": "D230",
+   "hasOfficialCode": true,
+   "marker": "16",
+   "name": "Class Number D230",
+   "nameTr": "D230 Numaralı Sınıf",
+   "type": "classroom",
+   "building": "D",
+   "floor": 2,
+   "x": 76.56,
+   "y": 23.03,
+   "anchors": [
+    [
+     76.56,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 86,
+   "code": "D232",
+   "hasOfficialCode": true,
+   "marker": "17",
+   "name": "Class Number D232",
+   "nameTr": "D232 Numaralı Sınıf",
+   "type": "classroom",
+   "building": "D",
+   "floor": 2,
+   "x": 85.09,
+   "y": 23.03,
+   "anchors": [
+    [
+     85.09,
+     23.03
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 87,
+   "code": "D213",
+   "hasOfficialCode": true,
+   "marker": "18",
+   "name": "Office Number D213",
+   "nameTr": "D213 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 31.6,
+   "y": 14.19,
+   "anchors": [
+    [
+     31.6,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 88,
+   "code": "D211",
+   "hasOfficialCode": true,
+   "marker": "19",
+   "name": "Office Number D211",
+   "nameTr": "D211 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 28.58,
+   "y": 14.19,
+   "anchors": [
+    [
+     28.58,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 89,
+   "code": "D209",
+   "hasOfficialCode": true,
+   "marker": "20",
+   "name": "Office Number D209",
+   "nameTr": "D209 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 25.82,
+   "y": 14.19,
+   "anchors": [
+    [
+     25.82,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 90,
+   "code": "D207",
+   "hasOfficialCode": true,
+   "marker": "21",
+   "name": "Office Number D207",
+   "nameTr": "D207 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 23.04,
+   "y": 14.19,
+   "anchors": [
+    [
+     23.04,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 91,
+   "code": "D205",
+   "hasOfficialCode": true,
+   "marker": "22",
+   "name": "Office Number D205",
+   "nameTr": "D205 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 20.14,
+   "y": 14.19,
+   "anchors": [
+    [
+     20.14,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 92,
+   "code": "D203",
+   "hasOfficialCode": true,
+   "marker": "23",
+   "name": "Office Number D203",
+   "nameTr": "D203 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 17.37,
+   "y": 14.19,
+   "anchors": [
+    [
+     17.37,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 93,
+   "code": "D201",
+   "hasOfficialCode": true,
+   "marker": "24",
+   "name": "Office Number D201",
+   "nameTr": "D201 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 14.56,
+   "y": 14.19,
+   "anchors": [
+    [
+     14.56,
+     14.19
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 94,
+   "code": "D302",
+   "hasOfficialCode": true,
+   "marker": "1",
+   "name": "Office Number D302",
+   "nameTr": "D302 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 10.36,
+   "y": 24.88,
+   "anchors": [
+    [
+     10.36,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 95,
+   "code": "D304",
+   "hasOfficialCode": true,
+   "marker": "2",
+   "name": "Office Number D304",
+   "nameTr": "D304 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 14.62,
+   "y": 24.88,
+   "anchors": [
+    [
+     14.62,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 96,
+   "code": "D306",
+   "hasOfficialCode": true,
+   "marker": "3",
+   "name": "Office Number D306",
+   "nameTr": "D306 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 17.4,
+   "y": 24.88,
+   "anchors": [
+    [
+     17.4,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 97,
+   "code": "D308",
+   "hasOfficialCode": true,
+   "marker": "4",
+   "name": "Office Number D308",
+   "nameTr": "D308 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 20.12,
+   "y": 24.88,
+   "anchors": [
+    [
+     20.12,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 98,
+   "code": "D310",
+   "hasOfficialCode": true,
+   "marker": "5",
+   "name": "Office Number D310",
+   "nameTr": "D310 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 23.08,
+   "y": 24.88,
+   "anchors": [
+    [
+     23.08,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 99,
+   "code": "D312",
+   "hasOfficialCode": true,
+   "marker": "6",
+   "name": "Office Number D312",
+   "nameTr": "D312 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 25.8,
+   "y": 24.88,
+   "anchors": [
+    [
+     25.8,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 100,
+   "code": "D3-7",
+   "hasOfficialCode": false,
+   "marker": "7",
+   "name": "Faculty of Engineering Dean's Office",
+   "nameTr": "Mühendislik Fakültesi Dekanlığı",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 28.35,
+   "y": 24.88,
+   "anchors": [
+    [
+     28.35,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 101,
+   "code": "D3-8",
+   "hasOfficialCode": false,
+   "marker": "8",
+   "name": "Faculty of Engineering Dean's Office Secretariat",
+   "nameTr": "Mühendislik Fakültesi Dekanlık Sekreterliği",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 34.27,
+   "y": 24.88,
+   "anchors": [
+    [
+     34.27,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 102,
+   "code": "D3-9",
+   "hasOfficialCode": false,
+   "marker": "9",
+   "name": "Kitchenette",
+   "nameTr": "Çay Ocağı",
+   "type": "kitchenette",
+   "building": "D",
+   "floor": 3,
+   "x": 36.92,
+   "y": 24.88,
+   "anchors": [
+    [
+     36.92,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 103,
+   "code": "D3-10",
+   "hasOfficialCode": false,
+   "marker": "10",
+   "name": "Man Restroom",
+   "nameTr": "Erkek Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 3,
+   "x": 38.98,
+   "y": 24.88,
+   "anchors": [
+    [
+     38.98,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 104,
+   "code": "D3-11",
+   "hasOfficialCode": false,
+   "marker": "11",
+   "name": "Woman Restroom",
+   "nameTr": "Kadın Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 3,
+   "x": 44.27,
+   "y": 24.88,
+   "anchors": [
+    [
+     44.27,
+     24.88
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 105,
+   "code": "D3-12",
+   "hasOfficialCode": false,
+   "marker": "12",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": 3,
+   "x": 44.27,
+   "y": 18.5,
+   "anchors": [
+    [
+     44.27,
+     18.5
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 106,
+   "code": "D3-13",
+   "hasOfficialCode": false,
+   "marker": "13",
+   "name": "Ayşe Ilıcak Library",
+   "nameTr": "Ayşe Ilıcak Kütüphanesi",
+   "type": "library",
+   "building": "D",
+   "floor": 3,
+   "x": 82.27,
+   "y": 14.09,
+   "anchors": [
+    [
+     82.27,
+     14.09
+    ],
+    [
+     82.27,
+     11.74
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 107,
+   "code": "D3-13.1",
+   "hasOfficialCode": false,
+   "marker": "13.1",
+   "name": "Group Study Room",
+   "nameTr": "Grup Çalışma Odası",
+   "type": "study",
+   "building": "D",
+   "floor": 3,
+   "x": 48.34,
+   "y": 18.5,
+   "anchors": [
+    [
+     48.34,
+     18.5
+    ],
+    [
+     50.12,
+     18.5
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 108,
+   "code": "D3-13.2",
+   "hasOfficialCode": false,
+   "marker": "13.2",
+   "name": "Infodesk",
+   "nameTr": "Danışma",
+   "type": "info",
+   "building": "D",
+   "floor": 3,
+   "x": 59.6,
+   "y": 18.5,
+   "anchors": [
+    [
+     59.6,
+     18.5
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 109,
+   "code": "D313",
+   "hasOfficialCode": true,
+   "marker": "14",
+   "name": "Office Number D313",
+   "nameTr": "D313 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 31.56,
+   "y": 14.1,
+   "anchors": [
+    [
+     31.56,
+     14.1
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 110,
+   "code": "D311",
+   "hasOfficialCode": true,
+   "marker": "15",
+   "name": "Office Number D311",
+   "nameTr": "D311 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 28.65,
+   "y": 14.1,
+   "anchors": [
+    [
+     28.65,
+     14.1
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 111,
+   "code": "D309",
+   "hasOfficialCode": true,
+   "marker": "16",
+   "name": "Office Number D309",
+   "nameTr": "D309 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 25.8,
+   "y": 14.1,
+   "anchors": [
+    [
+     25.8,
+     14.1
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 112,
+   "code": "D307",
+   "hasOfficialCode": true,
+   "marker": "17",
+   "name": "Office Number D307",
+   "nameTr": "D307 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 23.08,
+   "y": 14.1,
+   "anchors": [
+    [
+     23.08,
+     14.1
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 113,
+   "code": "D305",
+   "hasOfficialCode": true,
+   "marker": "18",
+   "name": "Office Number D305",
+   "nameTr": "D305 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 20.12,
+   "y": 14.1,
+   "anchors": [
+    [
+     20.12,
+     14.1
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 114,
+   "code": "D303",
+   "hasOfficialCode": true,
+   "marker": "19",
+   "name": "Office Number D303",
+   "nameTr": "D303 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 17.4,
+   "y": 14.1,
+   "anchors": [
+    [
+     17.4,
+     14.1
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 115,
+   "code": "D301",
+   "hasOfficialCode": true,
+   "marker": "20",
+   "name": "Office Number D301",
+   "nameTr": "D301 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 3,
+   "x": 14.62,
+   "y": 14.1,
+   "anchors": [
+    [
+     14.62,
+     14.1
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 116,
+   "code": "D402",
+   "hasOfficialCode": true,
+   "marker": "1",
+   "name": "Office Number D402",
+   "nameTr": "D402 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 4,
+   "x": 11.12,
+   "y": 19.47,
+   "anchors": [
+    [
+     11.12,
+     19.47
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 117,
+   "code": "D404",
+   "hasOfficialCode": true,
+   "marker": "2",
+   "name": "Office Number D404",
+   "nameTr": "D404 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 4,
+   "x": 46.92,
+   "y": 19.47,
+   "anchors": [
+    [
+     46.92,
+     19.47
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 118,
+   "code": "D4-3",
+   "hasOfficialCode": false,
+   "marker": "3",
+   "name": "Electrical Panel Room",
+   "nameTr": "Elektrik Pano Odası",
+   "type": "technical",
+   "building": "D",
+   "floor": 4,
+   "x": 49.7,
+   "y": 19.47,
+   "anchors": [
+    [
+     49.7,
+     19.47
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 119,
+   "code": "D4-4",
+   "hasOfficialCode": false,
+   "marker": "4",
+   "name": "Man Restroom",
+   "nameTr": "Erkek Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 4,
+   "x": 52.21,
+   "y": 19.47,
+   "anchors": [
+    [
+     52.21,
+     19.47
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 120,
+   "code": "D4-5",
+   "hasOfficialCode": false,
+   "marker": "5",
+   "name": "Woman Restroom",
+   "nameTr": "Kadın Tuvaleti",
+   "type": "wc",
+   "building": "D",
+   "floor": 4,
+   "x": 58.24,
+   "y": 19.47,
+   "anchors": [
+    [
+     58.24,
+     19.47
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 121,
+   "code": "D4-6",
+   "hasOfficialCode": false,
+   "marker": "6",
+   "name": "Ayşe Ilıcak Library",
+   "nameTr": "Ayşe Ilıcak Kütüphanesi",
+   "type": "library",
+   "building": "D",
+   "floor": 4,
+   "x": 43.95,
+   "y": 10.37,
+   "anchors": [
+    [
+     43.95,
+     10.37
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 122,
+   "code": "D4-7",
+   "hasOfficialCode": false,
+   "marker": "7",
+   "name": "Terrace",
+   "nameTr": "Teras",
+   "type": "terrace",
+   "building": "D",
+   "floor": 4,
+   "x": 43.95,
+   "y": 8.11,
+   "anchors": [
+    [
+     43.95,
+     8.11
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 123,
+   "code": "D4-8",
+   "hasOfficialCode": false,
+   "marker": "8",
+   "name": "24/7 Workspace",
+   "nameTr": "7/24 Çalışma Alanı",
+   "type": "study",
+   "building": "D",
+   "floor": 4,
+   "x": 41.4,
+   "y": 10.37,
+   "anchors": [
+    [
+     41.4,
+     10.37
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 124,
+   "code": "D403",
+   "hasOfficialCode": true,
+   "marker": "9",
+   "name": "Office Number D403",
+   "nameTr": "D403 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 4,
+   "x": 19.46,
+   "y": 10.37,
+   "anchors": [
+    [
+     19.46,
+     10.37
+    ]
+   ],
+   "accessible": null
+  },
+  {
+   "locationId": 125,
+   "code": "D401",
+   "hasOfficialCode": true,
+   "marker": "10",
+   "name": "Office Number D401",
+   "nameTr": "D401 Numaralı Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 4,
+   "x": 15.57,
+   "y": 10.37,
+   "anchors": [
+    [
+     15.57,
+     10.37
+    ]
+   ],
+   "accessible": null
+  }
+ ],
+ "people": [
+  {
+   "personId": 1,
+   "name": "Tolga Kurtuluş Çapın",
+   "title": "Prof. Dr.",
+   "role": "Faculty Member",
+   "department": "Department of Computer Engineering",
+   "room": "D207",
+   "locationId": 90
+  },
+  {
+   "personId": 2,
+   "name": "Selin Aradağ Çelebioglu",
+   "title": "Prof. Dr.",
+   "role": "Dean · Faculty of Engineering",
+   "department": "Department of Mechanical Engineering",
+   "room": "D314",
+   "locationId": null
+  },
+  {
+   "personId": 3,
+   "name": "Namık Günay Erkal",
+   "title": "Prof. Dr.",
+   "role": "Dean · Faculty of Architecture & Design",
+   "department": "Department of Architecture",
+   "room": "D014",
+   "locationId": null
+  },
+  {
+   "personId": 4,
+   "name": "Neşe Gurallar",
+   "title": "Prof. Dr.",
+   "role": "Vice Dean · Architecture & Design",
+   "department": "Department of Architecture",
+   "room": "D011",
+   "locationId": 42
+  },
+  {
+   "personId": 5,
+   "name": "Elif Zeynep Serper",
+   "title": "Asst. Prof.",
+   "role": "Vice Dean · Faculty of Engineering",
+   "department": "Department of Industrial Engineering",
+   "room": "D311",
+   "locationId": 110
+  },
+  {
+   "personId": 6,
+   "name": "Burze Yaşar",
+   "title": "Assoc. Prof.",
+   "role": "Director of Graduate School",
+   "department": "Department of Business Administration",
+   "room": "D209",
+   "locationId": 89
+  },
+  {
+   "personId": 7,
+   "name": "Hakan Emekci",
+   "title": "Asst. Prof.",
+   "role": "Faculty Member",
+   "department": "Department of Computer Engineering",
+   "room": "D206",
+   "locationId": 72
+  },
+  {
+   "personId": 8,
+   "name": "Mehmet Evren Coşkun",
+   "title": "Assoc. Prof.",
+   "role": "Faculty Member",
+   "department": "Department of Computer Engineering",
+   "room": "D205",
+   "locationId": 91
+  },
+  {
+   "personId": 9,
+   "name": "Müslüm Bozyiğit",
+   "title": "Assoc. Prof.",
+   "role": "Faculty Member",
+   "department": "Department of Computer Engineering",
+   "room": "D204",
+   "locationId": 71
+  }
+ ]
+}

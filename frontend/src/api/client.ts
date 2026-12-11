@@ -1,0 +1,148 @@
+/**
+ * Small fetch-based API client (B-05 / Project.md §12 B7).
+ * - base URL from VITE_API_URL (default: same origin /api/v1)
+ * - 8 s timeout, one retry for GET
+ * - errors become ApiError with the contract's error code
+ * - admin token kept IN MEMORY only (never localStorage), refreshed once on 401
+ */
+import type {
+  AdminTokens,
+  ApiErrorBody,
+  AuditEntry,
+  Building,
+  Floor,
+  Health,
+  Location,
+  NavGraph,
+  Person,
+  PositionRequest,
+  PositionResponse,
+  QueryRequest,
+  QueryResponse,
+  Route,
+  RouteRequest,
+} from './types';
+
+export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '/api/v1';
+const TIMEOUT_MS = 8000;
+
+export class ApiError extends Error {
+  constructor(
+    public status: number,
+    public code: string,
+    message: string,
+    public details?: Record<string, unknown>,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
+// ---- admin token, memory only ----
+let tokens: AdminTokens | null = null;
+export const adminSession = {
+  get isLoggedIn() {
+    return tokens !== null;
+  },
+  set(t: AdminTokens | null) {
+    tokens = t;
+  },
+};
+
+async function rawRequest<T>(method: string, path: string, body?: unknown, auth = false): Promise<T> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  let payload: BodyInit | undefined;
+  if (body instanceof FormData) payload = body;
+  else if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+    payload = JSON.stringify(body);
+  }
+  if (auth && tokens) headers.Authorization = `Bearer ${tokens.accessToken}`;
+  try {
+    const res = await fetch(`${API_BASE}${path}`, { method, headers, body: payload, signal: ctrl.signal });
+    if (res.status === 204) return undefined as T;
+    const json = (await res.json().catch(() => null)) as unknown;
+    if (!res.ok) {
+      const err = (json as ApiErrorBody | null)?.error;
+      throw new ApiError(res.status, err?.code ?? `HTTP_${res.status}`, err?.message ?? res.statusText, err?.details);
+    }
+    return json as T;
+  } catch (e) {
+    if (e instanceof ApiError) throw e;
+    const aborted = e instanceof DOMException && e.name === 'AbortError';
+    throw new ApiError(0, aborted ? 'TIMEOUT' : 'NETWORK', aborted ? 'The server took too long to answer.' : 'No connection to the server.');
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function request<T>(method: string, path: string, body?: unknown, auth = false): Promise<T> {
+  try {
+    return await rawRequest<T>(method, path, body, auth);
+  } catch (e) {
+    if (!(e instanceof ApiError)) throw e;
+    // one retry for GET on network/timeout/5xx
+    if (method === 'GET' && (e.status === 0 || e.status >= 500)) return rawRequest<T>(method, path, body, auth);
+    // admin: refresh the access token once on 401
+    if (auth && e.status === 401 && tokens) {
+      try {
+        tokens = await rawRequest<AdminTokens>('POST', '/admin/refresh', { refreshToken: tokens.refreshToken });
+      } catch {
+        tokens = null;
+        throw e;
+      }
+      return rawRequest<T>(method, path, body, auth);
+    }
+    throw e;
+  }
+}
+
+const q = (params: Record<string, string | number | undefined>) => {
+  const s = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) if (v !== undefined && v !== '') s.set(k, String(v));
+  const str = s.toString();
+  return str ? `?${str}` : '';
+};
+
+export const api = {
+  health: () => request<Health>('GET', '/health'),
+  query: (body: QueryRequest) => request<QueryResponse>('POST', '/query', body),
+  search: (text: string, opts: { type?: string; building?: string; limit?: number } = {}) =>
+    request<Location[]>('GET', `/locations/search${q({ q: text, ...opts })}`),
+  location: (id: number) => request<Location>('GET', `/locations/${id}`),
+  person: (id: number) => request<Person>('GET', `/people/${id}`),
+  buildings: () => request<Building[]>('GET', '/buildings'),
+  floors: (code: string) => request<Floor[]>('GET', `/buildings/${code}/floors`),
+  floorFeatures: (code: string, floor: number) => request<Location[]>('GET', `/buildings/${code}/floors/${floor}/features`),
+  navGraph: (code: string) => request<NavGraph>('GET', `/buildings/${code}/graph`),
+  route: (body: RouteRequest) => request<Route>('POST', '/route', body),
+  position: (body: PositionRequest) => request<PositionResponse>('POST', '/position', body),
+
+  admin: {
+    login: async (username: string, password: string) => {
+      const t = await rawRequest<AdminTokens>('POST', '/admin/login', { username, password });
+      tokens = t;
+      return t;
+    },
+    logout: () => {
+      tokens = null;
+    },
+    locations: () => request<Location[]>('GET', '/admin/locations', undefined, true),
+    createLocation: (l: Partial<Location>) => request<Location>('POST', '/admin/locations', l, true),
+    updateLocation: (id: number, l: Partial<Location>) => request<Location>('PUT', `/admin/locations/${id}`, l, true),
+    deleteLocation: (id: number) => request<void>('DELETE', `/admin/locations/${id}`, undefined, true),
+    updatePerson: (id: number, p: Partial<Person>) => request<Person>('PUT', `/admin/people/${id}`, p, true),
+    people: () => request<Person[]>('GET', '/admin/people', undefined, true),
+    updateHours: (locationId: number, hours: Record<string, string>) =>
+      request<Location>('PUT', `/admin/hours/${locationId}`, hours, true),
+    importFingerprints: (file: File) => {
+      const fd = new FormData();
+      fd.append('file', file);
+      return request<{ rows: number }>('POST', '/admin/fingerprints/import', fd, true);
+    },
+    recalibrate: () => request<{ status: string; accuracyM?: number }>('POST', '/admin/recalibrate', undefined, true),
+    audit: () => request<AuditEntry[]>('GET', '/admin/audit', undefined, true),
+  },
+};

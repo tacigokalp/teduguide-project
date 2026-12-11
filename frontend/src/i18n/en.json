@@ -1,0 +1,226 @@
+{
+  "app": {
+    "name": "TEDU Guide",
+    "tagline": "Indoor navigation for TED University"
+  },
+  "home": {
+    "title": "Where do you want to go?",
+    "searchLabel": "Search for a room, person or place",
+    "searchPlaceholder": "e.g. D232 or Çapın",
+    "searchButton": "Search",
+    "voiceButton": "Ask by voice",
+    "quick": {
+      "map": "Browse map",
+      "position": "Set my position",
+      "accessible": "Step-free routes",
+      "settings": "Settings"
+    },
+    "quickNav": "Quick actions",
+    "youAre": "Your position: floor {{floor}}",
+    "noPosition": "Position not set yet",
+    "stepFreeOn": "step-free mode on"
+  },
+  "language": {
+    "switchLabel": "Change language",
+    "en": "English",
+    "tr": "Türkçe"
+  },
+  "common": {
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "cancel": "Cancel",
+    "go": "Go",
+    "home": "Go to the home screen",
+    "navigateTo": "Navigate to {{place}}",
+    "blockFloor": "Block {{block}} · floor {{floor}}"
+  },
+  "types": {
+    "classroom": "Classroom",
+    "office": "Office",
+    "lab": "Laboratory",
+    "amphitheatre": "Amphitheatre",
+    "studio": "Studio",
+    "meeting": "Meeting room",
+    "library": "Library",
+    "study": "Study area",
+    "wc": "Restroom",
+    "prayer": "Prayer room",
+    "kitchenette": "Kitchenette",
+    "cafe": "Cafeteria",
+    "technical": "Technical room",
+    "storage": "Storage",
+    "reserved": "Reserved area",
+    "terrace": "Terrace",
+    "info": "Info desk",
+    "other": "Other"
+  },
+  "offline": {
+    "banner": "Offline – showing what is saved on this phone",
+    "lastRoute": "Offline – showing last route",
+    "showLast": "Show my last route"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "ROUTE_NOT_FOUND": "No route was found to this place.",
+    "NO_ACCESSIBLE_ROUTE": "There is no step-free route to this place.",
+    "POSITION_OFF_GRAPH": "Your position is too far from any corridor. Please set it again.",
+    "NETWORK": "No connection to the server.",
+    "TIMEOUT": "The server took too long to answer.",
+    "LOCATION_NOT_FOUND": "This place was not found."
+  },
+  "search": {
+    "title": "Search",
+    "searching": "Searching…",
+    "parsedBy": "Understood by {{by}} in {{ms}} ms",
+    "by": {
+      "fastpath": "room code",
+      "llm": "AI",
+      "rules": "keyword rules"
+    },
+    "verified": "checked against the campus database",
+    "whichOne": "Which one do you mean?",
+    "noResults": "Nothing found for “{{q}}”.",
+    "noResultsHint": "Try a room code like D232, a person's surname, or a place like “library”.",
+    "people": "People",
+    "places_one": "{{count}} place",
+    "places_other": "{{count}} places"
+  },
+  "voice": {
+    "notHeard": "Sorry, I did not hear anything.",
+    "stop": "Stop listening",
+    "listening": "Listening…"
+  },
+  "place": {
+    "title": "Place",
+    "stepFree": "Step-free access",
+    "occupants": "Who works here",
+    "hours": "Opening hours",
+    "showOnMap": "Show on the map"
+  },
+  "person": {
+    "title": "Person",
+    "noRoom": "Room not known",
+    "navigateToOffice": "Navigate to the office",
+    "roomUnknown": "This office is not on our maps yet."
+  },
+  "map": {
+    "title": "{{block}} Block map",
+    "ariaLabel": "Floor plan, floor {{floor}}",
+    "navigateHere": "Navigate here",
+    "you": "You are here",
+    "notAligned": "Floor not aligned yet",
+    "floors": "Floors",
+    "floorN": "Floor {{floor}}",
+    "tapHint": "Tap a blue circle to see the room and get a route."
+  },
+  "position": {
+    "title": "Where are you?",
+    "intro": "Choose the room you are next to, tap your spot on the map, or scan a QR sticker.",
+    "how": "How to set your position",
+    "mode": {
+      "list": "Room list",
+      "map": "Map",
+      "qr": "QR code"
+    },
+    "filter": "Filter rooms",
+    "tapMap": "Tap the map where you are standing.",
+    "confirm": "Use this position",
+    "qrUnknown": "This QR code is not a TEDU Guide code."
+  },
+  "qr": {
+    "camera": "Camera view for QR scanning",
+    "noCamera": "No camera available. Type the code printed under the QR sticker instead.",
+    "typeCode": "Code printed on the sticker",
+    "useCode": "Use code"
+  },
+  "navigate": {
+    "title": "Navigation",
+    "noDestination": "No destination chosen yet.",
+    "to": "To {{place}}",
+    "finding": "Finding the best route…",
+    "allowStairs": "Show a route with stairs",
+    "setPosition": "Set my position again",
+    "rerouting": "You left the route – finding a new one…",
+    "preview": "Route preview",
+    "summary": "{{m}} m · about {{min}} min · floors {{floors}}",
+    "stepFreeRoute": "Step-free route",
+    "stepOf": "Step {{n}} of {{total}}",
+    "start": "Start",
+    "next": "Next step",
+    "voiceOn": "Voice on",
+    "voiceOff": "Voice off",
+    "end": "End",
+    "simulate": "Demo: simulate the walk",
+    "steps": "All steps"
+  },
+  "arrived": {
+    "title": "You have arrived",
+    "spoken": "You have arrived at {{place}}",
+    "newSearch": "New search"
+  },
+  "consent": {
+    "title": "Before you start",
+    "intro": "TEDU Guide helps you find your way inside TED University buildings. To do that it uses:",
+    "text": "What you type or say (for example “Where is D232?”) to understand where you want to go.",
+    "position": "Your position in the building, only if you allow it: a point you pick on the map, a QR code you scan, or (Android app only) the WiFi signals your phone can hear.",
+    "notStored": "We use these only to answer your request. We do not store your position and we do not need your name, an account or a login.",
+    "voice": "Voice input: if you use the microphone, your browser's speech service turns your voice into text. In Google Chrome the audio is sent to Google.",
+    "more1": "If your question is not a simple room code, only its text is sent to OpenAI to be understood – no position, name or device data.",
+    "more2": "Your settings and your last route stay in this browser so the app can work for a short time without internet.",
+    "more3": "Under KVKK (Law 6698, Article 11) you can ask what data is processed about you. You can change this choice any time in Settings.",
+    "readMore": "Read more",
+    "less": "Show less",
+    "allow": "Allow position",
+    "manualOnly": "Manual position only",
+    "manualHint": "With “Manual position only” the app never uses the camera or WiFi signals; you choose your position yourself."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "stepFree": "Step-free routes",
+    "stepFreeHint": "Only lifts and ramps, no stairs",
+    "voice": "Spoken instructions",
+    "voiceHint": "Read every step aloud",
+    "voiceUnsupported": "Not supported by this browser",
+    "haptics": "Vibration at turns",
+    "hapticsHint": "1 pulse = left, 2 pulses = right",
+    "privacy": "Privacy",
+    "consentGranted": "Position allowed (map, QR code, WiFi in the Android app).",
+    "consentManual": "Manual position only.",
+    "changeConsent": "Change privacy choice"
+  },
+  "admin": {
+    "title": "Admin",
+    "login": "Admin login",
+    "badLogin": "Wrong username or password.",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign in",
+    "logout": "Log out",
+    "nameEn": "Name (English)",
+    "nameTr": "Name (Turkish)",
+    "type": "Type",
+    "accessible": "Step-free access",
+    "hours": "Opening hours (JSON)",
+    "badHours": "Opening hours must be valid JSON, e.g. {\"Mon-Fri\": \"08:30-22:00\"}",
+    "save": "Save",
+    "filter": "Filter",
+    "rooms": "Rooms",
+    "code": "Code",
+    "floor": "Floor",
+    "edit": "Edit",
+    "room": "Room",
+    "importCsv": "Import WiFi fingerprints (CSV)",
+    "importHint": "Columns: point_label, floor, x, y, ts, device, bssid, ssid, rssi, freq",
+    "imported": "Imported {{rows}} rows.",
+    "retrain": "Retrain positioning model",
+    "noAudit": "No changes yet.",
+    "tab": {
+      "rooms": "Rooms",
+      "people": "People",
+      "model": "WiFi",
+      "audit": "Log"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "app": {
+    "name": "TEDU Guide",
+    "tagline": "TED Üniversitesi bina içi navigasyon"
+  },
+  "home": {
+    "title": "Nereye gitmek istiyorsunuz?",
+    "searchLabel": "Oda, kişi veya yer arayın",
+    "searchPlaceholder": "örn. D232 veya Çapın hoca",
+    "searchButton": "Ara",
+    "voiceButton": "Sesle sor",
+    "quick": {
+      "map": "Haritaya göz at",
+      "position": "Konumumu belirle",
+      "accessible": "Basamaksız rotalar",
+      "settings": "Ayarlar"
+    },
+    "quickNav": "Hızlı işlemler",
+    "youAre": "Konumunuz: {{floor}}. kat",
+    "noPosition": "Konum henüz belirlenmedi",
+    "stepFreeOn": "basamaksız mod açık"
+  },
+  "language": {
+    "switchLabel": "Dili değiştir",
+    "en": "English",
+    "tr": "Türkçe"
+  },
+  "common": {
+    "back": "Geri",
+    "retry": "Tekrar dene",
+    "loading": "Yükleniyor…",
+    "cancel": "İptal",
+    "go": "Git",
+    "home": "Ana ekrana dön",
+    "navigateTo": "{{place}} için yol tarifi",
+    "blockFloor": "{{block}} Blok · {{floor}}. kat"
+  },
+  "types": {
+    "classroom": "Sınıf",
+    "office": "Ofis",
+    "lab": "Laboratuvar",
+    "amphitheatre": "Amfi",
+    "studio": "Stüdyo",
+    "meeting": "Toplantı salonu",
+    "library": "Kütüphane",
+    "study": "Çalışma alanı",
+    "wc": "Tuvalet",
+    "prayer": "İbadethane",
+    "kitchenette": "Çay ocağı",
+    "cafe": "Kafeterya",
+    "technical": "Teknik oda",
+    "storage": "Depo",
+    "reserved": "Rezerv alan",
+    "terrace": "Teras",
+    "info": "Danışma",
+    "other": "Diğer"
+  },
+  "offline": {
+    "banner": "Çevrimdışı – bu telefonda kayıtlı olanlar gösteriliyor",
+    "lastRoute": "Çevrimdışı – son rota gösteriliyor",
+    "showLast": "Son rotamı göster"
+  },
+  "errors": {
+    "generic": "Bir sorun oluştu. Lütfen tekrar deneyin.",
+    "ROUTE_NOT_FOUND": "Bu yere rota bulunamadı.",
+    "NO_ACCESSIBLE_ROUTE": "Bu yere basamaksız bir rota yok.",
+    "POSITION_OFF_GRAPH": "Konumunuz koridorlardan çok uzak. Lütfen yeniden belirleyin.",
+    "NETWORK": "Sunucuya bağlanılamıyor.",
+    "TIMEOUT": "Sunucu çok geç yanıt verdi.",
+    "LOCATION_NOT_FOUND": "Bu yer bulunamadı."
+  },
+  "search": {
+    "title": "Arama",
+    "searching": "Aranıyor…",
+    "parsedBy": "{{by}} ile {{ms}} ms içinde anlaşıldı",
+    "by": {
+      "fastpath": "oda kodu",
+      "llm": "yapay zekâ",
+      "rules": "anahtar kelime kuralları"
+    },
+    "verified": "kampüs veritabanıyla doğrulandı",
+    "whichOne": "Hangisini kastediyorsunuz?",
+    "noResults": "“{{q}}” için sonuç bulunamadı.",
+    "noResultsHint": "D232 gibi bir oda kodu, bir soyadı veya “kütüphane” gibi bir yer deneyin.",
+    "people": "Kişiler",
+    "places_one": "{{count}} yer",
+    "places_other": "{{count}} yer"
+  },
+  "voice": {
+    "notHeard": "Üzgünüm, bir şey duyamadım.",
+    "stop": "Dinlemeyi durdur",
+    "listening": "Dinleniyor…"
+  },
+  "place": {
+    "title": "Yer",
+    "stepFree": "Basamaksız erişim",
+    "occupants": "Burada kimler çalışıyor",
+    "hours": "Açılış saatleri",
+    "showOnMap": "Haritada göster"
+  },
+  "person": {
+    "title": "Kişi",
+    "noRoom": "Oda bilinmiyor",
+    "navigateToOffice": "Ofise yol tarifi",
+    "roomUnknown": "Bu ofis henüz haritalarımızda yok."
+  },
+  "map": {
+    "title": "{{block}} Blok haritası",
+    "ariaLabel": "Kat planı, {{floor}}. kat",
+    "navigateHere": "Buraya git",
+    "you": "Buradasınız",
+    "notAligned": "Kat henüz hizalanmadı",
+    "floors": "Katlar",
+    "floorN": "{{floor}}. kat",
+    "tapHint": "Odayı görmek ve rota almak için mavi daireye dokunun."
+  },
+  "position": {
+    "title": "Neredesiniz?",
+    "intro": "Yanında olduğunuz odayı seçin, haritada yerinize dokunun veya bir QR etiketi okutun.",
+    "how": "Konumu belirleme yolu",
+    "mode": {
+      "list": "Oda listesi",
+      "map": "Harita",
+      "qr": "QR kod"
+    },
+    "filter": "Odaları filtrele",
+    "tapMap": "Haritada durduğunuz yere dokunun.",
+    "confirm": "Bu konumu kullan",
+    "qrUnknown": "Bu QR kod bir TEDU Guide kodu değil."
+  },
+  "qr": {
+    "camera": "QR okuma için kamera görüntüsü",
+    "noCamera": "Kamera yok. QR etiketinin altındaki kodu yazın.",
+    "typeCode": "Etiketteki kod",
+    "useCode": "Kodu kullan"
+  },
+  "navigate": {
+    "title": "Yol tarifi",
+    "noDestination": "Henüz bir hedef seçilmedi.",
+    "to": "{{place}} hedefine",
+    "finding": "En iyi rota bulunuyor…",
+    "allowStairs": "Merdivenli rotayı göster",
+    "setPosition": "Konumumu yeniden belirle",
+    "rerouting": "Rotadan çıktınız – yeni rota bulunuyor…",
+    "preview": "Rota önizlemesi",
+    "summary": "{{m}} m · yaklaşık {{min}} dk · katlar {{floors}}",
+    "stepFreeRoute": "Basamaksız rota",
+    "stepOf": "Adım {{n}} / {{total}}",
+    "start": "Başla",
+    "next": "Sonraki adım",
+    "voiceOn": "Ses açık",
+    "voiceOff": "Ses kapalı",
+    "end": "Bitir",
+    "simulate": "Demo: yürüyüşü canlandır",
+    "steps": "Tüm adımlar"
+  },
+  "arrived": {
+    "title": "Vardınız",
+    "spoken": "{{place}} konumuna vardınız",
+    "newSearch": "Yeni arama"
+  },
+  "consent": {
+    "title": "Başlamadan önce",
+    "intro": "TEDU Guide, TED Üniversitesi binalarında yolunuzu bulmanıza yardım eder. Bunun için şunları kullanır:",
+    "text": "Yazdığınız veya söylediğiniz soru (örneğin “D232 nerede?”): nereye gitmek istediğinizi anlamak için.",
+    "position": "Bina içindeki konumunuz, yalnızca izin verirseniz: haritada seçtiğiniz bir nokta, okuttuğunuz bir QR kod veya (yalnızca Android uygulamasında) telefonunuzun algıladığı WiFi sinyalleri.",
+    "notStored": "Bu bilgileri yalnızca isteğinizi yanıtlamak için kullanırız. Konumunuzu saklamayız; adınıza, bir hesaba veya girişe ihtiyacımız yoktur.",
+    "voice": "Sesli giriş: Mikrofonu kullanırsanız tarayıcınızın konuşma hizmeti sesinizi yazıya çevirir. Google Chrome'da ses kaydı Google'a gönderilir.",
+    "more1": "Sorunuz basit bir oda kodu değilse anlaşılması için yalnızca metni OpenAI'a gönderilir – konum, ad veya cihaz bilgisi gönderilmez.",
+    "more2": "Ayarlarınız ve son rotanız, uygulama kısa süre internetsiz çalışabilsin diye bu tarayıcıda kalır.",
+    "more3": "KVKK (6698 sayılı Kanun, 11. madde) uyarınca hakkınızda hangi verilerin işlendiğini sorabilirsiniz. Bu seçimi Ayarlar'dan istediğiniz zaman değiştirebilirsiniz.",
+    "readMore": "Devamını oku",
+    "less": "Daha az göster",
+    "allow": "Konuma izin ver",
+    "manualOnly": "Yalnızca elle konum",
+    "manualHint": "“Yalnızca elle konum” seçilirse uygulama kamerayı ve WiFi sinyallerini hiç kullanmaz; konumunuzu kendiniz seçersiniz."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "stepFree": "Basamaksız rotalar",
+    "stepFreeHint": "Yalnızca asansör ve rampa, merdiven yok",
+    "voice": "Sesli yönlendirme",
+    "voiceHint": "Her adımı sesli oku",
+    "voiceUnsupported": "Bu tarayıcı desteklemiyor",
+    "haptics": "Dönüşlerde titreşim",
+    "hapticsHint": "1 titreşim = sol, 2 titreşim = sağ",
+    "privacy": "Gizlilik",
+    "consentGranted": "Konuma izin verildi (harita, QR kod, Android uygulamasında WiFi).",
+    "consentManual": "Yalnızca elle konum.",
+    "changeConsent": "Gizlilik seçimini değiştir"
+  },
+  "admin": {
+    "title": "Yönetim",
+    "login": "Yönetici girişi",
+    "badLogin": "Kullanıcı adı veya şifre hatalı.",
+    "username": "Kullanıcı adı",
+    "password": "Şifre",
+    "signIn": "Giriş yap",
+    "logout": "Çıkış",
+    "nameEn": "Ad (İngilizce)",
+    "nameTr": "Ad (Türkçe)",
+    "type": "Tür",
+    "accessible": "Basamaksız erişim",
+    "hours": "Açılış saatleri (JSON)",
+    "badHours": "Açılış saatleri geçerli JSON olmalı, örn. {\"Pzt-Cum\": \"08:30-22:00\"}",
+    "save": "Kaydet",
+    "filter": "Filtrele",
+    "rooms": "Odalar",
+    "code": "Kod",
+    "floor": "Kat",
+    "edit": "Düzenle",
+    "room": "Oda",
+    "importCsv": "WiFi parmak izlerini içe aktar (CSV)",
+    "importHint": "Sütunlar: point_label, floor, x, y, ts, device, bssid, ssid, rssi, freq",
+    "imported": "{{rows}} satır içe aktarıldı.",
+    "retrain": "Konum modelini yeniden eğit",
+    "noAudit": "Henüz değişiklik yok.",
+    "tab": {
+      "rooms": "Odalar",
+      "people": "Kişiler",
+      "model": "WiFi",
+      "audit": "Kayıt"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '@fontsource/jetbrains-mono/400.css';
+import './styles/index.css';
+import './i18n';
+import { App } from './App';
+
+/**
+ * Mock API (MSW) is used in `--mode mock` builds, when VITE_USE_MOCK=1, or in `pnpm dev` when no VITE_API_URL is set.
+ * Once Area A's backend is live, set VITE_API_URL=https://<render-url>/api/v1 and the mock is off.
+ */
+const useMock =
+  import.meta.env.MODE === 'mock' || import.meta.env.VITE_USE_MOCK === '1' || (import.meta.env.DEV && !import.meta.env.VITE_API_URL);
+
+async function start() {
+  if (useMock) {
+    const { worker } = await import('./mocks/browser');
+    await worker.start({ onUnhandledRequest: 'bypass', quiet: true });
+  } else if ('serviceWorker' in navigator && import.meta.env.PROD) {
+    // offline support (B-17): only in real builds, never together with the mock worker
+    const { registerSW } = await import('virtual:pwa-register');
+    registerSW({ immediate: true });
+  }
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+}
+
+void start();

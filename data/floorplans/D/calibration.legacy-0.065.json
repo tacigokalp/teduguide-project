@@ -1,0 +1,55 @@
+{
+  "_status": "ESTIMATE until the S-04 campus measurement. metersPerPt comes from office widths (~52 pt ≈ 3.4 m). Floor transforms were fitted on rooms stacked above each other (offices 1-6, kitchenette, WCs, electrical room).",
+  "block": "D",
+  "metersPerPt": 0.065,
+  "reference": "floor 2 page points",
+  "floors": {
+    "2": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": true
+    },
+    "1": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": true
+    },
+    "0": {
+      "s": 1.0437,
+      "tx": -106.4,
+      "ty": -67.0,
+      "aligned": true,
+      "residualPt": 2.9
+    },
+    "3": {
+      "s": 0.8944,
+      "tx": 3.7,
+      "ty": 50.6,
+      "aligned": true,
+      "residualPt": 7.7
+    },
+    "4": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": false,
+      "note": "No room is stacked like floor 2; align with the stair shafts during S-04."
+    },
+    "-1": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": false,
+      "note": "Different footprint; align with the stair shafts during S-04."
+    },
+    "-2": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": false,
+      "note": "Different footprint; align with the stair shafts during S-04."
+    }
+  }
+}

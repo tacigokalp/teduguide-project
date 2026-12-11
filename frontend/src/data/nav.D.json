@@ -1,0 +1,6159 @@
+{
+ "block": "D",
+ "version": 2,
+ "draft": true,
+ "_note": "DRAFT from tools/refine_graph.py: doors moved to the swing arcs found on the floor pictures, floors -2, -1 and 4 drawn. Still check it on campus and in /author/graph.",
+ "needsCampusCheck": [
+  "ALL accessible flags are assumed (stairs = false, everything else = true): check every lift, door width, threshold, ramp and the step-free route on every floor (S-09).",
+  "Shafts W-STAIR, M-STAIR and LIFT are assumed to serve every floor -2..4 and to be the same shaft on each floor: check that each stair/lift really stops on every floor.",
+  "Floors -2, -1 and 4 are not aligned (calibration.json aligned=false): their metres are in their own frame. Only the links through the shafts connect them; align them during S-04.",
+  "Rooms with two doors (amphitheatres, big rooms) have ONE door node (the found door nearest the room marker); add the second door in /author/graph if needed.",
+  "Floor -2: door read by eye from the plan (no swing arc found): D-2-1, D-2-2, D-2-7.",
+  "Floor -2: door NOT found on the plan, kept at the draft / nearest-corridor spot: CB204.",
+  "Floor -1: door read by eye from the plan (no swing arc found): D-1-1, D-1-2, D-1-6, DB022.",
+  "Floor 0: open area, node at the room marker (no door of its own): D0-13.",
+  "Floor 0: door NOT found on the plan, kept at the draft / nearest-corridor spot: D0-7.",
+  "Floor 3: door read by eye from the plan (no swing arc found): D3-13, D3-13.1.",
+  "Floor 3: open area, node at the room marker (no door of its own): D3-13.2.",
+  "Floor 4: door read by eye from the plan (no swing arc found): D402.",
+  "Floor 4: open area, node at the room marker (no door of its own): D4-6, D4-8.",
+  "Floor -2: the route to the prayer rooms, room 7 (Depo) and room 10 goes through the open area south of the lobby (garage side, glass double door at x~72): check that it is open to students and step-free.",
+  "Floor -2: CB204 (atelier) has no door on the plan; where is its entrance?",
+  "Floor 0: three entrances (south main door, north double door, west side door by the stairs): check which are in use and which are step-free.",
+  "Floor 4: the library and the 24/7 workspace are open plan; their nodes sit at the room markers. Check the library entrance/gates and whether the 24/7 area is reached through the library.",
+  "Floors 0-2: the gallery in front of the big rooms (y~9) and floor 3's corridor (y~17.8) are assumed walkable end to end."
+ ],
+ "nodes": [
+  {
+   "id": "D-2-doo-0",
+   "floor": -2,
+   "x": 35.56,
+   "y": 15.58,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-1",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-1",
+   "floor": -2,
+   "x": 37.14,
+   "y": 21.98,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-2",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-2",
+   "floor": -2,
+   "x": 43.56,
+   "y": 22.37,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-3",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-3",
+   "floor": -2,
+   "x": 43.6,
+   "y": 20.34,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-4",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-4",
+   "floor": -2,
+   "x": 49.77,
+   "y": 17.49,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-5",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-5",
+   "floor": -2,
+   "x": 56.55,
+   "y": 17.49,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-6",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-6",
+   "floor": -2,
+   "x": 66.46,
+   "y": 12.56,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-7",
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-7",
+   "floor": -2,
+   "x": 67.05,
+   "y": 12.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-8",
+   "floor": -2,
+   "x": 73.43,
+   "y": 14.33,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-8",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-9",
+   "floor": -2,
+   "x": 74.71,
+   "y": 14.35,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-9",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-10",
+   "floor": -2,
+   "x": 77.9,
+   "y": 10.18,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-2-10",
+   "refCode": null
+  },
+  {
+   "id": "D-2-doo-11",
+   "floor": -2,
+   "x": 77.26,
+   "y": 9.94,
+   "kind": "door",
+   "accessible": true,
+   "room": "CB204",
+   "refCode": null
+  },
+  {
+   "id": "D-2-sta-12",
+   "floor": -2,
+   "x": 13.13,
+   "y": 17.58,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D--2-W-STAIR"
+  },
+  {
+   "id": "D-2-ele-13",
+   "floor": -2,
+   "x": 38.47,
+   "y": 19.12,
+   "kind": "elevator",
+   "accessible": true,
+   "room": null,
+   "refCode": "D--2-LIFT"
+  },
+  {
+   "id": "D-2-sta-14",
+   "floor": -2,
+   "x": 52.42,
+   "y": 18.66,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D--2-M-STAIR"
+  },
+  {
+   "id": "D-2-cor-15",
+   "floor": -2,
+   "x": 51.84,
+   "y": 17.5,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-16",
+   "floor": -2,
+   "x": 36.64,
+   "y": 15.34,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-17",
+   "floor": -2,
+   "x": 36.64,
+   "y": 19.12,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-18",
+   "floor": -2,
+   "x": 36.64,
+   "y": 21.9,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-19",
+   "floor": -2,
+   "x": 37.14,
+   "y": 21.9,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-20",
+   "floor": -2,
+   "x": 43.04,
+   "y": 21.9,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-21",
+   "floor": -2,
+   "x": 49.77,
+   "y": 15.34,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-22",
+   "floor": -2,
+   "x": 51.84,
+   "y": 15.34,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-23",
+   "floor": -2,
+   "x": 56.55,
+   "y": 15.34,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-24",
+   "floor": -2,
+   "x": 61.56,
+   "y": 15.34,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-25",
+   "floor": -2,
+   "x": 61.56,
+   "y": 12.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-26",
+   "floor": -2,
+   "x": 61.56,
+   "y": 9.94,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-27",
+   "floor": -2,
+   "x": 67.05,
+   "y": 9.94,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-28",
+   "floor": -2,
+   "x": 70.87,
+   "y": 9.94,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-29",
+   "floor": -2,
+   "x": 77.26,
+   "y": 9.94,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-30",
+   "floor": -2,
+   "x": 70.87,
+   "y": 12.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-31",
+   "floor": -2,
+   "x": 73.43,
+   "y": 12.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-32",
+   "floor": -2,
+   "x": 73.57,
+   "y": 12.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-33",
+   "floor": -2,
+   "x": 77.26,
+   "y": 10.18,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-34",
+   "floor": -2,
+   "x": 77.26,
+   "y": 12.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-35",
+   "floor": -2,
+   "x": 74.71,
+   "y": 12.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-36",
+   "floor": -2,
+   "x": 34.73,
+   "y": 15.34,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-37",
+   "floor": -2,
+   "x": 34.73,
+   "y": 18.66,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-38",
+   "floor": -2,
+   "x": 13.13,
+   "y": 18.66,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-2-cor-39",
+   "floor": -2,
+   "x": 35.56,
+   "y": 15.34,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-40",
+   "floor": -1,
+   "x": 31.02,
+   "y": 16.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-1-1",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-41",
+   "floor": -1,
+   "x": 32.63,
+   "y": 24.9,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-1-2",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-42",
+   "floor": -1,
+   "x": 36.1,
+   "y": 24.88,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-1-3",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-43",
+   "floor": -1,
+   "x": 38.13,
+   "y": 24.87,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-1-4",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-44",
+   "floor": -1,
+   "x": 41.08,
+   "y": 22.05,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-1-5",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-45",
+   "floor": -1,
+   "x": 42.65,
+   "y": 18.44,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-1-6",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-46",
+   "floor": -1,
+   "x": 49.07,
+   "y": 18.35,
+   "kind": "door",
+   "accessible": true,
+   "room": "D-1-7",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-47",
+   "floor": -1,
+   "x": 64.61,
+   "y": 11.77,
+   "kind": "door",
+   "accessible": true,
+   "room": "DB014",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-48",
+   "floor": -1,
+   "x": 74.27,
+   "y": 11.77,
+   "kind": "door",
+   "accessible": true,
+   "room": "DB016",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-49",
+   "floor": -1,
+   "x": 83.92,
+   "y": 11.77,
+   "kind": "door",
+   "accessible": true,
+   "room": "DB018",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-50",
+   "floor": -1,
+   "x": 86.71,
+   "y": 11.77,
+   "kind": "door",
+   "accessible": true,
+   "room": "DB020",
+   "refCode": null
+  },
+  {
+   "id": "D-1-doo-51",
+   "floor": -1,
+   "x": 94.56,
+   "y": 6.16,
+   "kind": "door",
+   "accessible": true,
+   "room": "DB022",
+   "refCode": null
+  },
+  {
+   "id": "D-1-sta-52",
+   "floor": -1,
+   "x": 1.51,
+   "y": 18.23,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D--1-W-STAIR"
+  },
+  {
+   "id": "D-1-ele-53",
+   "floor": -1,
+   "x": 34.68,
+   "y": 20.49,
+   "kind": "elevator",
+   "accessible": true,
+   "room": null,
+   "refCode": "D--1-LIFT"
+  },
+  {
+   "id": "D-1-sta-54",
+   "floor": -1,
+   "x": 52.56,
+   "y": 19.73,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D--1-M-STAIR"
+  },
+  {
+   "id": "D-1-cor-55",
+   "floor": -1,
+   "x": 51.8,
+   "y": 18.44,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-56",
+   "floor": -1,
+   "x": 32.31,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-57",
+   "floor": -1,
+   "x": 32.31,
+   "y": 20.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-58",
+   "floor": -1,
+   "x": 32.31,
+   "y": 23.61,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-59",
+   "floor": -1,
+   "x": 32.63,
+   "y": 23.61,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-60",
+   "floor": -1,
+   "x": 36.1,
+   "y": 23.61,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-61",
+   "floor": -1,
+   "x": 38.13,
+   "y": 23.61,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-62",
+   "floor": -1,
+   "x": 41.03,
+   "y": 23.61,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-63",
+   "floor": -1,
+   "x": 42.65,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-64",
+   "floor": -1,
+   "x": 42.76,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-65",
+   "floor": -1,
+   "x": 49.07,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-66",
+   "floor": -1,
+   "x": 51.8,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-67",
+   "floor": -1,
+   "x": 53.63,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-68",
+   "floor": -1,
+   "x": 53.63,
+   "y": 9.93,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-69",
+   "floor": -1,
+   "x": 57.4,
+   "y": 9.93,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-70",
+   "floor": -1,
+   "x": 64.61,
+   "y": 9.93,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-71",
+   "floor": -1,
+   "x": 74.27,
+   "y": 9.93,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-72",
+   "floor": -1,
+   "x": 83.92,
+   "y": 9.93,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-73",
+   "floor": -1,
+   "x": 86.71,
+   "y": 9.93,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-74",
+   "floor": -1,
+   "x": 93.8,
+   "y": 9.93,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-75",
+   "floor": -1,
+   "x": 93.8,
+   "y": 6.16,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-76",
+   "floor": -1,
+   "x": 29.62,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-77",
+   "floor": -1,
+   "x": 29.62,
+   "y": 19.95,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-78",
+   "floor": -1,
+   "x": 1.51,
+   "y": 19.95,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D-1-cor-79",
+   "floor": -1,
+   "x": 31.02,
+   "y": 16.29,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-80",
+   "floor": 0,
+   "x": 12.23,
+   "y": 21.47,
+   "kind": "door",
+   "accessible": true,
+   "room": "D002",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-81",
+   "floor": 0,
+   "x": 15.37,
+   "y": 20.66,
+   "kind": "door",
+   "accessible": true,
+   "room": "D004",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-82",
+   "floor": 0,
+   "x": 16.73,
+   "y": 20.56,
+   "kind": "door",
+   "accessible": true,
+   "room": "D006",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-83",
+   "floor": 0,
+   "x": 19.52,
+   "y": 20.56,
+   "kind": "door",
+   "accessible": true,
+   "room": "D008",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-84",
+   "floor": 0,
+   "x": 22.49,
+   "y": 20.56,
+   "kind": "door",
+   "accessible": true,
+   "room": "D010",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-85",
+   "floor": 0,
+   "x": 25.23,
+   "y": 20.56,
+   "kind": "door",
+   "accessible": true,
+   "room": "D012",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-86",
+   "floor": 0,
+   "x": 28.36,
+   "y": 20.4,
+   "kind": "door",
+   "accessible": true,
+   "room": "D0-7",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-87",
+   "floor": 0,
+   "x": 32.84,
+   "y": 22.26,
+   "kind": "door",
+   "accessible": true,
+   "room": "D0-8",
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-88",
+   "floor": 0,
+   "x": 33.83,
+   "y": 22.26,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-89",
+   "floor": 0,
+   "x": 37.3,
+   "y": 23.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D0-9",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-90",
+   "floor": 0,
+   "x": 40.33,
+   "y": 23.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D0-10",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-91",
+   "floor": 0,
+   "x": 42.11,
+   "y": 23.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D0-11",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-92",
+   "floor": 0,
+   "x": 44.7,
+   "y": 20.82,
+   "kind": "door",
+   "accessible": true,
+   "room": "D0-12",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-93",
+   "floor": 0,
+   "x": 57.02,
+   "y": 12.71,
+   "kind": "door",
+   "accessible": true,
+   "room": "D0-13",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-94",
+   "floor": 0,
+   "x": 58.95,
+   "y": 11.61,
+   "kind": "door",
+   "accessible": true,
+   "room": "D026",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-95",
+   "floor": 0,
+   "x": 67.41,
+   "y": 11.61,
+   "kind": "door",
+   "accessible": true,
+   "room": "D028",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-96",
+   "floor": 0,
+   "x": 75.88,
+   "y": 11.59,
+   "kind": "door",
+   "accessible": true,
+   "room": "D030",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-97",
+   "floor": 0,
+   "x": 84.34,
+   "y": 11.61,
+   "kind": "door",
+   "accessible": true,
+   "room": "D032",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-98",
+   "floor": 0,
+   "x": 30.94,
+   "y": 18.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D013",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-99",
+   "floor": 0,
+   "x": 29.3,
+   "y": 18.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D011",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-100",
+   "floor": 0,
+   "x": 26.41,
+   "y": 18.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D009",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-101",
+   "floor": 0,
+   "x": 23.68,
+   "y": 18.18,
+   "kind": "door",
+   "accessible": true,
+   "room": "D007",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-102",
+   "floor": 0,
+   "x": 20.84,
+   "y": 18.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D005",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-103",
+   "floor": 0,
+   "x": 18.01,
+   "y": 18.28,
+   "kind": "door",
+   "accessible": true,
+   "room": "D003",
+   "refCode": null
+  },
+  {
+   "id": "D0-doo-104",
+   "floor": 0,
+   "x": 15.19,
+   "y": 18.18,
+   "kind": "door",
+   "accessible": true,
+   "room": "D001",
+   "refCode": null
+  },
+  {
+   "id": "D0-sta-105",
+   "floor": 0,
+   "x": 10.06,
+   "y": 17.33,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-0-W-STAIR"
+  },
+  {
+   "id": "D0-ele-106",
+   "floor": 0,
+   "x": 39.05,
+   "y": 19.49,
+   "kind": "elevator",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-0-LIFT"
+  },
+  {
+   "id": "D0-sta-107",
+   "floor": 0,
+   "x": 54.92,
+   "y": 18.91,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-0-M-STAIR"
+  },
+  {
+   "id": "D0-cor-108",
+   "floor": 0,
+   "x": 54.34,
+   "y": 17.58,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-ent-109",
+   "floor": 0,
+   "x": 40.54,
+   "y": 4.78,
+   "kind": "entrance",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-0-S-ENTRANCE"
+  },
+  {
+   "id": "D0-ent-110",
+   "floor": 0,
+   "x": 47.36,
+   "y": 26.38,
+   "kind": "entrance",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-0-N-ENTRANCE"
+  },
+  {
+   "id": "D0-ent-111",
+   "floor": 0,
+   "x": 8.48,
+   "y": 18.91,
+   "kind": "entrance",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-0-W-ENTRANCE"
+  },
+  {
+   "id": "D0-cor-112",
+   "floor": 0,
+   "x": 9.64,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-113",
+   "floor": 0,
+   "x": 10.06,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-114",
+   "floor": 0,
+   "x": 12.23,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-115",
+   "floor": 0,
+   "x": 15.19,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-116",
+   "floor": 0,
+   "x": 15.37,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-117",
+   "floor": 0,
+   "x": 16.73,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-118",
+   "floor": 0,
+   "x": 18.01,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-119",
+   "floor": 0,
+   "x": 19.52,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-120",
+   "floor": 0,
+   "x": 20.84,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-121",
+   "floor": 0,
+   "x": 22.49,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-122",
+   "floor": 0,
+   "x": 23.68,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-123",
+   "floor": 0,
+   "x": 25.23,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-124",
+   "floor": 0,
+   "x": 26.41,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-125",
+   "floor": 0,
+   "x": 28.36,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-126",
+   "floor": 0,
+   "x": 29.3,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-127",
+   "floor": 0,
+   "x": 30.94,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-128",
+   "floor": 0,
+   "x": 33.83,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-129",
+   "floor": 0,
+   "x": 37.47,
+   "y": 19.41,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-130",
+   "floor": 0,
+   "x": 37.47,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-131",
+   "floor": 0,
+   "x": 40.33,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-132",
+   "floor": 0,
+   "x": 42.11,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-133",
+   "floor": 0,
+   "x": 44.7,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-134",
+   "floor": 0,
+   "x": 45.11,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-135",
+   "floor": 0,
+   "x": 37.47,
+   "y": 15.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-136",
+   "floor": 0,
+   "x": 40.54,
+   "y": 15.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-137",
+   "floor": 0,
+   "x": 40.54,
+   "y": 14.92,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-138",
+   "floor": 0,
+   "x": 40.54,
+   "y": 8.69,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-139",
+   "floor": 0,
+   "x": 58.95,
+   "y": 8.69,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-140",
+   "floor": 0,
+   "x": 67.41,
+   "y": 8.69,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-141",
+   "floor": 0,
+   "x": 75.88,
+   "y": 8.69,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-142",
+   "floor": 0,
+   "x": 84.34,
+   "y": 8.69,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-143",
+   "floor": 0,
+   "x": 91.22,
+   "y": 8.69,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-144",
+   "floor": 0,
+   "x": 49.35,
+   "y": 14.92,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-145",
+   "floor": 0,
+   "x": 54.34,
+   "y": 14.92,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-146",
+   "floor": 0,
+   "x": 49.35,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-147",
+   "floor": 0,
+   "x": 47.36,
+   "y": 20.32,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D0-cor-148",
+   "floor": 0,
+   "x": 47.36,
+   "y": 25.14,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-149",
+   "floor": 1,
+   "x": 12.2,
+   "y": 21.31,
+   "kind": "door",
+   "accessible": true,
+   "room": "D102",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-150",
+   "floor": 1,
+   "x": 15.35,
+   "y": 20.68,
+   "kind": "door",
+   "accessible": true,
+   "room": "D104",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-151",
+   "floor": 1,
+   "x": 16.74,
+   "y": 20.68,
+   "kind": "door",
+   "accessible": true,
+   "room": "D106",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-152",
+   "floor": 1,
+   "x": 19.48,
+   "y": 20.53,
+   "kind": "door",
+   "accessible": true,
+   "room": "D108",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-153",
+   "floor": 1,
+   "x": 22.47,
+   "y": 20.58,
+   "kind": "door",
+   "accessible": true,
+   "room": "D110",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-154",
+   "floor": 1,
+   "x": 25.32,
+   "y": 20.68,
+   "kind": "door",
+   "accessible": true,
+   "room": "D112",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-155",
+   "floor": 1,
+   "x": 30.96,
+   "y": 20.58,
+   "kind": "door",
+   "accessible": true,
+   "room": "D1-7",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-156",
+   "floor": 1,
+   "x": 33.76,
+   "y": 20.66,
+   "kind": "door",
+   "accessible": true,
+   "room": "D1-8",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-157",
+   "floor": 1,
+   "x": 37.32,
+   "y": 23.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D1-9",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-158",
+   "floor": 1,
+   "x": 40.36,
+   "y": 23.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D1-10",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-159",
+   "floor": 1,
+   "x": 42.15,
+   "y": 23.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D1-11",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-160",
+   "floor": 1,
+   "x": 44.75,
+   "y": 20.81,
+   "kind": "door",
+   "accessible": true,
+   "room": "D1-12",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-161",
+   "floor": 1,
+   "x": 45.71,
+   "y": 15.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D126",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-162",
+   "floor": 1,
+   "x": 59.24,
+   "y": 12.09,
+   "kind": "door",
+   "accessible": true,
+   "room": "D128",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-163",
+   "floor": 1,
+   "x": 76.1,
+   "y": 12.09,
+   "kind": "door",
+   "accessible": true,
+   "room": "D130",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-164",
+   "floor": 1,
+   "x": 30.96,
+   "y": 18.27,
+   "kind": "door",
+   "accessible": true,
+   "room": "D113",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-165",
+   "floor": 1,
+   "x": 29.21,
+   "y": 18.18,
+   "kind": "door",
+   "accessible": true,
+   "room": "D111",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-166",
+   "floor": 1,
+   "x": 26.32,
+   "y": 18.27,
+   "kind": "door",
+   "accessible": true,
+   "room": "D109",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-167",
+   "floor": 1,
+   "x": 23.67,
+   "y": 18.27,
+   "kind": "door",
+   "accessible": true,
+   "room": "D107",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-168",
+   "floor": 1,
+   "x": 20.83,
+   "y": 18.27,
+   "kind": "door",
+   "accessible": true,
+   "room": "D105",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-169",
+   "floor": 1,
+   "x": 17.93,
+   "y": 18.27,
+   "kind": "door",
+   "accessible": true,
+   "room": "D103",
+   "refCode": null
+  },
+  {
+   "id": "D1-doo-170",
+   "floor": 1,
+   "x": 15.12,
+   "y": 18.18,
+   "kind": "door",
+   "accessible": true,
+   "room": "D101",
+   "refCode": null
+  },
+  {
+   "id": "D1-sta-171",
+   "floor": 1,
+   "x": 10.14,
+   "y": 17.33,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-1-W-STAIR"
+  },
+  {
+   "id": "D1-ele-172",
+   "floor": 1,
+   "x": 39.05,
+   "y": 19.49,
+   "kind": "elevator",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-1-LIFT"
+  },
+  {
+   "id": "D1-sta-173",
+   "floor": 1,
+   "x": 55.17,
+   "y": 15.34,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-1-M-STAIR"
+  },
+  {
+   "id": "D1-cor-174",
+   "floor": 1,
+   "x": 54.34,
+   "y": 14.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-175",
+   "floor": 1,
+   "x": 8.14,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-176",
+   "floor": 1,
+   "x": 10.14,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-177",
+   "floor": 1,
+   "x": 12.2,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-178",
+   "floor": 1,
+   "x": 15.12,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-179",
+   "floor": 1,
+   "x": 15.35,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-180",
+   "floor": 1,
+   "x": 16.74,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-181",
+   "floor": 1,
+   "x": 17.93,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-182",
+   "floor": 1,
+   "x": 19.48,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-183",
+   "floor": 1,
+   "x": 20.83,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-184",
+   "floor": 1,
+   "x": 22.47,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-185",
+   "floor": 1,
+   "x": 23.67,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-186",
+   "floor": 1,
+   "x": 25.32,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-187",
+   "floor": 1,
+   "x": 26.32,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-188",
+   "floor": 1,
+   "x": 29.21,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-189",
+   "floor": 1,
+   "x": 30.96,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-190",
+   "floor": 1,
+   "x": 33.76,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-191",
+   "floor": 1,
+   "x": 37.47,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-192",
+   "floor": 1,
+   "x": 37.47,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-193",
+   "floor": 1,
+   "x": 40.36,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-194",
+   "floor": 1,
+   "x": 42.15,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-195",
+   "floor": 1,
+   "x": 44.75,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-196",
+   "floor": 1,
+   "x": 45.11,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-197",
+   "floor": 1,
+   "x": 37.47,
+   "y": 15.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-198",
+   "floor": 1,
+   "x": 40.13,
+   "y": 15.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-199",
+   "floor": 1,
+   "x": 40.13,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-200",
+   "floor": 1,
+   "x": 54.34,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-201",
+   "floor": 1,
+   "x": 59.24,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-202",
+   "floor": 1,
+   "x": 76.1,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-203",
+   "floor": 1,
+   "x": 91.22,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D1-cor-204",
+   "floor": 1,
+   "x": 54.34,
+   "y": 13.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-205",
+   "floor": 2,
+   "x": 12.22,
+   "y": 21.34,
+   "kind": "door",
+   "accessible": true,
+   "room": "D202",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-206",
+   "floor": 2,
+   "x": 15.38,
+   "y": 20.69,
+   "kind": "door",
+   "accessible": true,
+   "room": "D204",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-207",
+   "floor": 2,
+   "x": 16.77,
+   "y": 20.6,
+   "kind": "door",
+   "accessible": true,
+   "room": "D206",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-208",
+   "floor": 2,
+   "x": 19.53,
+   "y": 20.69,
+   "kind": "door",
+   "accessible": true,
+   "room": "D208",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-209",
+   "floor": 2,
+   "x": 22.52,
+   "y": 20.6,
+   "kind": "door",
+   "accessible": true,
+   "room": "D210",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-210",
+   "floor": 2,
+   "x": 25.27,
+   "y": 20.6,
+   "kind": "door",
+   "accessible": true,
+   "room": "D212",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-211",
+   "floor": 2,
+   "x": 31.12,
+   "y": 20.6,
+   "kind": "door",
+   "accessible": true,
+   "room": "D2-7",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-212",
+   "floor": 2,
+   "x": 33.82,
+   "y": 20.6,
+   "kind": "door",
+   "accessible": true,
+   "room": "D2-8",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-213",
+   "floor": 2,
+   "x": 37.39,
+   "y": 23.32,
+   "kind": "door",
+   "accessible": true,
+   "room": "D2-9",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-214",
+   "floor": 2,
+   "x": 40.44,
+   "y": 23.32,
+   "kind": "door",
+   "accessible": true,
+   "room": "D2-10",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-215",
+   "floor": 2,
+   "x": 42.21,
+   "y": 23.32,
+   "kind": "door",
+   "accessible": true,
+   "room": "D2-11",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-216",
+   "floor": 2,
+   "x": 44.83,
+   "y": 20.84,
+   "kind": "door",
+   "accessible": true,
+   "room": "D2-12",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-217",
+   "floor": 2,
+   "x": 45.8,
+   "y": 15.3,
+   "kind": "door",
+   "accessible": true,
+   "room": "D224",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-218",
+   "floor": 2,
+   "x": 65.42,
+   "y": 12.09,
+   "kind": "door",
+   "accessible": true,
+   "room": "D226",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-219",
+   "floor": 2,
+   "x": 67.99,
+   "y": 12.09,
+   "kind": "door",
+   "accessible": true,
+   "room": "D228",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-220",
+   "floor": 2,
+   "x": 82.55,
+   "y": 12.09,
+   "kind": "door",
+   "accessible": true,
+   "room": "D230",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-221",
+   "floor": 2,
+   "x": 85.19,
+   "y": 12.09,
+   "kind": "door",
+   "accessible": true,
+   "room": "D232",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-222",
+   "floor": 2,
+   "x": 32.22,
+   "y": 18.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D213",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-223",
+   "floor": 2,
+   "x": 29.36,
+   "y": 18.35,
+   "kind": "door",
+   "accessible": true,
+   "room": "D211",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-224",
+   "floor": 2,
+   "x": 26.37,
+   "y": 18.2,
+   "kind": "door",
+   "accessible": true,
+   "room": "D209",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-225",
+   "floor": 2,
+   "x": 23.71,
+   "y": 18.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D207",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-226",
+   "floor": 2,
+   "x": 20.87,
+   "y": 18.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D205",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-227",
+   "floor": 2,
+   "x": 17.97,
+   "y": 18.29,
+   "kind": "door",
+   "accessible": true,
+   "room": "D203",
+   "refCode": null
+  },
+  {
+   "id": "D2-doo-228",
+   "floor": 2,
+   "x": 15.16,
+   "y": 18.2,
+   "kind": "door",
+   "accessible": true,
+   "room": "D201",
+   "refCode": null
+  },
+  {
+   "id": "D2-sta-229",
+   "floor": 2,
+   "x": 10.14,
+   "y": 17.33,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-2-W-STAIR"
+  },
+  {
+   "id": "D2-ele-230",
+   "floor": 2,
+   "x": 39.05,
+   "y": 19.49,
+   "kind": "elevator",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-2-LIFT"
+  },
+  {
+   "id": "D2-sta-231",
+   "floor": 2,
+   "x": 55.17,
+   "y": 15.34,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-2-M-STAIR"
+  },
+  {
+   "id": "D2-cor-232",
+   "floor": 2,
+   "x": 54.34,
+   "y": 14.01,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-233",
+   "floor": 2,
+   "x": 8.14,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-234",
+   "floor": 2,
+   "x": 10.14,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-235",
+   "floor": 2,
+   "x": 12.22,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-236",
+   "floor": 2,
+   "x": 15.16,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-237",
+   "floor": 2,
+   "x": 15.38,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-238",
+   "floor": 2,
+   "x": 16.77,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-239",
+   "floor": 2,
+   "x": 17.97,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-240",
+   "floor": 2,
+   "x": 19.53,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-241",
+   "floor": 2,
+   "x": 20.87,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-242",
+   "floor": 2,
+   "x": 22.52,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-243",
+   "floor": 2,
+   "x": 23.71,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-244",
+   "floor": 2,
+   "x": 25.27,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-245",
+   "floor": 2,
+   "x": 26.37,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-246",
+   "floor": 2,
+   "x": 29.36,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-247",
+   "floor": 2,
+   "x": 31.12,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-248",
+   "floor": 2,
+   "x": 32.22,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-249",
+   "floor": 2,
+   "x": 33.82,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-250",
+   "floor": 2,
+   "x": 37.47,
+   "y": 19.49,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-251",
+   "floor": 2,
+   "x": 37.47,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-252",
+   "floor": 2,
+   "x": 40.44,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-253",
+   "floor": 2,
+   "x": 42.21,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-254",
+   "floor": 2,
+   "x": 44.83,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-255",
+   "floor": 2,
+   "x": 45.11,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-256",
+   "floor": 2,
+   "x": 37.47,
+   "y": 16.08,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-257",
+   "floor": 2,
+   "x": 40.13,
+   "y": 16.08,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-258",
+   "floor": 2,
+   "x": 40.13,
+   "y": 15.3,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-259",
+   "floor": 2,
+   "x": 40.13,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-260",
+   "floor": 2,
+   "x": 54.34,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-261",
+   "floor": 2,
+   "x": 65.42,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-262",
+   "floor": 2,
+   "x": 67.99,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-263",
+   "floor": 2,
+   "x": 82.55,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-264",
+   "floor": 2,
+   "x": 85.19,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-265",
+   "floor": 2,
+   "x": 91.22,
+   "y": 8.86,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D2-cor-266",
+   "floor": 2,
+   "x": 54.34,
+   "y": 13.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-267",
+   "floor": 3,
+   "x": 12.46,
+   "y": 21.31,
+   "kind": "door",
+   "accessible": true,
+   "room": "D302",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-268",
+   "floor": 3,
+   "x": 14.11,
+   "y": 20.64,
+   "kind": "door",
+   "accessible": true,
+   "room": "D304",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-269",
+   "floor": 3,
+   "x": 16.83,
+   "y": 20.54,
+   "kind": "door",
+   "accessible": true,
+   "room": "D306",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-270",
+   "floor": 3,
+   "x": 19.56,
+   "y": 20.48,
+   "kind": "door",
+   "accessible": true,
+   "room": "D308",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-271",
+   "floor": 3,
+   "x": 22.54,
+   "y": 20.54,
+   "kind": "door",
+   "accessible": true,
+   "room": "D310",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-272",
+   "floor": 3,
+   "x": 25.27,
+   "y": 20.54,
+   "kind": "door",
+   "accessible": true,
+   "room": "D312",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-273",
+   "floor": 3,
+   "x": 30.99,
+   "y": 20.54,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-7",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-274",
+   "floor": 3,
+   "x": 33.77,
+   "y": 20.54,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-8",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-275",
+   "floor": 3,
+   "x": 37.32,
+   "y": 23.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-9",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-276",
+   "floor": 3,
+   "x": 40.35,
+   "y": 23.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-10",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-277",
+   "floor": 3,
+   "x": 42.12,
+   "y": 23.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-11",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-278",
+   "floor": 3,
+   "x": 44.72,
+   "y": 20.78,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-12",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-279",
+   "floor": 3,
+   "x": 63.06,
+   "y": 13.05,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-13",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-280",
+   "floor": 3,
+   "x": 46.36,
+   "y": 17.66,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-13.1",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-281",
+   "floor": 3,
+   "x": 59.6,
+   "y": 18.5,
+   "kind": "door",
+   "accessible": true,
+   "room": "D3-13.2",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-282",
+   "floor": 3,
+   "x": 32.18,
+   "y": 18.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D313",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-283",
+   "floor": 3,
+   "x": 29.35,
+   "y": 18.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D311",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-284",
+   "floor": 3,
+   "x": 26.46,
+   "y": 18.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D309",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-285",
+   "floor": 3,
+   "x": 23.63,
+   "y": 18.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D307",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-286",
+   "floor": 3,
+   "x": 20.9,
+   "y": 18.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D305",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-287",
+   "floor": 3,
+   "x": 18.02,
+   "y": 18.24,
+   "kind": "door",
+   "accessible": true,
+   "room": "D303",
+   "refCode": null
+  },
+  {
+   "id": "D3-doo-288",
+   "floor": 3,
+   "x": 15.21,
+   "y": 18.14,
+   "kind": "door",
+   "accessible": true,
+   "room": "D301",
+   "refCode": null
+  },
+  {
+   "id": "D3-sta-289",
+   "floor": 3,
+   "x": 10.14,
+   "y": 17.33,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-3-W-STAIR"
+  },
+  {
+   "id": "D3-ele-290",
+   "floor": 3,
+   "x": 39.05,
+   "y": 19.49,
+   "kind": "elevator",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-3-LIFT"
+  },
+  {
+   "id": "D3-sta-291",
+   "floor": 3,
+   "x": 54.09,
+   "y": 18.49,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-3-M-STAIR"
+  },
+  {
+   "id": "D3-cor-292",
+   "floor": 3,
+   "x": 54.0,
+   "y": 17.58,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-293",
+   "floor": 3,
+   "x": 8.56,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-294",
+   "floor": 3,
+   "x": 10.14,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-295",
+   "floor": 3,
+   "x": 12.46,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-296",
+   "floor": 3,
+   "x": 14.11,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-297",
+   "floor": 3,
+   "x": 15.21,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-298",
+   "floor": 3,
+   "x": 16.83,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-299",
+   "floor": 3,
+   "x": 18.02,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-300",
+   "floor": 3,
+   "x": 19.56,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-301",
+   "floor": 3,
+   "x": 20.9,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-302",
+   "floor": 3,
+   "x": 22.54,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-303",
+   "floor": 3,
+   "x": 23.63,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-304",
+   "floor": 3,
+   "x": 25.27,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-305",
+   "floor": 3,
+   "x": 26.46,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-306",
+   "floor": 3,
+   "x": 29.35,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-307",
+   "floor": 3,
+   "x": 30.99,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-308",
+   "floor": 3,
+   "x": 32.18,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-309",
+   "floor": 3,
+   "x": 33.77,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-310",
+   "floor": 3,
+   "x": 37.47,
+   "y": 19.57,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-311",
+   "floor": 3,
+   "x": 37.47,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-312",
+   "floor": 3,
+   "x": 40.35,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-313",
+   "floor": 3,
+   "x": 42.12,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-314",
+   "floor": 3,
+   "x": 44.72,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-315",
+   "floor": 3,
+   "x": 44.95,
+   "y": 22.56,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-316",
+   "floor": 3,
+   "x": 37.47,
+   "y": 16.0,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-317",
+   "floor": 3,
+   "x": 46.36,
+   "y": 16.0,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-318",
+   "floor": 3,
+   "x": 54.0,
+   "y": 16.0,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-319",
+   "floor": 3,
+   "x": 59.6,
+   "y": 16.0,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-320",
+   "floor": 3,
+   "x": 63.06,
+   "y": 16.0,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D3-cor-321",
+   "floor": 3,
+   "x": 82.5,
+   "y": 16.0,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-322",
+   "floor": 4,
+   "x": 14.38,
+   "y": 17.5,
+   "kind": "door",
+   "accessible": true,
+   "room": "D402",
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-323",
+   "floor": 4,
+   "x": 42.81,
+   "y": 19.62,
+   "kind": "door",
+   "accessible": true,
+   "room": "D404",
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-324",
+   "floor": 4,
+   "x": 49.45,
+   "y": 15.36,
+   "kind": "door",
+   "accessible": true,
+   "room": "D4-3",
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-325",
+   "floor": 4,
+   "x": 53.85,
+   "y": 16.16,
+   "kind": "door",
+   "accessible": true,
+   "room": "D4-4",
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-326",
+   "floor": 4,
+   "x": 54.44,
+   "y": 16.16,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-327",
+   "floor": 4,
+   "x": 56.62,
+   "y": 16.16,
+   "kind": "door",
+   "accessible": true,
+   "room": "D4-5",
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-328",
+   "floor": 4,
+   "x": 56.04,
+   "y": 16.16,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-329",
+   "floor": 4,
+   "x": 43.95,
+   "y": 10.37,
+   "kind": "door",
+   "accessible": true,
+   "room": "D4-6",
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-330",
+   "floor": 4,
+   "x": 46.82,
+   "y": 9.07,
+   "kind": "door",
+   "accessible": true,
+   "room": "D4-7",
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-331",
+   "floor": 4,
+   "x": 41.4,
+   "y": 10.37,
+   "kind": "door",
+   "accessible": true,
+   "room": "D4-8",
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-332",
+   "floor": 4,
+   "x": 41.98,
+   "y": 10.37,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-333",
+   "floor": 4,
+   "x": 19.49,
+   "y": 15.26,
+   "kind": "door",
+   "accessible": true,
+   "room": "D403",
+   "refCode": null
+  },
+  {
+   "id": "D4-doo-334",
+   "floor": 4,
+   "x": 16.12,
+   "y": 15.26,
+   "kind": "door",
+   "accessible": true,
+   "room": "D401",
+   "refCode": null
+  },
+  {
+   "id": "D4-sta-335",
+   "floor": 4,
+   "x": 10.72,
+   "y": 14.5,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-4-W-STAIR"
+  },
+  {
+   "id": "D4-ele-336",
+   "floor": 4,
+   "x": 46.61,
+   "y": 15.0,
+   "kind": "elevator",
+   "accessible": true,
+   "room": null,
+   "refCode": "D-4-LIFT"
+  },
+  {
+   "id": "D4-sta-337",
+   "floor": 4,
+   "x": 61.48,
+   "y": 16.5,
+   "kind": "stairs",
+   "accessible": false,
+   "room": null,
+   "refCode": "D-4-M-STAIR"
+  },
+  {
+   "id": "D4-cor-338",
+   "floor": 4,
+   "x": 60.98,
+   "y": 15.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-339",
+   "floor": 4,
+   "x": 10.72,
+   "y": 16.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-340",
+   "floor": 4,
+   "x": 14.38,
+   "y": 16.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-341",
+   "floor": 4,
+   "x": 16.12,
+   "y": 16.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-342",
+   "floor": 4,
+   "x": 19.49,
+   "y": 16.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-343",
+   "floor": 4,
+   "x": 21.85,
+   "y": 16.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-344",
+   "floor": 4,
+   "x": 41.79,
+   "y": 16.42,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-345",
+   "floor": 4,
+   "x": 41.79,
+   "y": 19.66,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-346",
+   "floor": 4,
+   "x": 41.79,
+   "y": 13.84,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-347",
+   "floor": 4,
+   "x": 41.98,
+   "y": 13.84,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-348",
+   "floor": 4,
+   "x": 42.79,
+   "y": 13.84,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-349",
+   "floor": 4,
+   "x": 46.61,
+   "y": 13.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-350",
+   "floor": 4,
+   "x": 49.45,
+   "y": 13.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-351",
+   "floor": 4,
+   "x": 54.44,
+   "y": 13.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-352",
+   "floor": 4,
+   "x": 56.04,
+   "y": 13.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-353",
+   "floor": 4,
+   "x": 60.98,
+   "y": 13.67,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-354",
+   "floor": 4,
+   "x": 46.78,
+   "y": 10.53,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  },
+  {
+   "id": "D4-cor-355",
+   "floor": 4,
+   "x": 46.86,
+   "y": 9.19,
+   "kind": "corridor",
+   "accessible": true,
+   "room": null,
+   "refCode": null
+  }
+ ],
+ "edges": [
+  {
+   "from": "D-2-doo-6",
+   "to": "D-2-cor-7",
+   "kind": "walk",
+   "weightM": 0.59,
+   "accessible": true
+  },
+  {
+   "from": "D-2-sta-14",
+   "to": "D-2-cor-15",
+   "kind": "walk",
+   "weightM": 1.3,
+   "accessible": false
+  },
+  {
+   "from": "D-2-ele-13",
+   "to": "D-2-cor-17",
+   "kind": "walk",
+   "weightM": 1.83,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-16",
+   "to": "D-2-cor-17",
+   "kind": "walk",
+   "weightM": 3.78,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-17",
+   "to": "D-2-cor-18",
+   "kind": "walk",
+   "weightM": 2.78,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-1",
+   "to": "D-2-cor-19",
+   "kind": "walk",
+   "weightM": 0.1,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-18",
+   "to": "D-2-cor-19",
+   "kind": "walk",
+   "weightM": 0.5,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-2",
+   "to": "D-2-cor-20",
+   "kind": "walk",
+   "weightM": 0.7,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-19",
+   "to": "D-2-cor-20",
+   "kind": "walk",
+   "weightM": 5.9,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-3",
+   "to": "D-2-cor-20",
+   "kind": "walk",
+   "weightM": 1.66,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-4",
+   "to": "D-2-cor-21",
+   "kind": "walk",
+   "weightM": 2.15,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-16",
+   "to": "D-2-cor-21",
+   "kind": "walk",
+   "weightM": 13.13,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-15",
+   "to": "D-2-cor-22",
+   "kind": "walk",
+   "weightM": 2.16,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-21",
+   "to": "D-2-cor-22",
+   "kind": "walk",
+   "weightM": 2.07,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-5",
+   "to": "D-2-cor-23",
+   "kind": "walk",
+   "weightM": 2.15,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-22",
+   "to": "D-2-cor-23",
+   "kind": "walk",
+   "weightM": 4.71,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-23",
+   "to": "D-2-cor-24",
+   "kind": "walk",
+   "weightM": 5.01,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-24",
+   "to": "D-2-cor-25",
+   "kind": "walk",
+   "weightM": 3.33,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-25",
+   "to": "D-2-cor-26",
+   "kind": "walk",
+   "weightM": 2.07,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-7",
+   "to": "D-2-cor-27",
+   "kind": "walk",
+   "weightM": 2.62,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-26",
+   "to": "D-2-cor-27",
+   "kind": "walk",
+   "weightM": 5.49,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-27",
+   "to": "D-2-cor-28",
+   "kind": "walk",
+   "weightM": 3.82,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-11",
+   "to": "D-2-cor-29",
+   "kind": "walk",
+   "weightM": 0.1,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-28",
+   "to": "D-2-cor-29",
+   "kind": "walk",
+   "weightM": 6.39,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-28",
+   "to": "D-2-cor-30",
+   "kind": "walk",
+   "weightM": 2.07,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-8",
+   "to": "D-2-cor-31",
+   "kind": "walk",
+   "weightM": 2.32,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-30",
+   "to": "D-2-cor-31",
+   "kind": "walk",
+   "weightM": 2.56,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-31",
+   "to": "D-2-cor-32",
+   "kind": "walk",
+   "weightM": 0.14,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-10",
+   "to": "D-2-cor-33",
+   "kind": "walk",
+   "weightM": 0.64,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-29",
+   "to": "D-2-cor-33",
+   "kind": "walk",
+   "weightM": 0.24,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-33",
+   "to": "D-2-cor-34",
+   "kind": "walk",
+   "weightM": 1.83,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-9",
+   "to": "D-2-cor-35",
+   "kind": "walk",
+   "weightM": 2.34,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-34",
+   "to": "D-2-cor-35",
+   "kind": "walk",
+   "weightM": 2.55,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-36",
+   "to": "D-2-cor-37",
+   "kind": "walk",
+   "weightM": 3.32,
+   "accessible": true
+  },
+  {
+   "from": "D-2-sta-12",
+   "to": "D-2-cor-38",
+   "kind": "walk",
+   "weightM": 1.08,
+   "accessible": false
+  },
+  {
+   "from": "D-2-cor-37",
+   "to": "D-2-cor-38",
+   "kind": "walk",
+   "weightM": 21.6,
+   "accessible": true
+  },
+  {
+   "from": "D-2-doo-0",
+   "to": "D-2-cor-39",
+   "kind": "walk",
+   "weightM": 0.24,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-36",
+   "to": "D-2-cor-39",
+   "kind": "walk",
+   "weightM": 0.83,
+   "accessible": true
+  },
+  {
+   "from": "D-2-cor-39",
+   "to": "D-2-cor-16",
+   "kind": "walk",
+   "weightM": 1.08,
+   "accessible": true
+  },
+  {
+   "from": "D-1-sta-54",
+   "to": "D-1-cor-55",
+   "kind": "walk",
+   "weightM": 1.5,
+   "accessible": false
+  },
+  {
+   "from": "D-1-ele-53",
+   "to": "D-1-cor-57",
+   "kind": "walk",
+   "weightM": 2.37,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-56",
+   "to": "D-1-cor-57",
+   "kind": "walk",
+   "weightM": 4.2,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-57",
+   "to": "D-1-cor-58",
+   "kind": "walk",
+   "weightM": 3.12,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-41",
+   "to": "D-1-cor-59",
+   "kind": "walk",
+   "weightM": 1.29,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-58",
+   "to": "D-1-cor-59",
+   "kind": "walk",
+   "weightM": 0.32,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-42",
+   "to": "D-1-cor-60",
+   "kind": "walk",
+   "weightM": 1.27,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-59",
+   "to": "D-1-cor-60",
+   "kind": "walk",
+   "weightM": 3.47,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-43",
+   "to": "D-1-cor-61",
+   "kind": "walk",
+   "weightM": 1.26,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-60",
+   "to": "D-1-cor-61",
+   "kind": "walk",
+   "weightM": 2.03,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-44",
+   "to": "D-1-cor-62",
+   "kind": "walk",
+   "weightM": 1.56,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-61",
+   "to": "D-1-cor-62",
+   "kind": "walk",
+   "weightM": 2.9,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-45",
+   "to": "D-1-cor-63",
+   "kind": "walk",
+   "weightM": 2.15,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-56",
+   "to": "D-1-cor-63",
+   "kind": "walk",
+   "weightM": 10.34,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-63",
+   "to": "D-1-cor-64",
+   "kind": "walk",
+   "weightM": 0.11,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-46",
+   "to": "D-1-cor-65",
+   "kind": "walk",
+   "weightM": 2.06,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-64",
+   "to": "D-1-cor-65",
+   "kind": "walk",
+   "weightM": 6.31,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-55",
+   "to": "D-1-cor-66",
+   "kind": "walk",
+   "weightM": 2.15,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-65",
+   "to": "D-1-cor-66",
+   "kind": "walk",
+   "weightM": 2.73,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-66",
+   "to": "D-1-cor-67",
+   "kind": "walk",
+   "weightM": 1.83,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-67",
+   "to": "D-1-cor-68",
+   "kind": "walk",
+   "weightM": 6.36,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-68",
+   "to": "D-1-cor-69",
+   "kind": "walk",
+   "weightM": 3.77,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-47",
+   "to": "D-1-cor-70",
+   "kind": "walk",
+   "weightM": 1.84,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-69",
+   "to": "D-1-cor-70",
+   "kind": "walk",
+   "weightM": 7.21,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-48",
+   "to": "D-1-cor-71",
+   "kind": "walk",
+   "weightM": 1.84,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-70",
+   "to": "D-1-cor-71",
+   "kind": "walk",
+   "weightM": 9.66,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-49",
+   "to": "D-1-cor-72",
+   "kind": "walk",
+   "weightM": 1.84,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-71",
+   "to": "D-1-cor-72",
+   "kind": "walk",
+   "weightM": 9.65,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-50",
+   "to": "D-1-cor-73",
+   "kind": "walk",
+   "weightM": 1.84,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-72",
+   "to": "D-1-cor-73",
+   "kind": "walk",
+   "weightM": 2.79,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-73",
+   "to": "D-1-cor-74",
+   "kind": "walk",
+   "weightM": 7.09,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-51",
+   "to": "D-1-cor-75",
+   "kind": "walk",
+   "weightM": 0.76,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-74",
+   "to": "D-1-cor-75",
+   "kind": "walk",
+   "weightM": 3.77,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-76",
+   "to": "D-1-cor-77",
+   "kind": "walk",
+   "weightM": 3.66,
+   "accessible": true
+  },
+  {
+   "from": "D-1-sta-52",
+   "to": "D-1-cor-78",
+   "kind": "walk",
+   "weightM": 1.72,
+   "accessible": false
+  },
+  {
+   "from": "D-1-cor-77",
+   "to": "D-1-cor-78",
+   "kind": "walk",
+   "weightM": 28.11,
+   "accessible": true
+  },
+  {
+   "from": "D-1-doo-40",
+   "to": "D-1-cor-79",
+   "kind": "walk",
+   "weightM": 0.1,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-76",
+   "to": "D-1-cor-79",
+   "kind": "walk",
+   "weightM": 1.4,
+   "accessible": true
+  },
+  {
+   "from": "D-1-cor-79",
+   "to": "D-1-cor-56",
+   "kind": "walk",
+   "weightM": 1.29,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-87",
+   "to": "D0-cor-88",
+   "kind": "walk",
+   "weightM": 0.99,
+   "accessible": true
+  },
+  {
+   "from": "D0-sta-107",
+   "to": "D0-cor-108",
+   "kind": "walk",
+   "weightM": 1.45,
+   "accessible": false
+  },
+  {
+   "from": "D0-ent-111",
+   "to": "D0-cor-112",
+   "kind": "walk",
+   "weightM": 1.26,
+   "accessible": true
+  },
+  {
+   "from": "D0-sta-105",
+   "to": "D0-cor-113",
+   "kind": "walk",
+   "weightM": 2.08,
+   "accessible": false
+  },
+  {
+   "from": "D0-cor-112",
+   "to": "D0-cor-113",
+   "kind": "walk",
+   "weightM": 0.42,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-80",
+   "to": "D0-cor-114",
+   "kind": "walk",
+   "weightM": 2.06,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-113",
+   "to": "D0-cor-114",
+   "kind": "walk",
+   "weightM": 2.17,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-104",
+   "to": "D0-cor-115",
+   "kind": "walk",
+   "weightM": 1.23,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-114",
+   "to": "D0-cor-115",
+   "kind": "walk",
+   "weightM": 2.96,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-81",
+   "to": "D0-cor-116",
+   "kind": "walk",
+   "weightM": 1.25,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-115",
+   "to": "D0-cor-116",
+   "kind": "walk",
+   "weightM": 0.18,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-82",
+   "to": "D0-cor-117",
+   "kind": "walk",
+   "weightM": 1.15,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-116",
+   "to": "D0-cor-117",
+   "kind": "walk",
+   "weightM": 1.36,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-103",
+   "to": "D0-cor-118",
+   "kind": "walk",
+   "weightM": 1.13,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-117",
+   "to": "D0-cor-118",
+   "kind": "walk",
+   "weightM": 1.28,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-83",
+   "to": "D0-cor-119",
+   "kind": "walk",
+   "weightM": 1.15,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-118",
+   "to": "D0-cor-119",
+   "kind": "walk",
+   "weightM": 1.51,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-102",
+   "to": "D0-cor-120",
+   "kind": "walk",
+   "weightM": 1.13,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-119",
+   "to": "D0-cor-120",
+   "kind": "walk",
+   "weightM": 1.32,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-84",
+   "to": "D0-cor-121",
+   "kind": "walk",
+   "weightM": 1.15,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-120",
+   "to": "D0-cor-121",
+   "kind": "walk",
+   "weightM": 1.65,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-101",
+   "to": "D0-cor-122",
+   "kind": "walk",
+   "weightM": 1.23,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-121",
+   "to": "D0-cor-122",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-85",
+   "to": "D0-cor-123",
+   "kind": "walk",
+   "weightM": 1.15,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-122",
+   "to": "D0-cor-123",
+   "kind": "walk",
+   "weightM": 1.55,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-100",
+   "to": "D0-cor-124",
+   "kind": "walk",
+   "weightM": 1.13,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-123",
+   "to": "D0-cor-124",
+   "kind": "walk",
+   "weightM": 1.18,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-86",
+   "to": "D0-cor-125",
+   "kind": "walk",
+   "weightM": 0.99,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-124",
+   "to": "D0-cor-125",
+   "kind": "walk",
+   "weightM": 1.95,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-99",
+   "to": "D0-cor-126",
+   "kind": "walk",
+   "weightM": 1.13,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-125",
+   "to": "D0-cor-126",
+   "kind": "walk",
+   "weightM": 0.94,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-98",
+   "to": "D0-cor-127",
+   "kind": "walk",
+   "weightM": 1.13,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-126",
+   "to": "D0-cor-127",
+   "kind": "walk",
+   "weightM": 1.64,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-88",
+   "to": "D0-cor-128",
+   "kind": "walk",
+   "weightM": 2.85,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-127",
+   "to": "D0-cor-128",
+   "kind": "walk",
+   "weightM": 2.89,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-128",
+   "to": "D0-cor-129",
+   "kind": "walk",
+   "weightM": 3.64,
+   "accessible": true
+  },
+  {
+   "from": "D0-ele-106",
+   "to": "D0-cor-129",
+   "kind": "walk",
+   "weightM": 1.58,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-89",
+   "to": "D0-cor-130",
+   "kind": "walk",
+   "weightM": 0.74,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-129",
+   "to": "D0-cor-130",
+   "kind": "walk",
+   "weightM": 3.15,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-90",
+   "to": "D0-cor-131",
+   "kind": "walk",
+   "weightM": 0.72,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-130",
+   "to": "D0-cor-131",
+   "kind": "walk",
+   "weightM": 2.86,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-91",
+   "to": "D0-cor-132",
+   "kind": "walk",
+   "weightM": 0.72,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-131",
+   "to": "D0-cor-132",
+   "kind": "walk",
+   "weightM": 1.78,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-92",
+   "to": "D0-cor-133",
+   "kind": "walk",
+   "weightM": 1.74,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-132",
+   "to": "D0-cor-133",
+   "kind": "walk",
+   "weightM": 2.59,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-133",
+   "to": "D0-cor-134",
+   "kind": "walk",
+   "weightM": 0.41,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-129",
+   "to": "D0-cor-135",
+   "kind": "walk",
+   "weightM": 3.99,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-135",
+   "to": "D0-cor-136",
+   "kind": "walk",
+   "weightM": 3.07,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-136",
+   "to": "D0-cor-137",
+   "kind": "walk",
+   "weightM": 0.5,
+   "accessible": true
+  },
+  {
+   "from": "D0-ent-109",
+   "to": "D0-cor-138",
+   "kind": "walk",
+   "weightM": 3.91,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-137",
+   "to": "D0-cor-138",
+   "kind": "walk",
+   "weightM": 6.23,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-94",
+   "to": "D0-cor-139",
+   "kind": "walk",
+   "weightM": 2.92,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-138",
+   "to": "D0-cor-139",
+   "kind": "walk",
+   "weightM": 18.41,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-95",
+   "to": "D0-cor-140",
+   "kind": "walk",
+   "weightM": 2.92,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-139",
+   "to": "D0-cor-140",
+   "kind": "walk",
+   "weightM": 8.46,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-96",
+   "to": "D0-cor-141",
+   "kind": "walk",
+   "weightM": 2.9,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-140",
+   "to": "D0-cor-141",
+   "kind": "walk",
+   "weightM": 8.47,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-97",
+   "to": "D0-cor-142",
+   "kind": "walk",
+   "weightM": 2.92,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-141",
+   "to": "D0-cor-142",
+   "kind": "walk",
+   "weightM": 8.46,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-142",
+   "to": "D0-cor-143",
+   "kind": "walk",
+   "weightM": 6.88,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-137",
+   "to": "D0-cor-144",
+   "kind": "walk",
+   "weightM": 8.81,
+   "accessible": true
+  },
+  {
+   "from": "D0-doo-93",
+   "to": "D0-cor-145",
+   "kind": "walk",
+   "weightM": 3.47,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-144",
+   "to": "D0-cor-145",
+   "kind": "walk",
+   "weightM": 4.99,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-108",
+   "to": "D0-cor-145",
+   "kind": "walk",
+   "weightM": 2.66,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-144",
+   "to": "D0-cor-146",
+   "kind": "walk",
+   "weightM": 4.57,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-146",
+   "to": "D0-cor-147",
+   "kind": "walk",
+   "weightM": 2.16,
+   "accessible": true
+  },
+  {
+   "from": "D0-ent-110",
+   "to": "D0-cor-148",
+   "kind": "walk",
+   "weightM": 1.24,
+   "accessible": true
+  },
+  {
+   "from": "D0-cor-147",
+   "to": "D0-cor-148",
+   "kind": "walk",
+   "weightM": 4.82,
+   "accessible": true
+  },
+  {
+   "from": "D1-sta-173",
+   "to": "D1-cor-174",
+   "kind": "walk",
+   "weightM": 1.57,
+   "accessible": false
+  },
+  {
+   "from": "D1-sta-171",
+   "to": "D1-cor-176",
+   "kind": "walk",
+   "weightM": 2.16,
+   "accessible": false
+  },
+  {
+   "from": "D1-cor-175",
+   "to": "D1-cor-176",
+   "kind": "walk",
+   "weightM": 2.0,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-149",
+   "to": "D1-cor-177",
+   "kind": "walk",
+   "weightM": 1.82,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-176",
+   "to": "D1-cor-177",
+   "kind": "walk",
+   "weightM": 2.06,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-170",
+   "to": "D1-cor-178",
+   "kind": "walk",
+   "weightM": 1.31,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-177",
+   "to": "D1-cor-178",
+   "kind": "walk",
+   "weightM": 2.92,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-150",
+   "to": "D1-cor-179",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-178",
+   "to": "D1-cor-179",
+   "kind": "walk",
+   "weightM": 0.23,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-151",
+   "to": "D1-cor-180",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-179",
+   "to": "D1-cor-180",
+   "kind": "walk",
+   "weightM": 1.39,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-169",
+   "to": "D1-cor-181",
+   "kind": "walk",
+   "weightM": 1.22,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-180",
+   "to": "D1-cor-181",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-152",
+   "to": "D1-cor-182",
+   "kind": "walk",
+   "weightM": 1.04,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-181",
+   "to": "D1-cor-182",
+   "kind": "walk",
+   "weightM": 1.55,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-168",
+   "to": "D1-cor-183",
+   "kind": "walk",
+   "weightM": 1.22,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-182",
+   "to": "D1-cor-183",
+   "kind": "walk",
+   "weightM": 1.35,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-153",
+   "to": "D1-cor-184",
+   "kind": "walk",
+   "weightM": 1.09,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-183",
+   "to": "D1-cor-184",
+   "kind": "walk",
+   "weightM": 1.64,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-167",
+   "to": "D1-cor-185",
+   "kind": "walk",
+   "weightM": 1.22,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-184",
+   "to": "D1-cor-185",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-154",
+   "to": "D1-cor-186",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-185",
+   "to": "D1-cor-186",
+   "kind": "walk",
+   "weightM": 1.65,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-166",
+   "to": "D1-cor-187",
+   "kind": "walk",
+   "weightM": 1.22,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-186",
+   "to": "D1-cor-187",
+   "kind": "walk",
+   "weightM": 1.0,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-165",
+   "to": "D1-cor-188",
+   "kind": "walk",
+   "weightM": 1.31,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-187",
+   "to": "D1-cor-188",
+   "kind": "walk",
+   "weightM": 2.89,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-155",
+   "to": "D1-cor-189",
+   "kind": "walk",
+   "weightM": 1.09,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-188",
+   "to": "D1-cor-189",
+   "kind": "walk",
+   "weightM": 1.75,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-164",
+   "to": "D1-cor-189",
+   "kind": "walk",
+   "weightM": 1.22,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-156",
+   "to": "D1-cor-190",
+   "kind": "walk",
+   "weightM": 1.17,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-189",
+   "to": "D1-cor-190",
+   "kind": "walk",
+   "weightM": 2.8,
+   "accessible": true
+  },
+  {
+   "from": "D1-ele-172",
+   "to": "D1-cor-191",
+   "kind": "walk",
+   "weightM": 1.58,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-190",
+   "to": "D1-cor-191",
+   "kind": "walk",
+   "weightM": 3.71,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-157",
+   "to": "D1-cor-192",
+   "kind": "walk",
+   "weightM": 0.75,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-191",
+   "to": "D1-cor-192",
+   "kind": "walk",
+   "weightM": 3.07,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-158",
+   "to": "D1-cor-193",
+   "kind": "walk",
+   "weightM": 0.73,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-192",
+   "to": "D1-cor-193",
+   "kind": "walk",
+   "weightM": 2.89,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-159",
+   "to": "D1-cor-194",
+   "kind": "walk",
+   "weightM": 0.73,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-193",
+   "to": "D1-cor-194",
+   "kind": "walk",
+   "weightM": 1.79,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-160",
+   "to": "D1-cor-195",
+   "kind": "walk",
+   "weightM": 1.75,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-194",
+   "to": "D1-cor-195",
+   "kind": "walk",
+   "weightM": 2.6,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-195",
+   "to": "D1-cor-196",
+   "kind": "walk",
+   "weightM": 0.36,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-191",
+   "to": "D1-cor-197",
+   "kind": "walk",
+   "weightM": 4.07,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-197",
+   "to": "D1-cor-198",
+   "kind": "walk",
+   "weightM": 2.66,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-161",
+   "to": "D1-cor-198",
+   "kind": "walk",
+   "weightM": 5.58,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-198",
+   "to": "D1-cor-199",
+   "kind": "walk",
+   "weightM": 6.56,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-199",
+   "to": "D1-cor-200",
+   "kind": "walk",
+   "weightM": 14.21,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-162",
+   "to": "D1-cor-201",
+   "kind": "walk",
+   "weightM": 3.23,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-200",
+   "to": "D1-cor-201",
+   "kind": "walk",
+   "weightM": 4.9,
+   "accessible": true
+  },
+  {
+   "from": "D1-doo-163",
+   "to": "D1-cor-202",
+   "kind": "walk",
+   "weightM": 3.23,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-201",
+   "to": "D1-cor-202",
+   "kind": "walk",
+   "weightM": 16.86,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-202",
+   "to": "D1-cor-203",
+   "kind": "walk",
+   "weightM": 15.12,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-174",
+   "to": "D1-cor-204",
+   "kind": "walk",
+   "weightM": 0.34,
+   "accessible": true
+  },
+  {
+   "from": "D1-cor-200",
+   "to": "D1-cor-204",
+   "kind": "walk",
+   "weightM": 4.81,
+   "accessible": true
+  },
+  {
+   "from": "D2-sta-231",
+   "to": "D2-cor-232",
+   "kind": "walk",
+   "weightM": 1.57,
+   "accessible": false
+  },
+  {
+   "from": "D2-sta-229",
+   "to": "D2-cor-234",
+   "kind": "walk",
+   "weightM": 2.16,
+   "accessible": false
+  },
+  {
+   "from": "D2-cor-233",
+   "to": "D2-cor-234",
+   "kind": "walk",
+   "weightM": 2.0,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-205",
+   "to": "D2-cor-235",
+   "kind": "walk",
+   "weightM": 1.85,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-234",
+   "to": "D2-cor-235",
+   "kind": "walk",
+   "weightM": 2.08,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-228",
+   "to": "D2-cor-236",
+   "kind": "walk",
+   "weightM": 1.29,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-235",
+   "to": "D2-cor-236",
+   "kind": "walk",
+   "weightM": 2.94,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-206",
+   "to": "D2-cor-237",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-236",
+   "to": "D2-cor-237",
+   "kind": "walk",
+   "weightM": 0.22,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-207",
+   "to": "D2-cor-238",
+   "kind": "walk",
+   "weightM": 1.11,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-237",
+   "to": "D2-cor-238",
+   "kind": "walk",
+   "weightM": 1.39,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-227",
+   "to": "D2-cor-239",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-238",
+   "to": "D2-cor-239",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-208",
+   "to": "D2-cor-240",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-239",
+   "to": "D2-cor-240",
+   "kind": "walk",
+   "weightM": 1.56,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-226",
+   "to": "D2-cor-241",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-240",
+   "to": "D2-cor-241",
+   "kind": "walk",
+   "weightM": 1.34,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-209",
+   "to": "D2-cor-242",
+   "kind": "walk",
+   "weightM": 1.11,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-241",
+   "to": "D2-cor-242",
+   "kind": "walk",
+   "weightM": 1.65,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-225",
+   "to": "D2-cor-243",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-242",
+   "to": "D2-cor-243",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-210",
+   "to": "D2-cor-244",
+   "kind": "walk",
+   "weightM": 1.11,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-243",
+   "to": "D2-cor-244",
+   "kind": "walk",
+   "weightM": 1.56,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-224",
+   "to": "D2-cor-245",
+   "kind": "walk",
+   "weightM": 1.29,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-244",
+   "to": "D2-cor-245",
+   "kind": "walk",
+   "weightM": 1.1,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-223",
+   "to": "D2-cor-246",
+   "kind": "walk",
+   "weightM": 1.14,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-245",
+   "to": "D2-cor-246",
+   "kind": "walk",
+   "weightM": 2.99,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-211",
+   "to": "D2-cor-247",
+   "kind": "walk",
+   "weightM": 1.11,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-246",
+   "to": "D2-cor-247",
+   "kind": "walk",
+   "weightM": 1.76,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-222",
+   "to": "D2-cor-248",
+   "kind": "walk",
+   "weightM": 1.2,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-247",
+   "to": "D2-cor-248",
+   "kind": "walk",
+   "weightM": 1.1,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-212",
+   "to": "D2-cor-249",
+   "kind": "walk",
+   "weightM": 1.11,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-248",
+   "to": "D2-cor-249",
+   "kind": "walk",
+   "weightM": 1.6,
+   "accessible": true
+  },
+  {
+   "from": "D2-ele-230",
+   "to": "D2-cor-250",
+   "kind": "walk",
+   "weightM": 1.58,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-249",
+   "to": "D2-cor-250",
+   "kind": "walk",
+   "weightM": 3.65,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-213",
+   "to": "D2-cor-251",
+   "kind": "walk",
+   "weightM": 0.76,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-250",
+   "to": "D2-cor-251",
+   "kind": "walk",
+   "weightM": 3.07,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-214",
+   "to": "D2-cor-252",
+   "kind": "walk",
+   "weightM": 0.76,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-251",
+   "to": "D2-cor-252",
+   "kind": "walk",
+   "weightM": 2.97,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-215",
+   "to": "D2-cor-253",
+   "kind": "walk",
+   "weightM": 0.76,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-252",
+   "to": "D2-cor-253",
+   "kind": "walk",
+   "weightM": 1.77,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-216",
+   "to": "D2-cor-254",
+   "kind": "walk",
+   "weightM": 1.72,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-253",
+   "to": "D2-cor-254",
+   "kind": "walk",
+   "weightM": 2.62,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-254",
+   "to": "D2-cor-255",
+   "kind": "walk",
+   "weightM": 0.28,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-250",
+   "to": "D2-cor-256",
+   "kind": "walk",
+   "weightM": 3.41,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-256",
+   "to": "D2-cor-257",
+   "kind": "walk",
+   "weightM": 2.66,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-217",
+   "to": "D2-cor-258",
+   "kind": "walk",
+   "weightM": 5.67,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-257",
+   "to": "D2-cor-258",
+   "kind": "walk",
+   "weightM": 0.78,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-258",
+   "to": "D2-cor-259",
+   "kind": "walk",
+   "weightM": 6.44,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-259",
+   "to": "D2-cor-260",
+   "kind": "walk",
+   "weightM": 14.21,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-218",
+   "to": "D2-cor-261",
+   "kind": "walk",
+   "weightM": 3.23,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-260",
+   "to": "D2-cor-261",
+   "kind": "walk",
+   "weightM": 11.08,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-219",
+   "to": "D2-cor-262",
+   "kind": "walk",
+   "weightM": 3.23,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-261",
+   "to": "D2-cor-262",
+   "kind": "walk",
+   "weightM": 2.57,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-220",
+   "to": "D2-cor-263",
+   "kind": "walk",
+   "weightM": 3.23,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-262",
+   "to": "D2-cor-263",
+   "kind": "walk",
+   "weightM": 14.56,
+   "accessible": true
+  },
+  {
+   "from": "D2-doo-221",
+   "to": "D2-cor-264",
+   "kind": "walk",
+   "weightM": 3.23,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-263",
+   "to": "D2-cor-264",
+   "kind": "walk",
+   "weightM": 2.64,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-264",
+   "to": "D2-cor-265",
+   "kind": "walk",
+   "weightM": 6.03,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-232",
+   "to": "D2-cor-266",
+   "kind": "walk",
+   "weightM": 0.34,
+   "accessible": true
+  },
+  {
+   "from": "D2-cor-260",
+   "to": "D2-cor-266",
+   "kind": "walk",
+   "weightM": 4.81,
+   "accessible": true
+  },
+  {
+   "from": "D3-sta-291",
+   "to": "D3-cor-292",
+   "kind": "walk",
+   "weightM": 0.91,
+   "accessible": false
+  },
+  {
+   "from": "D3-sta-289",
+   "to": "D3-cor-294",
+   "kind": "walk",
+   "weightM": 2.24,
+   "accessible": false
+  },
+  {
+   "from": "D3-cor-293",
+   "to": "D3-cor-294",
+   "kind": "walk",
+   "weightM": 1.58,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-267",
+   "to": "D3-cor-295",
+   "kind": "walk",
+   "weightM": 1.74,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-294",
+   "to": "D3-cor-295",
+   "kind": "walk",
+   "weightM": 2.32,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-268",
+   "to": "D3-cor-296",
+   "kind": "walk",
+   "weightM": 1.07,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-295",
+   "to": "D3-cor-296",
+   "kind": "walk",
+   "weightM": 1.65,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-288",
+   "to": "D3-cor-297",
+   "kind": "walk",
+   "weightM": 1.43,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-296",
+   "to": "D3-cor-297",
+   "kind": "walk",
+   "weightM": 1.1,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-269",
+   "to": "D3-cor-298",
+   "kind": "walk",
+   "weightM": 0.97,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-297",
+   "to": "D3-cor-298",
+   "kind": "walk",
+   "weightM": 1.62,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-287",
+   "to": "D3-cor-299",
+   "kind": "walk",
+   "weightM": 1.33,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-298",
+   "to": "D3-cor-299",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-270",
+   "to": "D3-cor-300",
+   "kind": "walk",
+   "weightM": 0.91,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-299",
+   "to": "D3-cor-300",
+   "kind": "walk",
+   "weightM": 1.54,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-286",
+   "to": "D3-cor-301",
+   "kind": "walk",
+   "weightM": 1.33,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-300",
+   "to": "D3-cor-301",
+   "kind": "walk",
+   "weightM": 1.34,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-271",
+   "to": "D3-cor-302",
+   "kind": "walk",
+   "weightM": 0.97,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-301",
+   "to": "D3-cor-302",
+   "kind": "walk",
+   "weightM": 1.64,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-285",
+   "to": "D3-cor-303",
+   "kind": "walk",
+   "weightM": 1.33,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-302",
+   "to": "D3-cor-303",
+   "kind": "walk",
+   "weightM": 1.09,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-272",
+   "to": "D3-cor-304",
+   "kind": "walk",
+   "weightM": 0.97,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-303",
+   "to": "D3-cor-304",
+   "kind": "walk",
+   "weightM": 1.64,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-284",
+   "to": "D3-cor-305",
+   "kind": "walk",
+   "weightM": 1.33,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-304",
+   "to": "D3-cor-305",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-283",
+   "to": "D3-cor-306",
+   "kind": "walk",
+   "weightM": 1.33,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-305",
+   "to": "D3-cor-306",
+   "kind": "walk",
+   "weightM": 2.89,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-273",
+   "to": "D3-cor-307",
+   "kind": "walk",
+   "weightM": 0.97,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-306",
+   "to": "D3-cor-307",
+   "kind": "walk",
+   "weightM": 1.64,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-282",
+   "to": "D3-cor-308",
+   "kind": "walk",
+   "weightM": 1.33,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-307",
+   "to": "D3-cor-308",
+   "kind": "walk",
+   "weightM": 1.19,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-274",
+   "to": "D3-cor-309",
+   "kind": "walk",
+   "weightM": 0.97,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-308",
+   "to": "D3-cor-309",
+   "kind": "walk",
+   "weightM": 1.59,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-309",
+   "to": "D3-cor-310",
+   "kind": "walk",
+   "weightM": 3.7,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-275",
+   "to": "D3-cor-311",
+   "kind": "walk",
+   "weightM": 0.7,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-310",
+   "to": "D3-cor-311",
+   "kind": "walk",
+   "weightM": 2.99,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-276",
+   "to": "D3-cor-312",
+   "kind": "walk",
+   "weightM": 0.68,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-311",
+   "to": "D3-cor-312",
+   "kind": "walk",
+   "weightM": 2.88,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-277",
+   "to": "D3-cor-313",
+   "kind": "walk",
+   "weightM": 0.68,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-312",
+   "to": "D3-cor-313",
+   "kind": "walk",
+   "weightM": 1.77,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-278",
+   "to": "D3-cor-314",
+   "kind": "walk",
+   "weightM": 1.78,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-313",
+   "to": "D3-cor-314",
+   "kind": "walk",
+   "weightM": 2.6,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-314",
+   "to": "D3-cor-315",
+   "kind": "walk",
+   "weightM": 0.23,
+   "accessible": true
+  },
+  {
+   "from": "D3-ele-290",
+   "to": "D3-cor-310",
+   "kind": "walk",
+   "weightM": 1.58,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-310",
+   "to": "D3-cor-316",
+   "kind": "walk",
+   "weightM": 3.57,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-280",
+   "to": "D3-cor-317",
+   "kind": "walk",
+   "weightM": 1.66,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-316",
+   "to": "D3-cor-317",
+   "kind": "walk",
+   "weightM": 8.89,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-292",
+   "to": "D3-cor-318",
+   "kind": "walk",
+   "weightM": 1.58,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-317",
+   "to": "D3-cor-318",
+   "kind": "walk",
+   "weightM": 7.64,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-281",
+   "to": "D3-cor-319",
+   "kind": "walk",
+   "weightM": 2.5,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-318",
+   "to": "D3-cor-319",
+   "kind": "walk",
+   "weightM": 5.6,
+   "accessible": true
+  },
+  {
+   "from": "D3-doo-279",
+   "to": "D3-cor-320",
+   "kind": "walk",
+   "weightM": 2.95,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-319",
+   "to": "D3-cor-320",
+   "kind": "walk",
+   "weightM": 3.46,
+   "accessible": true
+  },
+  {
+   "from": "D3-cor-320",
+   "to": "D3-cor-321",
+   "kind": "walk",
+   "weightM": 19.44,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-325",
+   "to": "D4-cor-326",
+   "kind": "walk",
+   "weightM": 0.59,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-327",
+   "to": "D4-cor-328",
+   "kind": "walk",
+   "weightM": 0.58,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-331",
+   "to": "D4-cor-332",
+   "kind": "walk",
+   "weightM": 0.58,
+   "accessible": true
+  },
+  {
+   "from": "D4-sta-337",
+   "to": "D4-cor-338",
+   "kind": "walk",
+   "weightM": 0.97,
+   "accessible": false
+  },
+  {
+   "from": "D4-sta-335",
+   "to": "D4-cor-339",
+   "kind": "walk",
+   "weightM": 1.92,
+   "accessible": false
+  },
+  {
+   "from": "D4-doo-322",
+   "to": "D4-cor-340",
+   "kind": "walk",
+   "weightM": 1.08,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-339",
+   "to": "D4-cor-340",
+   "kind": "walk",
+   "weightM": 3.66,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-334",
+   "to": "D4-cor-341",
+   "kind": "walk",
+   "weightM": 1.16,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-340",
+   "to": "D4-cor-341",
+   "kind": "walk",
+   "weightM": 1.74,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-333",
+   "to": "D4-cor-342",
+   "kind": "walk",
+   "weightM": 1.16,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-341",
+   "to": "D4-cor-342",
+   "kind": "walk",
+   "weightM": 3.37,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-342",
+   "to": "D4-cor-343",
+   "kind": "walk",
+   "weightM": 2.36,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-343",
+   "to": "D4-cor-344",
+   "kind": "walk",
+   "weightM": 19.94,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-323",
+   "to": "D4-cor-345",
+   "kind": "walk",
+   "weightM": 1.02,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-345",
+   "to": "D4-cor-344",
+   "kind": "walk",
+   "weightM": 3.24,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-344",
+   "to": "D4-cor-346",
+   "kind": "walk",
+   "weightM": 2.58,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-332",
+   "to": "D4-cor-347",
+   "kind": "walk",
+   "weightM": 3.47,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-346",
+   "to": "D4-cor-347",
+   "kind": "walk",
+   "weightM": 0.19,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-347",
+   "to": "D4-cor-348",
+   "kind": "walk",
+   "weightM": 0.81,
+   "accessible": true
+  },
+  {
+   "from": "D4-ele-336",
+   "to": "D4-cor-349",
+   "kind": "walk",
+   "weightM": 1.33,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-348",
+   "to": "D4-cor-349",
+   "kind": "walk",
+   "weightM": 3.82,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-324",
+   "to": "D4-cor-350",
+   "kind": "walk",
+   "weightM": 1.69,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-349",
+   "to": "D4-cor-350",
+   "kind": "walk",
+   "weightM": 2.84,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-326",
+   "to": "D4-cor-351",
+   "kind": "walk",
+   "weightM": 2.49,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-350",
+   "to": "D4-cor-351",
+   "kind": "walk",
+   "weightM": 4.99,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-328",
+   "to": "D4-cor-352",
+   "kind": "walk",
+   "weightM": 2.49,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-351",
+   "to": "D4-cor-352",
+   "kind": "walk",
+   "weightM": 1.6,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-338",
+   "to": "D4-cor-353",
+   "kind": "walk",
+   "weightM": 2.0,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-352",
+   "to": "D4-cor-353",
+   "kind": "walk",
+   "weightM": 4.94,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-329",
+   "to": "D4-cor-354",
+   "kind": "walk",
+   "weightM": 2.83,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-349",
+   "to": "D4-cor-354",
+   "kind": "walk",
+   "weightM": 3.14,
+   "accessible": true
+  },
+  {
+   "from": "D4-doo-330",
+   "to": "D4-cor-355",
+   "kind": "walk",
+   "weightM": 0.13,
+   "accessible": true
+  },
+  {
+   "from": "D4-cor-354",
+   "to": "D4-cor-355",
+   "kind": "walk",
+   "weightM": 1.34,
+   "accessible": true
+  },
+  {
+   "from": "D-2-sta-12",
+   "to": "D-1-sta-52",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D-1-sta-52",
+   "to": "D0-sta-105",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D0-sta-105",
+   "to": "D1-sta-171",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D1-sta-171",
+   "to": "D2-sta-229",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D2-sta-229",
+   "to": "D3-sta-289",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D3-sta-289",
+   "to": "D4-sta-335",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D-2-sta-14",
+   "to": "D-1-sta-54",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D-1-sta-54",
+   "to": "D0-sta-107",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D0-sta-107",
+   "to": "D1-sta-173",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D1-sta-173",
+   "to": "D2-sta-231",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D2-sta-231",
+   "to": "D3-sta-291",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D3-sta-291",
+   "to": "D4-sta-337",
+   "kind": "stairs",
+   "weightM": 5.0,
+   "accessible": false
+  },
+  {
+   "from": "D-2-ele-13",
+   "to": "D-1-ele-53",
+   "kind": "elevator",
+   "weightM": 3.0,
+   "accessible": true
+  },
+  {
+   "from": "D-1-ele-53",
+   "to": "D0-ele-106",
+   "kind": "elevator",
+   "weightM": 3.0,
+   "accessible": true
+  },
+  {
+   "from": "D0-ele-106",
+   "to": "D1-ele-172",
+   "kind": "elevator",
+   "weightM": 3.0,
+   "accessible": true
+  },
+  {
+   "from": "D1-ele-172",
+   "to": "D2-ele-230",
+   "kind": "elevator",
+   "weightM": 3.0,
+   "accessible": true
+  },
+  {
+   "from": "D2-ele-230",
+   "to": "D3-ele-290",
+   "kind": "elevator",
+   "weightM": 3.0,
+   "accessible": true
+  },
+  {
+   "from": "D3-ele-290",
+   "to": "D4-ele-336",
+   "kind": "elevator",
+   "weightM": 3.0,
+   "accessible": true
+  }
+ ]
+}
