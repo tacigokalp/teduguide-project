@@ -119,4 +119,4 @@ def test_ground_floor_correction(pages):
     offices = sorted((r for r in rooms if r["code"] and r["code"][1:].isdigit() and int(r["code"][1:]) % 2 == 1),
                      key=lambda r: r["anchor"][0])
     assert [r["code"] for r in offices] == ["D001", "D003", "D005", "D007", "D009", "D011", "D013"]
-    assert all(r.get("verified") is False for r in amphis)
+    assert all(r.get("verified") is True for r in amphis)  # confirmed on campus 2026-12-02

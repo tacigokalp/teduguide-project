@@ -1,0 +1,55 @@
+{
+  "_status": "MEASURED on campus 02.12.2026 (S-04): metersPerPt 0.054 from the D0/D2 gallery (54 m, counted tiles), checked on two floors. Floor -1 measured 0.070 m/pt, so its s = 0.070/0.054 (scaled around its own centre). Crosswise scale not measured separately (PDF may be slightly stretched across); floors -2, -1, 4 still not aligned with the shafts. Compass: plan left = 316 deg (NW), plan top ~ 46 deg (NE). Previous estimate (0.065) kept in calibration.legacy-0.065.json.",
+  "block": "D",
+  "metersPerPt": 0.054,
+  "reference": "floor 2 page points",
+  "floors": {
+    "2": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": true
+    },
+    "1": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": true
+    },
+    "0": {
+      "s": 1.0437,
+      "tx": -106.4,
+      "ty": -67.0,
+      "aligned": true,
+      "residualPt": 2.9
+    },
+    "3": {
+      "s": 0.8944,
+      "tx": 3.7,
+      "ty": 50.6,
+      "aligned": true,
+      "residualPt": 7.7
+    },
+    "4": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": false,
+      "note": "No room is stacked like floor 2; align with the stair shafts during S-04."
+    },
+    "-1": {
+      "s": 1.2963,
+      "tx": -253.5,
+      "ty": -127.6,
+      "aligned": false,
+      "note": "Different footprint; scale from the campus measurement (0.070 m/pt), position not aligned with the shafts yet."
+    },
+    "-2": {
+      "s": 1.0,
+      "tx": 0.0,
+      "ty": 0.0,
+      "aligned": false,
+      "note": "Different footprint; align with the stair shafts during S-04."
+    }
+  }
+}

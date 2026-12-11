@@ -1,0 +1,104 @@
+{
+  "_note": "SAMPLE data copied from the 491 prototype (campus-data.js) for the mock API. Unverified: check names/rooms before using as real seed data. Office hours and e-mails left out on purpose.",
+  "people": [
+    {
+      "id": "p_capin",
+      "name": "Tolga Kurtuluş Çapın",
+      "title": "Prof. Dr.",
+      "role": "Faculty Member",
+      "department": "Department of Computer Engineering",
+      "faculty": "Faculty of Engineering",
+      "room": "D207",
+      "building": "D",
+      "floor": 2
+    },
+    {
+      "id": "p_aradag",
+      "name": "Selin Aradağ Çelebioglu",
+      "title": "Prof. Dr.",
+      "role": "Dean · Faculty of Engineering",
+      "department": "Department of Mechanical Engineering",
+      "faculty": "Faculty of Engineering",
+      "room": "D314",
+      "building": "D",
+      "floor": 3
+    },
+    {
+      "id": "p_erkal",
+      "name": "Namık Günay Erkal",
+      "title": "Prof. Dr.",
+      "role": "Dean · Faculty of Architecture & Design",
+      "department": "Department of Architecture",
+      "faculty": "Faculty of Architecture and Design",
+      "room": "D014",
+      "building": "D",
+      "floor": 0
+    },
+    {
+      "id": "p_gurallar",
+      "name": "Neşe Gurallar",
+      "title": "Prof. Dr.",
+      "role": "Vice Dean · Architecture & Design",
+      "department": "Department of Architecture",
+      "faculty": "Faculty of Architecture and Design",
+      "room": "D011",
+      "building": "D",
+      "floor": 0
+    },
+    {
+      "id": "p_serper",
+      "name": "Elif Zeynep Serper",
+      "title": "Asst. Prof.",
+      "role": "Vice Dean · Faculty of Engineering",
+      "department": "Department of Industrial Engineering",
+      "faculty": "Faculty of Engineering",
+      "room": "D311",
+      "building": "D",
+      "floor": 3
+    },
+    {
+      "id": "p_yasar",
+      "name": "Burze Yaşar",
+      "title": "Assoc. Prof.",
+      "role": "Director of Graduate School",
+      "department": "Department of Business Administration",
+      "faculty": "Faculty of Economics and Administrative Sciences",
+      "room": "D209",
+      "building": "D",
+      "floor": 2
+    },
+    {
+      "id": "p_emekci",
+      "name": "Hakan Emekci",
+      "title": "Asst. Prof.",
+      "role": "Faculty Member",
+      "department": "Department of Computer Engineering",
+      "faculty": "Faculty of Engineering",
+      "room": "D206",
+      "building": "D",
+      "floor": 2
+    },
+    {
+      "id": "p_coşkun",
+      "name": "Mehmet Evren Coşkun",
+      "title": "Assoc. Prof.",
+      "role": "Faculty Member",
+      "department": "Department of Computer Engineering",
+      "faculty": "Faculty of Engineering",
+      "room": "D205",
+      "building": "D",
+      "floor": 2
+    },
+    {
+      "id": "p_bozyigit",
+      "name": "Müslüm Bozyiğit",
+      "title": "Assoc. Prof.",
+      "role": "Faculty Member",
+      "department": "Department of Computer Engineering",
+      "faculty": "Faculty of Engineering",
+      "room": "D204",
+      "building": "D",
+      "floor": 2
+    }
+  ]
+}

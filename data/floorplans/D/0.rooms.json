@@ -206,7 +206,7 @@
   {
     "n": "13",
     "legend_row": "20",
-    "verified": false,
+    "verified": true,
     "code": null,
     "name_tr": "Kafeterya",
     "name_en": "Cafeteria",
@@ -225,7 +225,7 @@
   {
     "n": "14",
     "legend_row": "21",
-    "verified": false,
+    "verified": true,
     "code": "D026",
     "name_tr": "D026 Numaralı Amfi",
     "name_en": "Amphi Number D026",
@@ -244,7 +244,7 @@
   {
     "n": "15",
     "legend_row": "22",
-    "verified": false,
+    "verified": true,
     "code": "D028",
     "name_tr": "D028 Numaralı Amfi",
     "name_en": "Amphi Number D028",
@@ -263,7 +263,7 @@
   {
     "n": "16",
     "legend_row": "23",
-    "verified": false,
+    "verified": true,
     "code": "D030",
     "name_tr": "D030 Numaralı Amfi",
     "name_en": "Amphi Number D030",
@@ -282,7 +282,7 @@
   {
     "n": "17",
     "legend_row": "24",
-    "verified": false,
+    "verified": true,
     "code": "D032",
     "name_tr": "D032 Numaralı Amfi",
     "name_en": "Amphi Number D032",
@@ -301,7 +301,7 @@
   {
     "n": "18",
     "legend_row": "19",
-    "verified": false,
+    "verified": true,
     "code": "D013",
     "name_tr": "D013 Numaralı Ofis",
     "name_en": "Office Number D013",
@@ -320,7 +320,7 @@
   {
     "n": "19",
     "legend_row": "18",
-    "verified": false,
+    "verified": true,
     "code": "D011",
     "name_tr": "D011 Numaralı Ofis",
     "name_en": "Office Number D011",
@@ -339,7 +339,7 @@
   {
     "n": "20",
     "legend_row": "17",
-    "verified": false,
+    "verified": true,
     "code": "D009",
     "name_tr": "D009 Numaralı Ofis",
     "name_en": "Office Number D009",
@@ -358,7 +358,7 @@
   {
     "n": "21",
     "legend_row": "16",
-    "verified": false,
+    "verified": true,
     "code": "D007",
     "name_tr": "D007 Numaralı Ofis",
     "name_en": "Office Number D007",
@@ -377,7 +377,7 @@
   {
     "n": "22",
     "legend_row": "15",
-    "verified": false,
+    "verified": true,
     "code": "D005",
     "name_tr": "D005 Numaralı Ofis",
     "name_en": "Office Number D005",
@@ -396,7 +396,7 @@
   {
     "n": "23",
     "legend_row": "14",
-    "verified": false,
+    "verified": true,
     "code": "D003",
     "name_tr": "D003 Numaralı Ofis",
     "name_en": "Office Number D003",
@@ -415,7 +415,7 @@
   {
     "n": "24",
     "legend_row": "13",
-    "verified": false,
+    "verified": true,
     "code": "D001",
     "name_tr": "D001 Numaralı Ofis",
     "name_en": "Office Number D001",
