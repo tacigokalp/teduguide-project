@@ -1,54 +1,23 @@
-"""GET /api/v1/locations/search?q=...  (see docs/api-contract.md section 2.2)
-
-Typo-tolerant: the text is folded (Turkish letters removed) and compared with
-`locations.search_text` using pg_trgm word similarity.
-"""
+"""Rooms, people and buildings (docs/api-contract.md sections 2.2 and 2.5)."""
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel
-from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from app.core.text import fold_tr
-from app.db.session import get_session
+from app.db.repository import CampusRepository, get_repository
+from app.schemas.campus import BuildingOut, FloorOut, LocationOut, PersonOut
 
 router = APIRouter()
 
-# "'term' <% search_text" means: some word of search_text is similar to the term.
-# An exact room code (d232 / d 232) always comes first.
-SEARCH_SQL = text("""
-SELECT l.id, l.code, l.name, l.type, b.code AS building, f.level AS floor,
-       ST_X(l.geom) AS x, ST_Y(l.geom) AS y, l.is_accessible,
-       CASE WHEN replace(lower(l.code), '-', '') = :compact THEN 2.0
-            ELSE word_similarity(:q, l.search_text) END AS score
-FROM locations l
-JOIN floors f ON f.id = l.floor_id
-JOIN buildings b ON b.id = f.building_id
-WHERE l.is_active
-  AND (:q <% l.search_text OR replace(lower(l.code), '-', '') = :compact)
-  AND (CAST(:type AS text) IS NULL OR l.type = :type)
-  AND (CAST(:building AS text) IS NULL OR b.code = :building)
-ORDER BY score DESC, l.code
-LIMIT :limit
-""")
+Repo = Annotated[CampusRepository, Depends(get_repository)]
+# Ids are 32-bit numbers in the database; a bigger number is a wrong request, not a crash.
+Id = Annotated[int, Path(ge=1, le=2_147_483_647)]
 
 
-class LocationOut(BaseModel):
-    locationId: int
-    code: str
-    name: str
-    type: str
-    building: str
-    floor: int
-    x: float | None
-    y: float | None
-    accessible: bool
-
-
+# Must stay above /locations/{location_id}, otherwise "search" is read as an id.
 @router.get("/locations/search", response_model=list[LocationOut])
 async def search_locations(
-    session: Annotated[AsyncSession, Depends(get_session)],
+    repo: Repo,
     q: Annotated[str, Query(min_length=1, max_length=100)],
     type: str | None = None,
     building: str | None = None,
@@ -57,13 +26,33 @@ async def search_locations(
     folded = fold_tr(q)
     if not folded:  # the user typed only punctuation
         return []
-    rows = await session.execute(
-        SEARCH_SQL,
-        {"q": folded, "compact": folded.replace(" ", ""), "type": type,
-         "building": building, "limit": limit},
-    )
-    return [
-        LocationOut(locationId=r.id, code=r.code, name=r.name, type=r.type, building=r.building,
-                    floor=r.floor, x=r.x, y=r.y, accessible=r.is_accessible)
-        for r in rows
-    ]
+    return await repo.search(folded, type, building, limit)
+
+
+@router.get("/locations/{location_id}", response_model=LocationOut)
+async def get_location(location_id: Id, repo: Repo) -> LocationOut:
+    location = await repo.get_location(location_id)
+    if location is None:
+        raise HTTPException(404, "Location not found.")
+    return location
+
+
+@router.get("/people/{person_id}", response_model=PersonOut)
+async def get_person(person_id: Id, repo: Repo) -> PersonOut:
+    person = await repo.get_person(person_id)
+    if person is None:
+        raise HTTPException(404, "Person not found.")
+    return person
+
+
+@router.get("/buildings", response_model=list[BuildingOut])
+async def list_buildings(repo: Repo) -> list[BuildingOut]:
+    return await repo.list_buildings()
+
+
+@router.get("/buildings/{code}/floors", response_model=list[FloorOut])
+async def get_floors(code: str, repo: Repo) -> list[FloorOut]:
+    floors = await repo.get_floors(code)
+    if floors is None:
+        raise HTTPException(404, "Building not found.")
+    return floors
