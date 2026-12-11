@@ -228,3 +228,11 @@ dist/
 
 # Fake WiFi data (C-03): rebuilt with tools/make_synthetic_fingerprints.py
 data/fingerprints/SYNTHETIC_*.csv
+
+# Android collector (collector/): build output and machine-specific files
+collector/.gradle/
+collector/local.properties
+collector/app/build/
+collector/build/
+*.apk
+*.aab
