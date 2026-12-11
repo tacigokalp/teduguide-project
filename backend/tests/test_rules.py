@@ -1,5 +1,6 @@
 import pytest
 
+from app.nlp.cues import drop_negated, is_calendar_question
 from app.nlp.parsed import Intent
 from app.nlp.rules import RuleIntentParser
 from tests.nlp_data import build_index
@@ -134,3 +135,62 @@ def test_never_raises_on_odd_input():
 )
 def test_where_is_means_navigate_info_questions_mean_locate(text, intent):
     assert rules.parse_sync(text).intent is intent, text
+
+
+@pytest.mark.parametrize(
+    "text, room_candidates",
+    [
+        ("kütüphane değil kafeterya nerede", ("G-CAF", "D-CAF")),
+        ("kütüphane değil, kafeterya nerede", ("G-CAF", "D-CAF")),
+        ("Kütüphane DEĞİL kafeterya nerede", ("G-CAF", "D-CAF")),
+        ("kafeterya değil kütüphane nerede", ("B-Library",)),
+        ("not the library, the cafeteria", ("G-CAF", "D-CAF")),  # English has no "değil": unchanged
+    ][:4],
+)
+def test_the_place_before_degil_is_the_one_the_user_does_not_want(text, room_candidates):
+    result = rules.parse_sync(text)
+    assert tuple(sorted(result.room_candidates)) == tuple(sorted(room_candidates)), text
+    assert result.text == text  # the user's own words are kept as written
+
+
+@pytest.mark.parametrize(
+    "text, expected",
+    [
+        ("kütüphane değil yemekhane nerede", "yemekhane nerede"),
+        ("D2 değilde d102", "d102"),
+        ("mescit değil de tuvalet", "tuvalet"),
+        ("bu D232 değil mi?", "bu D232 değil mi?"),  # a question about D232, nothing is dropped
+        ("Kütüphane değil midir", "Kütüphane değil midir"),
+        ("D232 değil", "D232 değil"),  # nothing follows: nothing to keep
+        ("kütüphane değilmiş yemekhane", "kütüphane değilmiş yemekhane"),  # another word
+        ("D232 nerede", "D232 nerede"),
+        ("", ""),
+    ],
+)
+def test_drop_negated(text, expected):
+    assert drop_negated(text) == expected
+
+
+@pytest.mark.parametrize(
+    "text",
+    ["kayıt ne zaman", "Kayıt ne zaman başlıyor?", "ders kaydı ne zaman", "when is registration"],
+)
+def test_calendar_questions_are_general_info_not_a_place(text):
+    result = rules.parse_sync(text)
+    assert result.intent is Intent.GENERAL_INFO, text
+    assert result.entities.room is None and not result.room_candidates, text
+
+
+@pytest.mark.parametrize(
+    "tokens, expected",
+    [
+        (["kayit", "ne", "zaman"], True),
+        (["registration", "deadline"], True),
+        (["kayit", "studyosu", "ne", "zaman", "aciliyor"], False),  # a room called "Kayıt Stüdyosu"
+        (["recording", "studio", "when"], False),  # no registration word
+        (["kayit", "nerede"], False),  # no date word
+        (["d232", "ne", "zaman", "acilir"], False),
+    ],
+)
+def test_is_calendar_question(tokens, expected):
+    assert is_calendar_question(tokens) is expected

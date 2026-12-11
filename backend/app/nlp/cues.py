@@ -297,6 +297,44 @@ def facility_stems(tokens: list[str]) -> tuple[str, ...]:
     return ()
 
 
+# "kütüphane değil yemekhane nerede": the place BEFORE "değil" is the one the user does not
+# want. One or two words, "değil" (also "değilde", "değil de"), then something that is not
+# the question "mi/mı/mu/mü" ("bu D232 değil mi?" asks about D232 and drops nothing).
+_NEGATED = re.compile(
+    r"(?<![^\W\d_])(?:[^\W\d_][\w'-]*\s+){1,2}?değil(?:de)?(?:\s+de)?[,;]?\s+"
+    r"(?!m[iıuüİI](?:y?d[iıuüİI]|ymi[sşŞ]|d[iıuüİI]r|y?[iıİI]m|y?[iıİI]z|s[iıİI]n(?:[iıİI]z)?)?\b)"
+    r"(?=\S)",
+    re.IGNORECASE,
+)
+
+
+def drop_negated(text: str) -> str:
+    """Remove "X değil" from "X değil Y": the user says X is NOT what they mean.
+
+    >>> drop_negated("kütüphane değil yemekhane nerede")
+    'yemekhane nerede'
+    >>> drop_negated("bu D232 değil mi?")
+    'bu D232 değil mi?'
+    """
+    return _NEGATED.sub("", text, count=1) or text
+
+
+# Questions about the university calendar are not about a place. "kayıt ne zaman" means
+# course registration, even if some room has "kayıt" in its name (a recording studio).
+_REGISTRATION = ("kayit", "kaydi", "registration", "enrol")
+_CALENDAR = ("zaman", "tarih", "basl", "bitis", "when", "deadline", "date", "ders")
+_STUDIO = ("studyo", "studio")
+
+
+def is_calendar_question(tokens: list[str]) -> bool:
+    """ "kayıt ne zaman", "when is registration": a date question, not a place."""
+    return (
+        any(t.startswith(_REGISTRATION) for t in tokens)
+        and any(t.startswith(_CALENDAR) for t in tokens)
+        and not any(t.startswith(_STUDIO) for t in tokens)
+    )
+
+
 def is_name_noise(token: str) -> bool:
     return is_filler(token) or token in _NAME_NOISE
 

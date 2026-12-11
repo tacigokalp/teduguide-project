@@ -22,6 +22,7 @@ from app.core.text import fold_tr
 from app.nlp.cues import (
     building_of,
     detect_language,
+    drop_negated,
     facility_stems,
     facility_type,
     floor_of,
@@ -31,6 +32,7 @@ from app.nlp.cues import (
     has_nearest_cue,
     has_person_cue,
     has_where_cue,
+    is_calendar_question,
     is_name_noise,
     wants_accessible,
 )
@@ -72,7 +74,17 @@ class RuleIntentParser:
         return " ".join(original) if len(original) == len(words) else None
 
     def parse_sync(self, text: str, lang_hint: str | None = None) -> ParsedQuery:
+        written = text
+        text = drop_negated(written)  # "kütüphane değil yemekhane nerede": only the second counts
         tokens = fold_tr(text).split()
+        if is_calendar_question(tokens):  # "kayıt ne zaman": no place, whatever a room is called
+            return ParsedQuery(
+                intent=Intent.GENERAL_INFO,
+                language=detect_language(written, lang_hint),
+                confidence=0.7,
+                parsed_by="rules",
+                text=written,
+            )
         places = self._index.find_places(text)
         people = self._index.find_people(text, allow_short=has_person_cue(tokens))
         kind = facility_type(tokens)
@@ -136,7 +148,7 @@ class RuleIntentParser:
                 wants_accessible=wants_accessible(tokens),
                 confidence=confidence,
                 parsed_by="rules",
-                text=text,
+                text=written,
                 room_candidates=room_candidates,
                 room_known=bool(known) or not room_candidates,
             )

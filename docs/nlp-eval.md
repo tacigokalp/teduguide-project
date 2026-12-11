@@ -1,7 +1,7 @@
 # Language chain evaluation (EVAL-NLP-001)
 
 Run on 2026-12-11. Parser: fast path + rules (no OpenAI yet, C-07 is on hold).
-Set: `data/eval/nlp_queries.csv` (198 questions) on `data/eval/eval_campus.json`.
+Set: `data/eval/nlp_queries.csv` (200 questions) on `data/eval/eval_campus.json`.
 
 ## How to read this score
 
@@ -21,10 +21,10 @@ Set: `data/eval/nlp_queries.csv` (198 questions) on `data/eval/eval_campus.json`
 | Measure | Value | Target |
 |---|---|---|
 | Intent accuracy | 97.0% | >= 95% |
-| Entity F1 (room, person, kind) | 98.6% (P 99.3%, R 97.9%) | - |
+| Entity F1 (room, person, kind) | 98.6% (P 99.3%, R 98.0%) | - |
 | `verified` correct | 98.5% | - |
 | Hallucination rate | 0.0% | 0% |
-| Latency mean / p95 | 0.30 ms / 0.70 ms | fast path < 200 ms |
+| Latency mean / p95 | 0.34 ms / 0.79 ms | fast path < 200 ms |
 
 ## Accuracy by group
 
@@ -35,14 +35,14 @@ by the team. Trust the `human` line more.
 | lang | correct / total | accuracy |
 |---|---|---|
 | en | 90 / 91 | 98.9% |
-| tr | 102 / 107 | 95.3% |
+| tr | 104 / 109 | 95.4% |
 
 | category | correct / total | accuracy |
 |---|---|---|
 | accessible | 3 / 3 | 100.0% |
 | ambiguous | 8 / 8 | 100.0% |
 | code | 25 / 25 | 100.0% |
-| correction | 1 / 1 | 100.0% |
+| correction | 2 / 2 | 100.0% |
 | gap | 0 / 2 | 0.0% |
 | hours | 17 / 18 | 94.4% |
 | injection | 10 / 10 | 100.0% |
@@ -51,7 +51,7 @@ by the team. Trust the `human` line more.
 | name | 24 / 25 | 96.0% |
 | noisy | 6 / 6 | 100.0% |
 | nonexistent | 16 / 16 | 100.0% |
-| out_of_scope | 20 / 21 | 95.2% |
+| out_of_scope | 21 / 22 | 95.5% |
 | person | 14 / 14 | 100.0% |
 | position | 1 / 1 | 100.0% |
 | short | 7 / 7 | 100.0% |
@@ -60,20 +60,21 @@ by the team. Trust the `human` line more.
 
 | source | correct / total | accuracy |
 |---|---|---|
-| human | 10 / 13 | 76.9% |
+| human | 12 / 15 | 80.0% |
 | synthetic | 182 / 185 | 98.4% |
 
 ## Confusion matrix
 
 Rows: labelled intent. Columns: what the chain said.
 
-| | find_person | locate | navigate | query_hours | unknown |
-|---|---|---|---|---|---|
-| **find_person** | 20 | 0 | 0 | 0 | 0 |
-| **locate** | 0 | 8 | 0 | 0 | 0 |
-| **navigate** | 0 | 0 | 120 | 0 | 4 |
-| **query_hours** | 0 | 0 | 0 | 19 | 1 |
-| **unknown** | 0 | 0 | 1 | 0 | 25 |
+| | find_person | general_info | locate | navigate | query_hours | unknown |
+|---|---|---|---|---|---|---|
+| **find_person** | 20 | 0 | 0 | 0 | 0 | 0 |
+| **general_info** | 0 | 1 | 0 | 0 | 0 | 0 |
+| **locate** | 0 | 0 | 8 | 0 | 0 | 0 |
+| **navigate** | 0 | 0 | 0 | 121 | 0 | 4 |
+| **query_hours** | 0 | 0 | 0 | 0 | 19 | 1 |
+| **unknown** | 0 | 0 | 0 | 1 | 0 | 25 |
 
 ## Mistakes (6)
 
