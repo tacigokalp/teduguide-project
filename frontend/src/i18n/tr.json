@@ -18,7 +18,16 @@
     "quickNav": "Hızlı işlemler",
     "youAre": "Konumunuz: {{floor}}. kat",
     "noPosition": "Konum henüz belirlenmedi",
-    "stepFreeOn": "basamaksız mod açık"
+    "stepFreeOn": "basamaksız mod açık",
+    "quickSub": {
+      "map": "D Blok · 7 kat",
+      "on": "Açık",
+      "off": "Kapalı",
+      "settings": "Ses, dil, gizlilik"
+    },
+    "askHint": "Günlük dille sorun:",
+    "askExample": "D232 nerede?",
+    "recent": "Son aramalar"
   },
   "language": {
     "switchLabel": "Dili değiştir",
@@ -33,7 +42,8 @@
     "go": "Git",
     "home": "Ana ekrana dön",
     "navigateTo": "{{place}} için yol tarifi",
-    "blockFloor": "{{block}} Blok · {{floor}}. kat"
+    "blockFloor": "{{block}} Blok · {{floor}}. kat",
+    "block": "{{block}} Blok"
   },
   "types": {
     "classroom": "Sınıf",
@@ -84,7 +94,17 @@
     "noResultsHint": "D232 gibi bir oda kodu, bir soyadı veya “kütüphane” gibi bir yer deneyin.",
     "people": "Kişiler",
     "places_one": "{{count}} yer",
-    "places_other": "{{count}} yer"
+    "places_other": "{{count}} yer",
+    "bestMatch": "EN İYİ EŞLEŞME",
+    "startRoute": "Rotayı başlat",
+    "filterLabel": "Sonuçları filtrele",
+    "filters": {
+      "all": "Tümü",
+      "rooms": "Derslikler",
+      "offices": "Ofisler",
+      "people": "Kişiler",
+      "facilities": "Olanaklar"
+    }
   },
   "voice": {
     "notHeard": "Üzgünüm, bir şey duyamadım.",
@@ -96,13 +116,17 @@
     "stepFree": "Basamaksız erişim",
     "occupants": "Burada kimler çalışıyor",
     "hours": "Açılış saatleri",
-    "showOnMap": "Haritada göster"
+    "showOnMap": "Haritada göster",
+    "location": "Konum",
+    "access": "Erişim"
   },
   "person": {
     "title": "Kişi",
     "noRoom": "Oda bilinmiyor",
     "navigateToOffice": "Ofise yol tarifi",
-    "roomUnknown": "Bu ofis henüz haritalarımızda yok."
+    "roomUnknown": "Bu ofis henüz haritalarımızda yok.",
+    "profile": "Personel profili",
+    "office": "Ofis"
   },
   "map": {
     "title": "{{block}} Blok haritası",
@@ -112,7 +136,8 @@
     "notAligned": "Kat henüz hizalanmadı",
     "floors": "Katlar",
     "floorN": "{{floor}}. kat",
-    "tapHint": "Odayı görmek ve rota almak için mavi daireye dokunun."
+    "tapHint": "Odayı görmek ve rota almak için mavi daireye dokunun.",
+    "eyebrow": "TED Üniversitesi"
   },
   "position": {
     "title": "Neredesiniz?",
@@ -152,7 +177,16 @@
     "voiceOff": "Ses kapalı",
     "end": "Bitir",
     "simulate": "Demo: yürüyüşü canlandır",
-    "steps": "Tüm adımlar"
+    "steps": "Tüm adımlar",
+    "navigatingTo": "Gidilen yer",
+    "then": "Sonra:",
+    "minutes": "{{min}} dk",
+    "arrival": "varış süresi",
+    "distance": "mesafe",
+    "fl": "kat",
+    "accuracy": "doğruluk",
+    "manual": "elle",
+    "destination": "Hedef"
   },
   "arrived": {
     "title": "Vardınız",
@@ -222,5 +256,16 @@
       "model": "WiFi",
       "audit": "Kayıt"
     }
+  },
+  "menu": {
+    "label": "Ana menü",
+    "home": "Ana sayfa",
+    "map": "Harita",
+    "navigate": "Navigasyon",
+    "search": "Ara"
+  },
+  "floors": {
+    "ground": "Zemin kat",
+    "n": "{{n}}. kat"
   }
 }

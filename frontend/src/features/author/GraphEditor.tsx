@@ -180,7 +180,7 @@ export function GraphEditor({ block = 'D' }: { block?: string }) {
   };
 
   return (
-    <Screen title="Graph editor">
+    <Screen title="Graph editor" menu={false}>
       <Card className="text-sm text-text2">
         <p>
           Pick a tool, then click the plan. <b>Connect</b>: click two nodes. <b>Select</b>: click a node/line to edit. <b>Move</b>: select a node, then click

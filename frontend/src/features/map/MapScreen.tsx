@@ -28,7 +28,7 @@ export function MapScreen() {
   };
 
   return (
-    <Screen title={t('map.title', { block })}>
+    <Screen title={t('map.title', { block })} eyebrow={t('map.eyebrow')}>
       {floors.loading && <Spinner label={t('common.loading')} />}
       {floors.error && <ErrorBox message={floors.error.message} onRetry={floors.reload} />}
       {floors.data && (
@@ -42,10 +42,13 @@ export function MapScreen() {
               accuracyM={nav.accuracyM}
               destination={focus}
               onRoomSelect={(l) => void goTo(l)}
-              className="h-[60vh]"
+              className="h-[44vh]"
             />
           )}
-          <p className="text-sm text-text2">{t('map.tapHint')}</p>
+          <p className="flex items-center gap-2 text-[12px] text-text3">
+            <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full border border-blue bg-blue/25" />
+            {t('map.tapHint')}
+          </p>
         </>
       )}
     </Screen>

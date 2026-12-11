@@ -30,11 +30,25 @@ export function routeLayersByFloor(route: Route | null | undefined): Map<number,
 
 const ll = (x: number, y: number): L.LatLngTuple => [y, x];
 
-function FitBounds({ bounds }: { bounds: L.LatLngBoundsExpression }) {
+/**
+ * Fit the floor plan. The D block is ~4x wider than tall, so "fit the whole plan" makes it tiny on a
+ * phone: zoom so the plan fills the HEIGHT (at most 1.5 levels closer than fitting it whole) and
+ * centre on what matters (destination, you, or the route). The user can pan sideways.
+ */
+function FitBounds({ bounds, focus }: { bounds: L.LatLngBoundsExpression; focus: L.LatLngTuple | null }) {
   const map = useMap();
+  const fx = focus?.[1];
+  const fy = focus?.[0];
   useEffect(() => {
-    map.fitBounds(bounds, { padding: [8, 8] });
-  }, [map, bounds]);
+    const b = L.latLngBounds(bounds as L.LatLngBoundsLiteral);
+    const contain = map.getBoundsZoom(b, false);
+    const cover = map.getBoundsZoom(b, true);
+    const zoom = Number.isFinite(cover) ? Math.min(cover, contain + 1.5) : contain;
+    const centre = fx !== undefined && fy !== undefined ? L.latLng(fy, fx) : b.getCenter();
+    map.setView(centre, Number.isFinite(zoom) ? zoom : map.getZoom(), { animate: false });
+    map.panInsideBounds(b, { animate: false }); // no empty space next to the plan
+    map.setMaxBounds(b.pad(0.15));
+  }, [map, bounds, fx, fy]);
   return null;
 }
 
@@ -74,20 +88,29 @@ export function FloorMap({
   const layers = useMemo(() => routeLayersByFloor(route), [route]);
   const line = layers.get(floor.floor);
   const youHere = position && position.floor === floor.floor;
+  const focus: L.LatLngTuple | null =
+    destination && destination.floor === floor.floor
+      ? ll(destination.x, destination.y)
+      : youHere
+        ? ll(position.x, position.y)
+        : line
+          ? ll(line[0][0], line[0][1])
+          : null;
 
   return (
-    <div className={`relative overflow-hidden rounded-2xl bg-card ${className}`} data-testid="floor-map">
+    <div className={`relative overflow-hidden rounded-[14px] border border-line bg-card ${className}`} data-testid="floor-map">
       <MapContainer
         crs={L.CRS.Simple}
         bounds={bounds}
-        minZoom={1}
-        maxZoom={6}
+        minZoom={0}
+        maxZoom={7}
+        maxBoundsViscosity={0.8}
         zoomSnap={0.25}
         attributionControl={false}
-        className="h-full w-full bg-[#f5f7fa]"
+        className="h-full w-full !bg-bg2"
         aria-label={t('map.ariaLabel', { floor: floor.label })}
       >
-        <FitBounds bounds={bounds} />
+        <FitBounds bounds={bounds} focus={focus} />
         <ClickHandler onClick={onMapClick} />
         <ImageOverlay url={floor.svgUrl} bounds={bounds} />
         {rooms
@@ -96,8 +119,8 @@ export function FloorMap({
             <CircleMarker
               key={r.locationId}
               center={ll(r.x, r.y)}
-              radius={9}
-              pathOptions={{ color: COLORS.room, weight: 2, fillOpacity: 0.15 }}
+              radius={7}
+              pathOptions={{ color: COLORS.room, weight: 1.5, fillColor: COLORS.room, fillOpacity: 0.25 }}
             >
               <Popup>
                 <div className="space-y-1">
@@ -152,7 +175,7 @@ export function FloorSwitcher({
 }) {
   const { t } = useTranslation();
   return (
-    <div role="group" aria-label={t('map.floors')} className="flex flex-wrap gap-2">
+    <div role="group" aria-label={t('map.floors')} className="flex gap-1.5">
       {[...floors]
         .sort((a, b) => b.floor - a.floor)
         .map((f) => {
@@ -165,12 +188,12 @@ export function FloorSwitcher({
               aria-pressed={active}
               aria-label={t('map.floorN', { floor: f.label })}
               onClick={() => onChange(f.floor)}
-              className={`min-h-touch min-w-touch rounded-xl px-3 font-mono text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
-                active ? 'bg-redStrong text-white' : onRoute ? 'bg-cardHi text-orange' : 'bg-card text-text2'
+              className={`relative min-h-touch min-w-0 flex-1 rounded-xl border font-mono text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
+                active ? 'border-redStrong bg-redStrong text-white' : onRoute ? 'border-orange/40 bg-orange/10 text-orange' : 'border-line bg-card text-text2'
               }`}
             >
               {f.label}
-              {onRoute && !active ? ' •' : ''}
+              {onRoute && !active && <span aria-hidden="true" className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-orange" />}
             </button>
           );
         })}
