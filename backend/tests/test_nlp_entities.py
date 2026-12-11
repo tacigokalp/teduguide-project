@@ -119,3 +119,37 @@ async def test_async_interface_of_the_chain():
     result = await rules.parse("merhaba", lang_hint="tr")
     assert result.intent is Intent.UNKNOWN  # the rules never return None
     assert fast.timeout_s == rules.timeout_s == 0.05  # LLD 3.3.2: 50 ms each
+
+
+# Taci's request on PR #10: "office hours of X" is QUERY_HOURS and keeps the person.
+@pytest.mark.parametrize(
+    "text",
+    [
+        "office hours of demirtas",
+        "demirtas hocanın ofis saatleri",
+        "prof demirtas kaçta odasında",
+        "when is prof demirtas open",
+    ],
+)
+def test_office_hours_keep_the_person(text):
+    result = rules.parse_sync(text)
+    assert result.intent is Intent.QUERY_HOURS, text
+    assert result.entities.person == "Aylin Demirtaş"
+    assert result.entities.room == "D203"  # her office, from the person record
+
+
+def test_hours_of_a_place_have_no_person():
+    result = rules.parse_sync("d203 office hours")
+    assert result.intent is Intent.QUERY_HOURS
+    assert result.entities.room == "D203"
+    assert result.entities.person is None
+
+
+def test_a_named_place_wins_over_the_office_of_the_person():
+    result = rules.parse_sync("demirtas hoca d232 kaçta açılır")
+    assert result.intent is Intent.QUERY_HOURS
+    assert (result.entities.room, result.entities.person) == ("D232", "Aylin Demirtaş")
+
+
+def test_without_hours_words_a_person_is_still_find_person():
+    assert rules.parse_sync("demirtas hocanın odası").intent is Intent.FIND_PERSON

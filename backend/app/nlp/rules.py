@@ -5,7 +5,7 @@ person. It never fails: the worst answer is Intent.UNKNOWN. It is the last
 link of the chain, so the app still works when OpenAI is down.
 
 Order of the decision (first match wins):
-  1. hours words (kaçta, açılır, open, closes)       -> QUERY_HOURS
+  1. hours words (kaçta, açılır, open, closes)       -> QUERY_HOURS (+ person if named)
   2. a known person (+ "hoca"/"prof", or no place)   -> FIND_PERSON
   3. info words (hangi katta, which floor, konum)    -> LOCATE
   4. any place (nerede, where, git, or just a name)  -> NAVIGATE
@@ -98,11 +98,20 @@ class RuleIntentParser:
         # Sure only when exactly one known place was found.
         sure = 0.8 if len(room_candidates) == 1 and known else 0.5
 
-        if has_hours_cue(tokens) and (room or room_candidates):
+        # A person is meant when the text says "hoca"/"prof" or names no place.
+        person = people[0] if people and (has_person_cue(tokens) or not places) else None
+
+        if has_hours_cue(tokens) and (person or room or room_candidates):
+            # "office hours of X": the hours of that person's office, so both are kept.
+            if person:
+                return result(
+                    Intent.QUERY_HOURS,
+                    Entities(room=room or person.location_code, person=person.full_name),
+                    0.8 if len(people) == 1 else 0.5,
+                )
             return result(Intent.QUERY_HOURS, Entities(room=room), sure)
 
-        if people and (has_person_cue(tokens) or not places):
-            person = people[0]
+        if person:
             return result(
                 Intent.FIND_PERSON,
                 Entities(person=person.full_name, room=person.location_code),

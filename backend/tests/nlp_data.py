@@ -37,10 +37,16 @@ PEOPLE = [
 ]
 
 
+# Seed places that would clash with the EXTRA_LOCATIONS below. The seed gained a "Library"
+# (D-LIB) while these tests use their own B-Library: two places with one name are ambiguous.
+SKIP_SEED_CODES = frozenset({"D-LIB"})
+
+
 def build_index() -> CampusIndex:
     seed = json.loads(SEED.read_text(encoding="utf-8"))
     locations = [
         LocationRecord(loc["code"], loc["name"], loc.get("name_tr"), loc["type"])
         for loc in seed["locations"]
+        if loc["code"] not in SKIP_SEED_CODES
     ]
     return CampusIndex([*locations, *EXTRA_LOCATIONS], PEOPLE)
