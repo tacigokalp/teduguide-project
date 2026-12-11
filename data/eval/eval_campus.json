@@ -1,0 +1,437 @@
+{
+ "_note": "MADE-UP campus for the language evaluation (C-11). Not the real campus, no real people. Fixed on purpose: when the seed grows, the scores must not move.",
+ "locations": [
+  {
+   "id": 1,
+   "code": "D001",
+   "name": "Classroom D001",
+   "name_tr": "D001 Sınıfı",
+   "type": "classroom",
+   "building": "D",
+   "floor": 0,
+   "x": 10,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 2,
+   "code": "D002",
+   "name": "Computer Lab D002",
+   "name_tr": "D002 Bilgisayar Laboratuvarı",
+   "type": "lab",
+   "building": "D",
+   "floor": 0,
+   "x": 30,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 3,
+   "code": "D-WC0",
+   "name": "Restroom (ground floor)",
+   "name_tr": "Tuvalet (zemin kat)",
+   "type": "wc",
+   "building": "D",
+   "floor": 0,
+   "x": 50,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 4,
+   "code": "D-WC1",
+   "name": "Restroom (first floor)",
+   "name_tr": "Tuvalet (1. kat)",
+   "type": "wc",
+   "building": "D",
+   "floor": 1,
+   "x": 50,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 5,
+   "code": "D-WC2",
+   "name": "Restroom (second floor)",
+   "name_tr": "Tuvalet (2. kat)",
+   "type": "wc",
+   "building": "D",
+   "floor": 2,
+   "x": 50,
+   "y": 8,
+   "accessible": false,
+   "opening_hours": null
+  },
+  {
+   "id": 6,
+   "code": "D101",
+   "name": "Classroom D101",
+   "name_tr": "D101 Sınıfı",
+   "type": "classroom",
+   "building": "D",
+   "floor": 1,
+   "x": 10,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 7,
+   "code": "D102",
+   "name": "Office D102",
+   "name_tr": "D102 Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 1,
+   "x": 30,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 8,
+   "code": "D201",
+   "name": "Classroom D201",
+   "name_tr": "D201 Sınıfı",
+   "type": "classroom",
+   "building": "D",
+   "floor": 2,
+   "x": 10,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 9,
+   "code": "D202",
+   "name": "Electronics Lab D202",
+   "name_tr": "D202 Elektronik Laboratuvarı",
+   "type": "lab",
+   "building": "D",
+   "floor": 2,
+   "x": 30,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 10,
+   "code": "D203",
+   "name": "Office D203",
+   "name_tr": "D203 Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 40,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 11,
+   "code": "D232",
+   "name": "Classroom D232",
+   "name_tr": "D232 Sınıfı",
+   "type": "classroom",
+   "building": "D",
+   "floor": 2,
+   "x": 25,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 12,
+   "code": "B-Library",
+   "name": "Library",
+   "name_tr": "Kütüphane",
+   "type": "facility",
+   "building": "B",
+   "floor": 0,
+   "x": 20,
+   "y": 20,
+   "accessible": true,
+   "opening_hours": {
+    "mon": "08:30-22:00",
+    "tue": "08:30-22:00",
+    "wed": "08:30-22:00",
+    "thu": "08:30-22:00",
+    "fri": "08:30-18:00",
+    "sat": "10:00-16:00"
+   }
+  },
+  {
+   "id": 13,
+   "code": "B-LMR",
+   "name": "Library Meeting Room",
+   "name_tr": "Kütüphane Toplantı Odası",
+   "type": "meeting",
+   "building": "B",
+   "floor": 0,
+   "x": 25,
+   "y": 20,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 14,
+   "code": "D-CAF",
+   "name": "Cafeteria",
+   "name_tr": "Kafeterya",
+   "type": "facility",
+   "building": "D",
+   "floor": 0,
+   "x": 40,
+   "y": 22,
+   "accessible": true,
+   "opening_hours": {
+    "mon": "08:00-18:00",
+    "tue": "08:00-18:00",
+    "wed": "08:00-18:00",
+    "thu": "08:00-18:00",
+    "fri": "08:00-18:00"
+   }
+  },
+  {
+   "id": 15,
+   "code": "G-CAF",
+   "name": "Cafeteria",
+   "name_tr": "Kafeterya",
+   "type": "facility",
+   "building": "G",
+   "floor": 0,
+   "x": 15,
+   "y": 12,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 16,
+   "code": "E-POOL",
+   "name": "Swimming Pool",
+   "name_tr": "Yüzme Havuzu",
+   "type": "facility",
+   "building": "E",
+   "floor": 0,
+   "x": 30,
+   "y": 30,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 17,
+   "code": "A-B013",
+   "name": "Radio TEDU",
+   "name_tr": "Radyo TEDÜ",
+   "type": "facility",
+   "building": "A",
+   "floor": -1,
+   "x": 12,
+   "y": 6,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 18,
+   "code": "DB014",
+   "name": "Basement Store",
+   "name_tr": "Bodrum Depo",
+   "type": "office",
+   "building": "D",
+   "floor": -1,
+   "x": 12,
+   "y": 6,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 19,
+   "code": "D204",
+   "name": "Office D204",
+   "name_tr": "D204 Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 45,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 20,
+   "code": "D205",
+   "name": "Office D205",
+   "name_tr": "D205 Ofis",
+   "type": "office",
+   "building": "D",
+   "floor": 2,
+   "x": 50,
+   "y": 8,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 21,
+   "code": "A-B008",
+   "name": "Women Prayer Room",
+   "name_tr": "Kadın Mescidi",
+   "type": "facility",
+   "building": "A",
+   "floor": -1,
+   "x": 8,
+   "y": 6,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 22,
+   "code": "A-B009",
+   "name": "Men Prayer Room",
+   "name_tr": "Erkek Mescidi",
+   "type": "facility",
+   "building": "A",
+   "floor": -1,
+   "x": 10,
+   "y": 6,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 23,
+   "code": "A-DEAN",
+   "name": "Faculty of Arts & Sciences Dean's Office",
+   "name_tr": "Fen Edebiyat Fakültesi Dekanlığı",
+   "type": "office",
+   "building": "A",
+   "floor": 1,
+   "x": 20,
+   "y": 10,
+   "accessible": true,
+   "opening_hours": {
+    "mon": "09:00-17:00",
+    "tue": "09:00-17:00",
+    "wed": "09:00-17:00",
+    "thu": "09:00-17:00",
+    "fri": "09:00-16:00"
+   }
+  },
+  {
+   "id": 24,
+   "code": "E-AMF1",
+   "name": "Amphitheatre 1",
+   "name_tr": "Amfi 1",
+   "type": "amphi",
+   "building": "E",
+   "floor": 0,
+   "x": 15,
+   "y": 15,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 25,
+   "code": "B-REC",
+   "name": "Recording Studio",
+   "name_tr": "Kayıt Stüdyosu",
+   "type": "studio",
+   "building": "B",
+   "floor": 1,
+   "x": 30,
+   "y": 25,
+   "accessible": true,
+   "opening_hours": null
+  },
+  {
+   "id": 26,
+   "code": "D-PRINT",
+   "name": "Photocopy and Printing",
+   "name_tr": "Fotokopi ve Baskı",
+   "type": "facility",
+   "building": "D",
+   "floor": 0,
+   "x": 20,
+   "y": 22,
+   "accessible": true,
+   "opening_hours": {
+    "mon": "09:00-17:00",
+    "tue": "09:00-17:00",
+    "wed": "09:00-17:00",
+    "thu": "09:00-17:00",
+    "fri": "09:00-17:00"
+   }
+  }
+ ],
+ "people": [
+  {
+   "id": 1,
+   "full_name": "Aylin Demirtaş",
+   "title": "Prof.",
+   "role": "Faculty member",
+   "office": "D203",
+   "office_hours": {
+    "mon": "10:00-12:00",
+    "wed": "14:00-16:00"
+   }
+  },
+  {
+   "id": 2,
+   "full_name": "Ece Ar",
+   "title": "Dr.",
+   "role": "Instructor",
+   "office": null,
+   "office_hours": null
+  },
+  {
+   "id": 3,
+   "full_name": "Deniz Örnek",
+   "title": "Dr.",
+   "role": "Instructor",
+   "office": "D102",
+   "office_hours": null
+  },
+  {
+   "id": 4,
+   "full_name": "Mert Kaya",
+   "title": "Dr.",
+   "role": "Instructor",
+   "office": "D201",
+   "office_hours": null
+  },
+  {
+   "id": 5,
+   "full_name": "Selin Kaya",
+   "title": null,
+   "role": "Assistant",
+   "office": "D202",
+   "office_hours": null
+  },
+  {
+   "id": 6,
+   "full_name": "Zeynep Arslan",
+   "title": "Assoc. Prof.",
+   "role": "Faculty member",
+   "office": "D204",
+   "office_hours": {
+    "tue": "13:00-15:00",
+    "thu": "13:00-15:00"
+   }
+  },
+  {
+   "id": 7,
+   "full_name": "Burak Yıldız",
+   "title": "Dr.",
+   "role": "Instructor",
+   "office": "D205",
+   "office_hours": {
+    "mon": [
+     "09:00-10:00",
+     "15:00-16:00"
+    ]
+   }
+  }
+ ]
+}

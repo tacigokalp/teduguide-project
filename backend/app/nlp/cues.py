@@ -28,7 +28,19 @@ _INFO_EXACT = frozenset({"whereabouts", "location"})
 _INFO_PREFIX = ("konum",)
 
 _HOURS_EXACT = frozenset(
-    {"open", "opens", "opening", "close", "closes", "closing", "hours", "acik", "kapali"}
+    {
+        "open",
+        "opens",
+        "opening",
+        "close",
+        "closes",
+        "closing",
+        "hours",
+        "acik",
+        "kapali",
+        "when",
+        "zaman",
+    }
 )
 _HOURS_PREFIX = ("kacta", "kaca", "acilir", "acilis", "kapanir", "kapanis", "saat")
 
@@ -125,6 +137,40 @@ _FILLER_EXACT = frozenset(
     }
 )
 
+# Words that ask about a place but are not part of a NAME. Only used when the words left over
+# are guessed to be a name (rules._leftover); NOT part of the fast-path fillers, because
+# "D232 hangi katta" must not be a bare room code.
+_NAME_NOISE = frozenset(
+    {
+        "ofis",
+        "ofisi",
+        "office",
+        "oda",
+        "odasi",
+        "odasinda",
+        "room",
+        "hangi",
+        "which",
+        "what",
+        "floor",
+        "building",
+        "block",
+        "blok",
+        "blokta",
+        "bina",
+        "binada",
+        "katta",
+        "konum",
+        "location",
+        "until",
+        "till",
+        "kadar",
+        "looking",
+        "ariyorum",
+        "aramak",
+    }
+)
+
 # Language guess: a few very common words. Not a language detector, only a hint.
 _TR_WORDS = frozenset(
     {
@@ -212,7 +258,9 @@ def has_where_cue(tokens: list[str]) -> bool:
 def has_info_cue(tokens: list[str]) -> bool:
     if "hangi" in tokens and any(t.startswith("kat") for t in tokens):  # "hangi katta?"
         return True
-    if "which" in tokens and "floor" in tokens:
+    if "hangi" in tokens and any(t.startswith(("blok", "bina")) for t in tokens):  # "hangi blokta"
+        return True
+    if {"which", "what"} & set(tokens) and {"floor", "building", "block"} & set(tokens):
         return True
     return _hit(tokens, _INFO_EXACT, _INFO_PREFIX)
 
@@ -247,6 +295,10 @@ def facility_stems(tokens: list[str]) -> tuple[str, ...]:
         if stems and _hit(tokens, exact, prefix):
             return stems
     return ()
+
+
+def is_name_noise(token: str) -> bool:
+    return is_filler(token) or token in _NAME_NOISE
 
 
 def is_filler(token: str) -> bool:

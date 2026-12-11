@@ -174,7 +174,12 @@ class ResponseComposer:
     def clarification(self, result: VerifiedResult) -> Clarification | None:
         """The question with up to 3 options, or None when there is nothing to choose from."""
         if result.outcome == "ambiguous":
-            en, tr = "Which one do you mean", "Hangisini kastettiniz"
+            one = len(result.person_options or result.option_places) == 1  # only one candidate
+            en, tr = (
+                ("Did you mean", "Bunu mu demek istediniz")
+                if one
+                else ("Which one do you mean", "Hangisini kastettiniz")
+            )
         elif result.outcome == "none":
             en, tr = "Did you mean", "Bunu mu demek istediniz"
         else:

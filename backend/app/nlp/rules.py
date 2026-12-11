@@ -31,14 +31,16 @@ from app.nlp.cues import (
     has_nearest_cue,
     has_person_cue,
     has_where_cue,
-    is_filler,
+    is_name_noise,
     wants_accessible,
 )
 from app.nlp.index import CampusIndex
 from app.nlp.normalizer import extract_room_codes
 from app.nlp.parsed import Entities, Intent, ParsedQuery
 
-_NAME_WORD = re.compile(r"[a-z]{4,}")  # letters only: a name, not a code or a number
+_LETTERS_ONLY = re.compile(r"[a-z]+")
+_NAME_WORD_MIN = 4  # at least one word of a guessed name has this many letters
+_SHAPE_CODE = re.compile(r"[a-z]\d{3,4}")  # "z404": looks like a room code, any block letter
 _MAX_GUESS_WORDS = 3
 _NEAR_CODE = re.compile(r"[a-hkr](?:\d{1,2}|\d{4})")
 
@@ -53,17 +55,20 @@ class RuleIntentParser:
         return self.parse_sync(text, lang_hint)
 
     @staticmethod
-    def _name_guess(tokens: list[str], text: str) -> str | None:
-        """The words left after the question words, in the user's own spelling."""
-        if not (has_where_cue(tokens) or has_nav_cue(tokens)):
+    def _leftover(tokens: list[str], text: str) -> str | None:
+        """The words that are left when the question words are taken away, as the user
+        wrote them ("libary", "Demirtash"). None when that is not 1-3 plain words."""
+        words: list[str] = []
+        for token in tokens:
+            if is_name_noise(token) or has_hours_cue([token]) or has_person_cue([token]):
+                continue
+            if not _LETTERS_ONLY.fullmatch(token):
+                return None  # a number or a code-like word: not a name
+            if len(token) > 2:  # "s" of "dean's", endings like "ye": no name
+                words.append(token)
+        if not 1 <= len(words) <= _MAX_GUESS_WORDS or max(len(w) for w in words) < _NAME_WORD_MIN:
             return None
-        words = [w for w in tokens if not is_filler(w) and not has_hours_cue([w])]
-        if not 1 <= len(words) <= _MAX_GUESS_WORDS or not all(
-            _NAME_WORD.fullmatch(w) for w in words
-        ):
-            return None
-        wanted = set(words)
-        original = [w for w in re.findall(r"[^\W\d_]+", text) if fold_tr(w) in wanted]
+        original = [w for w in re.findall(r"[^\W\d_]+", text) if fold_tr(w) in set(words)]
         return " ".join(original) if len(original) == len(words) else None
 
     def parse_sync(self, text: str, lang_hint: str | None = None) -> ParsedQuery:
@@ -89,7 +94,12 @@ class RuleIntentParser:
         # A code with a digit too few or too many ("d23", "d2323"): the resolver offers
         # the real codes that look like it ("D232 or D203?"). Only as ONE glued word.
         near_codes = tuple(t.upper() for t in tokens if _NEAR_CODE.fullmatch(t))
-        unknown_codes = unknown_codes or near_codes
+        shaped = tuple(
+            t.upper()
+            for t in tokens
+            if _SHAPE_CODE.fullmatch(t) and self._index.location_by_code(t.upper()) is None
+        )  # "Z404": no such block, still a question about a room that does not exist
+        unknown_codes = unknown_codes or near_codes or shaped
         alone = len(tokens) == 1  # just "d23" or "D999": a room is the only thing it can be
         wants_place = (
             has_hours_cue(tokens)
@@ -100,11 +110,14 @@ class RuleIntentParser:
         room_candidates = known or (unknown_codes if wants_place or alone else ())
         # Nothing matched, but the user asks "where is <words>?": the words may be a place
         # name with a typing mistake ("libary nerede"). Hand them to the resolver, which
-        # can fix the spelling or say "not found". Only with a where/go cue, only 1-3 words.
-        if not room_candidates and not people and not kind:
-            guess = self._name_guess(tokens, text)
-            if guess:
-                room_candidates = (guess,)
+        # can fix the spelling or say "not found". With "hoca"/"prof" they are a person.
+        person_guess: str | None = None
+        leftover = self._leftover(tokens, text)
+        if leftover and not room_candidates and not people and not kind:
+            if has_person_cue(tokens):
+                person_guess = leftover
+            elif has_where_cue(tokens) or has_nav_cue(tokens):
+                room_candidates = (leftover,)
         # "nearest cafeteria": the user does not name one place, the resolver picks
         # the closest of the candidates (or of all places of that type).
         room = None if (nearest and kind) else (room_candidates[0] if room_candidates else None)
@@ -133,22 +146,27 @@ class RuleIntentParser:
 
         # A person is meant when the text says "hoca"/"prof" or names no place.
         person = people[0] if people and (has_person_cue(tokens) or not places) else None
+        person_name = person.full_name if person else person_guess
+        person_office = person.location_code if person else None
+        if person and len(people) > 1 and leftover:
+            # "kaya hoca": two people have that word. Pass the user's words, not the first
+            # match, so the resolver can ask which one.
+            person_name, person_office = leftover, None
+        confidence = 0.8 if len(people) == 1 else 0.5 if people else 0.4
 
-        if has_hours_cue(tokens) and (person or room or room_candidates):
+        if has_hours_cue(tokens) and (person_name or room or room_candidates):
             # "office hours of X": the hours of that person's office, so both are kept.
-            if person:
+            if person_name:
                 return result(
                     Intent.QUERY_HOURS,
-                    Entities(room=room or person.location_code, person=person.full_name),
-                    0.8 if len(people) == 1 else 0.5,
+                    Entities(room=room or person_office, person=person_name),
+                    confidence,
                 )
             return result(Intent.QUERY_HOURS, Entities(room=room), sure)
 
-        if person:
+        if person_name:
             return result(
-                Intent.FIND_PERSON,
-                Entities(person=person.full_name, room=person.location_code),
-                0.8 if len(people) == 1 else 0.5,
+                Intent.FIND_PERSON, Entities(person=person_name, room=person_office), confidence
             )
 
         if has_info_cue(tokens) and (room or room_candidates):
