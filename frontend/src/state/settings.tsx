@@ -7,15 +7,20 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 
 export type Consent = 'unknown' | 'granted' | 'manual';
 
+export type MapTheme = 'blueprint' | 'light' | 'neon' | 'slate';
+export const MAP_THEMES: MapTheme[] = ['blueprint', 'light', 'neon', 'slate'];
+
 export interface Settings {
   consent: Consent;
   stepFree: boolean;
   voice: boolean;
   haptics: boolean;
+  mapTheme: MapTheme;
+  mapView: '2d' | '3d';
 }
 
 const KEY = 'tg.settings';
-export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false, voice: false, haptics: true };
+export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false, voice: false, haptics: true, mapTheme: 'blueprint', mapView: '3d' };
 
 function load(): Settings {
   try {
@@ -57,4 +62,9 @@ export function useSettings() {
   const ctx = useContext(SettingsContext);
   if (!ctx) throw new Error('useSettings must be used inside <SettingsProvider>');
   return ctx;
+}
+
+/** Settings if there is a provider (the map is also used alone in tests), else null. */
+export function useOptionalSettings() {
+  return useContext(SettingsContext);
 }

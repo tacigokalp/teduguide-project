@@ -100,3 +100,28 @@ body {
   color: #080b12;
   font-size: 10px;
 }
+
+/* ---- Map styles (Settings > Map style) ---- */
+[data-map-theme='light'] .tg-map { background: #eef1f6 !important; }
+[data-map-theme='light'] .tg-plan { filter: grayscale(1) contrast(0.85) brightness(1.04) opacity(0.85); }
+[data-map-theme='light'] .tg-room { color: #1e3a8a; text-shadow: 0 0 3px #fff, 0 0 6px #fff; }
+[data-map-theme='light'] .tg-room-dot { background: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.2); }
+[data-map-theme='light'] .tg-shaft { background: linear-gradient(135deg, #f87171, #dc2626); box-shadow: 0 4px 14px rgb(220 38 38 / 0.45); }
+[data-map-theme='light'] .tg-shaft-badge { background: #dc2626; color: #fff; }
+
+[data-map-theme='neon'] .tg-map { background: #05060a !important; }
+[data-map-theme='neon'] .tg-plan { filter: invert(1) grayscale(1) brightness(0.5) contrast(1.6); }
+[data-map-theme='neon'] .tg-room { color: #c4b5fd; text-shadow: 0 0 6px rgb(167 139 250 / 0.9), 0 0 2px #05060a; }
+[data-map-theme='neon'] .tg-room-dot { background: #a78bfa; box-shadow: 0 0 8px #a78bfa; }
+[data-map-theme='neon'] .tg-route { filter: drop-shadow(0 0 6px #ff3d71); }
+[data-map-theme='neon'] .tg-shaft { background: linear-gradient(135deg, #ff6b9a, #ff3d71); border-color: #ffe1ea; box-shadow: 0 0 18px rgb(255 61 113 / 0.7); }
+[data-map-theme='neon'] .tg-shaft-badge { background: #ff3d71; color: #fff; }
+[data-map-theme='neon'] .tg-you { background: #39ff88; box-shadow: 0 0 16px rgb(57 255 136 / 0.7); }
+[data-map-theme='neon'] .tg-dest { background: #ffd43b; box-shadow: 0 0 16px rgb(255 212 59 / 0.7); }
+
+[data-map-theme='slate'] .tg-map { background: #161b26 !important; }
+[data-map-theme='slate'] .tg-plan { filter: invert(0.9) grayscale(1) brightness(0.8) contrast(1.05); }
+[data-map-theme='slate'] .tg-room { color: #e2e8f0; text-shadow: 0 0 3px #161b26, 0 0 6px #161b26; }
+[data-map-theme='slate'] .tg-room-dot { background: #94a3b8; box-shadow: 0 0 0 3px rgb(148 163 184 / 0.2); }
+[data-map-theme='slate'] .tg-shaft { background: linear-gradient(135deg, #4ade80, #16a34a); box-shadow: 0 4px 14px rgb(34 197 94 / 0.45); }
+[data-map-theme='slate'] .tg-shaft-badge { background: #4ade80; color: #052e16; }

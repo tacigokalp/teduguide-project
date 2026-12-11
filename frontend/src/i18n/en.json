@@ -142,7 +142,11 @@
     "roomLabels": "Show room names",
     "viewing": "Viewing",
     "youShort": "YOU",
-    "fl": "FL"
+    "fl": "FL",
+    "no3d": "3D is not available on this device. Switch to 2D.",
+    "viewLabel": "Map view",
+    "onThisFloor": "On floor {{floor}}",
+    "filterRooms": "Enter the name of the room"
   },
   "position": {
     "title": "Where are you?",
@@ -227,7 +231,16 @@
     "privacy": "Privacy",
     "consentGranted": "Position allowed (map, QR code, WiFi in the Android app).",
     "consentManual": "Manual position only.",
-    "changeConsent": "Change privacy choice"
+    "changeConsent": "Change privacy choice",
+    "mapStyle": "Map style (2D)",
+    "map3d": "3D map",
+    "map3dHint": "Show floors in 3D when the device supports it. Drag to turn, pinch to zoom.",
+    "themes": {
+      "blueprint": "Blueprint",
+      "light": "Clean light",
+      "neon": "Neon night",
+      "slate": "Slate & green"
+    }
   },
   "admin": {
     "title": "Admin",

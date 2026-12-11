@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Card, Screen } from '../../components/ui';
 import { speechOutputSupported } from '../../services/speech';
-import { useSettings, type Settings } from '../../state/settings';
+import { MAP_THEMES, useSettings, type Settings } from '../../state/settings';
 
 function Toggle({ id, label, hint, checked, onChange, disabled }: { id: string; label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
   return (
@@ -55,6 +55,20 @@ export function SettingsScreen() {
           disabled={!speechOutputSupported()}
         />
         <Toggle id="set-haptics" label={t('settings.haptics')} hint={t('settings.hapticsHint')} checked={settings.haptics} onChange={set('haptics')} />
+      </Card>
+      <Card>
+        <fieldset>
+          <legend className="mb-2 font-semibold">{t('settings.mapStyle')}</legend>
+          <div className="grid grid-cols-2 gap-2">
+            {MAP_THEMES.map((m) => (
+              <label key={m} className={`flex min-h-touch cursor-pointer items-center gap-2 rounded-xl border px-3 ${settings.mapTheme === m ? 'border-red/60 bg-red/10' : 'border-line bg-cardHi'}`}>
+                <input type="radio" name="map-theme" checked={settings.mapTheme === m} onChange={() => update({ mapTheme: m })} className="accent-[#dc2626]" />
+                <span className="text-[13px] font-semibold">{t(`settings.themes.${m}`)}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <Toggle id="set-3d" label={t('settings.map3d')} hint={t('settings.map3dHint')} checked={settings.mapView === '3d'} onChange={(v) => update({ mapView: v ? '3d' : '2d' })} />
       </Card>
       <Card>
         <h2 className="font-semibold">{t('settings.privacy')}</h2>

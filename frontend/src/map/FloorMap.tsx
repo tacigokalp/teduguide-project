@@ -8,7 +8,20 @@
  */
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
+
+const Map3D = lazy(() => import('./Map3D'));
+
+/** WebGL check without importing three.js (the 3D view is a separate, lazily loaded chunk). */
+function canUse3d() {
+  try {
+    if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent)) return false;
+    const c = document.createElement('canvas');
+    return !!(c.getContext('webgl2') || c.getContext('webgl'));
+  } catch {
+    return false;
+  }
+}
 
 /** Overlay controls inside the map must not pan the map or count as a map click. */
 const stopMapEvents = (el: HTMLElement | null) => {
@@ -21,8 +34,17 @@ import { useTranslation } from 'react-i18next';
 import { Circle, CircleMarker, ImageOverlay, MapContainer, Marker, Polyline, Popup, useMap, useMapEvents } from 'react-leaflet';
 import type { Floor, Location, Position, Route } from '../api/types';
 import { Icon } from '../components/Icon';
+import { useOptionalSettings, type MapTheme } from '../state/settings';
 
 export const COLORS = { route: '#60a5fa', routeGlow: '#3b82f6', room: '#93c5fd', you: '#22c55e', dest: '#f59e0b' };
+
+/** Map styles the user can pick in Settings. Plan colours are in styles/index.css ([data-map-theme]). */
+export const THEME_COLORS: Record<MapTheme, { route: string; glow: string; dash: string; room: string }> = {
+  blueprint: { route: '#60a5fa', glow: '#3b82f6', dash: '#ffffff', room: '#93c5fd' },
+  light: { route: '#dc2626', glow: '#ef4444', dash: '#ffffff', room: '#2563eb' },
+  neon: { route: '#ff3d71', glow: '#ff3d71', dash: '#ffe1ea', room: '#a78bfa' },
+  slate: { route: '#22c55e', glow: '#22c55e', dash: '#0b1a10', room: '#cbd5e1' },
+};
 
 /** Group the walking parts of a route by floor: one polyline per floor (UT-UI-004). */
 export function routeLayersByFloor(route: Route | null | undefined): Map<number, [number, number][]> {
@@ -123,6 +145,8 @@ export interface FloorMapProps {
   block?: string;
   /** Zoom so the plan fills the whole map height (browse map). */
   fill?: boolean;
+  /** Offer the 3D view (not where you tap the map to set your position). */
+  allow3d?: boolean;
 }
 
 export function FloorMap({
@@ -140,10 +164,16 @@ export function FloorMap({
   onFloorChange,
   block = 'D',
   fill = false,
+  allow3d = true,
 }: FloorMapProps) {
   const { t, i18n } = useTranslation();
   const tr = i18n.language.startsWith('tr');
   const [labels, setLabels] = useState(true);
+  const settingsCtx = useOptionalSettings();
+  const theme: MapTheme = settingsCtx?.settings.mapTheme ?? 'blueprint';
+  const has3d = useMemo(() => allow3d && canUse3d(), [allow3d]);
+  const view: '2d' | '3d' = has3d && (settingsCtx?.settings.mapView ?? '2d') === '3d' ? '3d' : '2d';
+  const tc = THEME_COLORS[theme];
   const bounds = useMemo<L.LatLngBoundsExpression>(() => floor.bounds, [floor.bounds]);
   const layers = useMemo(() => routeLayersByFloor(route), [route]);
   const changes = useMemo(() => floorChangesOn(route, floor.floor), [route, floor.floor]);
@@ -161,7 +191,12 @@ export function FloorMap({
   const floorName = floor.floor === 0 ? t('floors.ground') : t('floors.n', { n: floor.floor });
 
   return (
-    <div className={`relative overflow-hidden rounded-[14px] border border-line bg-bg2 ${className}`} data-testid="floor-map">
+    <div data-map-theme={theme} className={`relative overflow-hidden rounded-[14px] border border-line bg-bg2 ${className}`} data-testid="floor-map">
+      {view === '3d' ? (
+        <Suspense fallback={<p className="flex h-full items-center justify-center font-mono text-xs text-text2">{t('common.loading')}</p>}>
+          <Map3D floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
+        </Suspense>
+      ) : (
       <MapContainer
         crs={L.CRS.Simple}
         bounds={bounds}
@@ -207,7 +242,7 @@ export function FloorMap({
           rooms
             .filter((r) => r.floor === floor.floor)
             .map((r) => (
-              <CircleMarker key={r.locationId} center={ll(r.x, r.y)} radius={8} pathOptions={{ color: COLORS.room, weight: 1, fillOpacity: 0.15 }}>
+              <CircleMarker key={r.locationId} center={ll(r.x, r.y)} radius={8} pathOptions={{ color: tc.room, weight: 1, fillOpacity: 0.15 }}>
                 <Popup>
                   <p className="font-mono font-semibold">{r.code}</p>
                   {onRoomSelect && (
@@ -221,9 +256,9 @@ export function FloorMap({
 
         {latlngs && (
           <>
-            <Polyline positions={latlngs} interactive={false} pathOptions={{ color: COLORS.routeGlow, weight: 16, opacity: 0.18, lineCap: 'round', lineJoin: 'round' }} />
-            <Polyline positions={latlngs} className="tg-route" pathOptions={{ color: COLORS.route, weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' }} />
-            <Polyline positions={latlngs} interactive={false} pathOptions={{ color: '#ffffff', weight: 1.6, opacity: 0.9, dashArray: '4 7' }} />
+            <Polyline positions={latlngs} interactive={false} pathOptions={{ color: tc.glow, weight: 16, opacity: 0.2, lineCap: 'round', lineJoin: 'round' }} />
+            <Polyline positions={latlngs} className="tg-route" pathOptions={{ color: tc.route, weight: 6, opacity: 1, lineCap: 'round', lineJoin: 'round' }} />
+            <Polyline positions={latlngs} interactive={false} pathOptions={{ color: tc.dash, weight: 1.6, opacity: 0.9, dashArray: '4 7' }} />
           </>
         )}
 
@@ -258,12 +293,6 @@ export function FloorMap({
         {children}
 
         <div className="pointer-events-none absolute inset-0 z-[500]">
-          <div className="absolute left-2.5 top-2.5 rounded-[10px] border border-line bg-bg/90 px-2.5 py-1.5 backdrop-blur">
-            <p className="text-[8.5px] font-bold uppercase tracking-[0.08em] text-text3">{t('map.viewing')}</p>
-            <p className="text-[11.5px] font-semibold text-text">
-              {t('common.block', { block })} · {floorName}
-            </p>
-          </div>
           <div ref={stopMapEvents} className="pointer-events-auto absolute bottom-2.5 right-2.5 flex flex-col gap-1.5">
             <LocateButton target={youHere ? ll(position.x, position.y) : destHere ? ll(destination.x, destination.y) : null} />
             {rooms.length > 0 && (
@@ -281,10 +310,36 @@ export function FloorMap({
             )}
           </div>
           {!floor.aligned && (
-            <p className="absolute bottom-2.5 left-2.5 rounded bg-bg/85 px-2 py-1 text-[10.5px] text-text2">{t('map.notAligned')}</p>
+            <p className="absolute bottom-2.5 left-1/2 -translate-x-1/2 rounded bg-bg/85 px-2 py-1 text-[10.5px] text-text2">{t('map.notAligned')}</p>
           )}
         </div>
       </MapContainer>
+      )}
+
+      <div className="pointer-events-none absolute left-2.5 top-2.5 z-[600] rounded-[10px] border border-line bg-bg/90 px-2.5 py-1.5 backdrop-blur">
+        <p className="text-[8.5px] font-bold uppercase tracking-[0.08em] text-text3">{t('map.viewing')}</p>
+        <p className="text-[11.5px] font-semibold text-text">
+          {t('common.block', { block })} · {floorName}
+        </p>
+      </div>
+
+      {has3d && settingsCtx && (
+        <div role="group" aria-label={t('map.viewLabel')} className="absolute bottom-2.5 left-2.5 z-[600] flex rounded-[10px] border border-line bg-bg/90 p-0.5 backdrop-blur">
+          {(['2d', '3d'] as const).map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={view === v}
+              onClick={() => settingsCtx.update({ mapView: v })}
+              className={`h-8 min-w-[40px] rounded-lg px-2 font-mono text-[11px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
+                view === v ? 'bg-text text-bg' : 'text-text2 hover:text-text'
+              }`}
+            >
+              {v.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      )}
 
       {floors && onFloorChange && (
         <div className="absolute right-2.5 top-2.5 z-[600] flex flex-col items-center gap-1.5">

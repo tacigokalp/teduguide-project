@@ -134,6 +134,7 @@ export function PositionScreen({ block = 'D' }: { block?: string }) {
             position={nav.position}
             className="h-[50vh]"
             floors={floors.data}
+            allow3d={false}
             onFloorChange={setFloor}
             block={block}
             onMapClick={(x, y) => nav.setManualPosition({ buildingCode: block, floor, x, y })}

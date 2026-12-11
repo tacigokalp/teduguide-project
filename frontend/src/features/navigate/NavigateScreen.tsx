@@ -194,7 +194,7 @@ export function NavigateScreen({ block = 'D' }: { block?: string }) {
             floors={floors.data}
             onFloorChange={setViewFloor}
             block={block}
-            className="h-[300px]"
+            className="h-[340px]"
           />
 
           <ol aria-hidden="true" className="-mx-1 flex items-start overflow-x-auto px-1 pb-1 [scrollbar-width:none]">

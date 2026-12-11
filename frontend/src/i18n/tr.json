@@ -142,7 +142,11 @@
     "roomLabels": "Oda adlarını göster",
     "viewing": "Görüntülenen",
     "youShort": "SEN",
-    "fl": "KAT"
+    "fl": "KAT",
+    "no3d": "Bu cihazda 3D kullanılamıyor. 2D görünüme geçin.",
+    "viewLabel": "Harita görünümü",
+    "onThisFloor": "{{floor}}. katta",
+    "filterRooms": "Oda adını yazın"
   },
   "position": {
     "title": "Neredesiniz?",
@@ -227,7 +231,16 @@
     "privacy": "Gizlilik",
     "consentGranted": "Konuma izin verildi (harita, QR kod, Android uygulamasında WiFi).",
     "consentManual": "Yalnızca elle konum.",
-    "changeConsent": "Gizlilik seçimini değiştir"
+    "changeConsent": "Gizlilik seçimini değiştir",
+    "mapStyle": "Harita stili (2D)",
+    "map3d": "3D harita",
+    "map3dHint": "Cihaz destekliyorsa katları 3D göster. Döndürmek için sürükleyin, yakınlaştırmak için iki parmak kullanın.",
+    "themes": {
+      "blueprint": "Mavi plan",
+      "light": "Açık",
+      "neon": "Neon gece",
+      "slate": "Gri ve yeşil"
+    }
   },
   "admin": {
     "title": "Yönetim",
