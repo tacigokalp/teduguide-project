@@ -13,6 +13,7 @@ dependencies = [
     "alembic",
     "pydantic>=2",
     "pydantic-settings",
+    "rapidfuzz",  # fuzzy matching of room codes and names (C-09)
 ]
 
 [project.optional-dependencies]

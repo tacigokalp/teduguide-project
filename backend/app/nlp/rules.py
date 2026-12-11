@@ -16,6 +16,8 @@ Order of the decision (first match wins):
 user's position is unknown, /query shows only the place and adds no route.
 """
 
+import re
+
 from app.core.text import fold_tr
 from app.nlp.cues import (
     building_of,
@@ -34,6 +36,8 @@ from app.nlp.cues import (
 from app.nlp.index import CampusIndex
 from app.nlp.normalizer import extract_room_codes
 from app.nlp.parsed import Entities, Intent, ParsedQuery
+
+_NEAR_CODE = re.compile(r"[a-hkr](?:\d{1,2}|\d{4})")
 
 
 class RuleIntentParser:
@@ -65,13 +69,18 @@ class RuleIntentParser:
         unknown_codes = tuple(
             c for c in extract_room_codes(text) if self._index.location_by_code(c) is None
         )
+        # A code with a digit too few or too many ("d23", "d2323"): the resolver offers
+        # the real codes that look like it ("D232 or D203?"). Only as ONE glued word.
+        near_codes = tuple(t.upper() for t in tokens if _NEAR_CODE.fullmatch(t))
+        unknown_codes = unknown_codes or near_codes
+        alone = len(tokens) == 1  # just "d23" or "D999": a room is the only thing it can be
         wants_place = (
             has_hours_cue(tokens)
             or has_nav_cue(tokens)
             or has_where_cue(tokens)
             or has_info_cue(tokens)
         )
-        room_candidates = known or (unknown_codes if wants_place else ())
+        room_candidates = known or (unknown_codes if wants_place or alone else ())
         # "nearest cafeteria": the user does not name one place, the resolver picks
         # the closest of the candidates (or of all places of that type).
         room = None if (nearest and kind) else (room_candidates[0] if room_candidates else None)

@@ -15,6 +15,7 @@ Matching rules:
 from collections import defaultdict
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
+from typing import Any
 
 from app.core.text import fold_tr
 from app.nlp.normalizer import code_key, extract_room_codes
@@ -81,16 +82,30 @@ _TITLES = frozenset(
 
 @dataclass(frozen=True)
 class LocationRecord:
+    """One place. The first four fields are all the parsers (C-06) need; the rest is what
+    the resolver and the answer templates (C-09) read. They are filled from the database."""
+
     code: str
     name: str
     name_tr: str | None = None
     type: str = "facility"
+    id: int | None = None
+    building: str = ""
+    floor: int | None = None
+    x: float | None = None
+    y: float | None = None
+    accessible: bool = True
+    opening_hours: dict[str, Any] | None = None
 
 
 @dataclass(frozen=True)
 class PersonRecord:
     full_name: str
     location_code: str | None = None
+    id: int | None = None
+    title: str | None = None
+    role: str | None = None
+    office_hours: dict[str, Any] | None = None
 
 
 def stem_variants(token: str) -> Iterator[str]:
@@ -130,6 +145,18 @@ class CampusIndex:
             for token in full.split():
                 if token not in _TITLES and len(token) >= _MIN_SHORT:
                     self._by_person_token[token].append(person)
+
+    # ------------------------------------------------------------- everything
+    @property
+    def locations(self) -> list[LocationRecord]:
+        return list(self._by_code.values())
+
+    @property
+    def people(self) -> list[PersonRecord]:
+        return list(self._people)
+
+    def location_by_id(self, location_id: int) -> LocationRecord | None:
+        return next((loc for loc in self._by_code.values() if loc.id == location_id), None)
 
     # ----------------------------------------------------------- locations
     def location_by_code(self, text: str) -> LocationRecord | None:
