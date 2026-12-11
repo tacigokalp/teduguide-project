@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../components/Icon';
+import { arrivalSide } from '../../lib/places';
 import { useNavigate } from 'react-router-dom';
 import { Button, Screen } from '../../components/ui';
 import { speak } from '../../services/speech';
@@ -13,9 +14,11 @@ export function ArrivedScreen() {
   const { settings } = useSettings();
   const navigate = useNavigate();
   const place = nav.destination?.code ?? '';
+  const side = arrivalSide(nav.state.route, nav.destination);
+  const sideText = side ? t(`arrived.side.${side}`, { place }) : null;
 
   useEffect(() => {
-    if (settings.voice) speak(t('arrived.spoken', { place }), i18n.language);
+    if (settings.voice) speak(sideText ?? t('arrived.spoken', { place }), i18n.language);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -31,6 +34,12 @@ export function ArrivedScreen() {
         </span>
         <p className="text-3xl font-bold">{t('arrived.title')}</p>
         <p className="font-mono text-xl text-red">{place}</p>
+        {sideText && (
+          <p className="flex items-center gap-2 rounded-full border border-line bg-card px-4 py-2 text-[14px] font-semibold text-text">
+            <Icon name={side === 'left' ? 'turn-l' : side === 'right' ? 'turn-r' : 'up'} size={16} className="text-green" />
+            {sideText}
+          </p>
+        )}
       </div>
       <Button
         onClick={() => {

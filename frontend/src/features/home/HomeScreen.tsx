@@ -4,7 +4,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Icon, type IconName } from '../../components/Icon';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
 import { BottomMenu, focus, IconTile, SectionLabel } from '../../components/ui';
+import { SuggestInput } from '../../components/SuggestInput';
 import { VoiceButton } from '../../components/VoiceButton';
+import { NEARBY, nearestOfType } from '../../lib/places';
+import { PIN } from '../../map/pins';
 import { recentSearches } from '../../lib/recent';
 import { useNavigation } from '../../state/NavigationProvider';
 import { useSettings } from '../../state/settings';
@@ -26,6 +29,19 @@ export function HomeScreen() {
     if (v) navigate(`/search?q=${encodeURIComponent(v)}`);
   }
 
+  const [nearbyMsg, setNearbyMsg] = useState<string | null>(null);
+
+  /** "Nearest restroom / café / …": by walking distance from your position, then start the route. */
+  async function goNearest(types: Parameters<typeof nearestOfType>[0]) {
+    const best = nearestOfType(types, nav.position);
+    if (!best) {
+      setNearbyMsg(t('home.nearbyNone'));
+      return;
+    }
+    const ok = await nav.goTo(best.loc);
+    navigate(ok ? '/navigate' : '/position?next=navigate');
+  }
+
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     search(q);
@@ -43,7 +59,7 @@ export function HomeScreen() {
       <main className="flex flex-col bg-bg px-[22px] pb-28 pt-4 text-text">
         <header className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <span aria-hidden="true" className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-red text-sm font-extrabold tracking-tight text-white shadow-[0_6px_20px_rgba(239,68,68,0.4)]">
+            <span aria-hidden="true" className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-redStrong text-sm font-extrabold tracking-tight text-white shadow-[0_6px_20px_rgba(239,68,68,0.4)]">
               TG
             </span>
             <div>
@@ -64,14 +80,7 @@ export function HomeScreen() {
           <label htmlFor="home-search" className="sr-only">
             {t('home.searchLabel')}
           </label>
-          <input
-            id="home-search"
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t('home.searchPlaceholder')}
-            className="min-h-touch min-w-0 flex-1 bg-transparent text-[14px] text-text outline-none placeholder:text-text3"
-          />
+          <SuggestInput id="home-search" value={q} onChange={setQ} placeholder={t('home.searchPlaceholder')} />
           <VoiceButton onText={search} compact />
           <button
             type="submit"
@@ -88,6 +97,37 @@ export function HomeScreen() {
             “{t('home.askExample')}”
           </button>
         </p>
+
+        <section aria-labelledby="nearby-h" className="mb-6">
+          <h2 id="nearby-h" className="sr-only">
+            {t('home.nearby')}
+          </h2>
+          <ul className="-mx-[22px] flex gap-2 overflow-x-auto px-[22px] pb-1 [scrollbar-width:none]">
+            {NEARBY.map((n) => {
+              const pin = PIN[n.types[0]];
+              return (
+                <li key={n.key} className="shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => void goNearest(n.types)}
+                    aria-label={t('home.nearest', { what: t(`home.nearbyKinds.${n.key}`) })}
+                    className={`flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-card py-1 pl-1.5 pr-3.5 text-[12.5px] font-semibold text-text hover:bg-cardHi ${focus}`}
+                  >
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full text-white" style={{ background: pin?.color ?? '#334155' }}>
+                      <Icon name={pin?.icon ?? 'pin'} size={14} strokeWidth={2.2} />
+                    </span>
+                    {t(`home.nearbyKinds.${n.key}`)}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          {nearbyMsg && (
+            <p role="status" className="mt-2 text-[12px] text-text2">
+              {nearbyMsg}
+            </p>
+          )}
+        </section>
 
         <nav aria-label={t('home.quickNav')} className="mb-6">
           <ul className="grid grid-cols-2 gap-2.5">

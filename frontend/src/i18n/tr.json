@@ -27,7 +27,17 @@
     },
     "askHint": "Günlük dille sorun:",
     "askExample": "D232 nerede?",
-    "recent": "Son aramalar"
+    "recent": "Son aramalar",
+    "nearby": "Yakında",
+    "nearest": "En yakın {{what}}",
+    "nearbyNone": "Bu binada böyle bir yer yok.",
+    "nearbyKinds": {
+      "wc": "Tuvalet",
+      "cafe": "Kafe",
+      "library": "Kütüphane",
+      "study": "Çalışma alanı",
+      "prayer": "İbadethane"
+    }
   },
   "language": {
     "switchLabel": "Dili değiştir",
@@ -104,7 +114,8 @@
       "offices": "Ofisler",
       "people": "Kişiler",
       "facilities": "Olanaklar"
-    }
+    },
+    "suggestions": "Öneriler"
   },
   "voice": {
     "notHeard": "Üzgünüm, bir şey duyamadım.",
@@ -151,7 +162,9 @@
       "simple": "Harita",
       "3d": "3D"
     },
-    "startLabel": "{{code}} → BAŞLANGIÇ"
+    "startLabel": "{{code}} → BAŞLANGIÇ",
+    "recentre": "Ortala",
+    "compass": "Baktığım yönü göster"
   },
   "position": {
     "title": "Neredesiniz?",
@@ -208,12 +221,24 @@
       "stairs": "merdiven",
       "lift": "asansör",
       "label": "Rota özeti"
-    }
+    },
+    "optFast": "En hızlı",
+    "optFree": "Basamaksız",
+    "optNone": "rota yok",
+    "options": "Rota seçenekleri",
+    "share": "Rotayı paylaş",
+    "shareText": "TEDU Guide ile {{place}} rotam",
+    "linkCopied": "Bağlantı kopyalandı"
   },
   "arrived": {
     "title": "Vardınız",
     "spoken": "{{place}} konumuna vardınız",
-    "newSearch": "Yeni arama"
+    "newSearch": "Yeni arama",
+    "side": {
+      "left": "{{place}} solunuzda",
+      "right": "{{place}} sağınızda",
+      "ahead": "{{place}} tam karşınızda"
+    }
   },
   "consent": {
     "title": "Başlamadan önce",

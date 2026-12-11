@@ -6,6 +6,7 @@ import { api, ApiError } from '../../api/client';
 import type { Location, LocationType, Person, QueryResponse } from '../../api/types';
 import { Icon } from '../../components/Icon';
 import { Button, Card, ErrorBox, focus, LocationRow, Screen, SectionLabel, Spinner } from '../../components/ui';
+import { SuggestInput } from '../../components/SuggestInput';
 import { VoiceButton } from '../../components/VoiceButton';
 import { rememberSearch } from '../../lib/recent';
 import { useNavigation } from '../../state/NavigationProvider';
@@ -76,14 +77,7 @@ export function SearchScreen() {
         <label htmlFor="search-input" className="sr-only">
           {t('home.searchLabel')}
         </label>
-        <input
-          id="search-input"
-          type="search"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder={t('home.searchPlaceholder')}
-          className="min-h-touch min-w-0 flex-1 bg-transparent text-[14px] text-text outline-none placeholder:text-text3"
-        />
+        <SuggestInput id="search-input" value={text} onChange={setText} placeholder={t('home.searchPlaceholder')} />
         <VoiceButton
           compact
           onText={(said) => {

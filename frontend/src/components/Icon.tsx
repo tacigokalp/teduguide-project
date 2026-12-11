@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 export type IconName =
   | 'search' | 'mic' | 'map' | 'wave' | 'access' | 'layers' | 'pin' | 'home' | 'nav' | 'back' | 'x' | 'clock'
   | 'arrow-r' | 'stairs' | 'sparkle' | 'volume' | 'stop' | 'user' | 'building' | 'check' | 'mail' | 'door'
-  | 'book' | 'star' | 'compass' | 'target' | 'elev' | 'wifi' | 'settings' | 'qr' | 'turn-l' | 'turn-r' | 'up' | 'flag';
+  | 'book' | 'star' | 'compass' | 'target' | 'elev' | 'wifi' | 'settings' | 'qr' | 'turn-l' | 'turn-r' | 'up' | 'flag' | 'share';
 
 const P = (d: string) => <path d={d} />;
 
@@ -43,6 +43,7 @@ const ICONS: Record<IconName, ReactNode> = {
   'turn-r': <>{P('M10 20v-7a4 4 0 0 1 4-4h5')}{P('m15 5 4 4-4 4')}</>,
   up: <>{P('M12 20V5')}{P('m6 11 6-6 6 6')}</>,
   flag: <>{P('M5 21V4')}{P('M5 4h11l-2 4 2 4H5')}</>,
+  share: <><circle cx="18" cy="5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="19" r="2.5" />{P('m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4')}</>,
 };
 
 export function Icon({ name, size = 20, className = '', strokeWidth = 1.8 }: { name: IconName; size?: number; className?: string; strokeWidth?: number }) {

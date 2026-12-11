@@ -11,6 +11,8 @@ import { useTranslation } from 'react-i18next';
 import type { Floor, Location, Position, Route } from '../api/types';
 import campus from '../data/campus.D.json';
 import navD from '../data/nav.D.json';
+import { Icon } from '../components/Icon';
+import { PLAN_UP_BEARING } from '../services/heading';
 import { floorChangesOn, routeLayersByFloor } from './FloorMap';
 
 type Box = [number, number, number, number]; // x0, y0, x1, y1 metres
@@ -40,9 +42,13 @@ export interface SchematicMapProps {
   onRoomSelect?: (loc: Location) => void;
   /** Tap on the map (metres), e.g. "I am here" on the position screen. */
   onMapClick?: (x: number, y: number) => void;
+  /** Keep the map centred on you while you walk (navigation). */
+  follow?: boolean;
+  /** Compass heading (degrees from north) for the direction arrow, or null. */
+  heading?: number | null;
 }
 
-export function SchematicMap({ floor, route, position, destination, rooms = [], onRoomSelect, onMapClick }: SchematicMapProps) {
+export function SchematicMap({ floor, route, position, destination, rooms = [], onRoomSelect, onMapClick, follow = false, heading = null }: SchematicMapProps) {
   const { t, i18n } = useTranslation();
   const tr = i18n.language.startsWith('tr');
   const box = useRef<HTMLDivElement>(null);
@@ -106,10 +112,15 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
     const span = Math.min(Math.max(spanX * 1.25 + 14, spanY * 1.25 + 14, 52), xMax - xMin + 10);
     return { cx: (Math.min(...xs) + Math.max(...xs)) / 2 + span * 0.04, cy: (Math.min(...ys) + Math.max(...ys)) / 2, span };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [floor.floor, line?.length, destBox?.join(), youHere?.x, youHere?.y, size.w, size.h]);
+  }, [floor.floor, line?.length, destBox?.join(), size.w, size.h]);
 
   const [view, setView] = useState(initial);
+  const [following, setFollowing] = useState(true);
   useEffect(() => setView(initial), [initial]);
+  // follow-me: while navigating, the map moves with you until you drag it away
+  useEffect(() => {
+    if (follow && following && youHere) setView((v) => ({ ...v, cx: youHere.x, cy: youHere.y }));
+  }, [follow, following, youHere?.x, youHere?.y]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const k = size.w / view.span; // px per metre
   const X = (x: number) => (x - view.cx) * k + size.w / 2;
@@ -130,6 +141,7 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (tap.current && Math.hypot(e.clientX - tap.current.x, e.clientY - tap.current.y) > 6) tap.current.moved = true;
     if (pointers.current.size === 1) {
+      if (tap.current?.moved) setFollowing(false);
       setView((v) => ({ ...v, cx: v.cx - (e.clientX - prev.x) / k, cy: v.cy + (e.clientY - prev.y) / k }));
     } else if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
@@ -237,6 +249,17 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
             </text>
           </g>
         ))}
+        {youHere && heading !== null && (
+          <g transform={`translate(${X(youHere.x)} ${Y(youHere.y)}) rotate(${heading - PLAN_UP_BEARING})`}>
+            <defs>
+              <radialGradient id="tg-cone" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="scale(46)">
+                <stop offset="0" stopColor={C.green} stopOpacity={0.55} />
+                <stop offset="1" stopColor={C.green} stopOpacity={0} />
+              </radialGradient>
+            </defs>
+            <path d="M 0 0 L -19 -42 A 46 46 0 0 1 19 -42 Z" fill="url(#tg-cone)" />
+          </g>
+        )}
         {youHere && (
           <g>
             <circle cx={X(youHere.x)} cy={Y(youHere.y)} r={22} fill={C.green} opacity={0.14} />
@@ -257,9 +280,32 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
         </span>
       ))}
 
+      {follow && youHere && !following && (
+        <button
+          type="button"
+          onClick={() => {
+            setFollowing(true);
+            setView((v) => ({ ...v, cx: youHere.x, cy: youHere.y }));
+          }}
+          className="absolute bottom-14 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-text px-3.5 py-2 text-[12px] font-bold text-bg shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
+        >
+          <Icon name="target" size={14} /> {t('map.recentre')}
+        </button>
+      )}
+
       {onRoomSelect &&
         roomList.map((r) => {
           const b = roomBox(r);
+          // keep tap areas inside the map and out from under the floor column (right) and switches (bottom)
+          const left = Math.max(X(b[0]), 0);
+          const right = Math.min(X(b[2]), size.w - 56);
+          const top = Math.max(Y(b[3]), 0);
+          const bottom = Math.min(Y(b[1]), size.h - 52);
+          const w = right - left;
+          const h = bottom - top;
+          // Only rooms drawn at least 24 x 24 px can be tapped on the map (WCAG 2.5.8); smaller ones
+          // become tappable when you zoom in, and every room is in the "On this floor" list.
+          if (w < 24 || h < 24) return null;
           return (
             <button
               key={r.locationId}
@@ -267,7 +313,7 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
               aria-label={`${r.code} ${tr ? r.nameTr ?? r.name : r.name}`}
               onClick={() => setPicked(r)}
               className="absolute rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
-              style={{ left: X(b[0]), top: Y(b[3]), width: (b[2] - b[0]) * k, height: (b[3] - b[1]) * k }}
+              style={{ left, top, width: w, height: h }}
             />
           );
         })}

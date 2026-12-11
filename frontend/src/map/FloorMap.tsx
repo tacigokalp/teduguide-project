@@ -36,6 +36,7 @@ import type { Floor, Location, Position, Route } from '../api/types';
 import { Icon } from '../components/Icon';
 import { MAP_VIEWS, useOptionalSettings, type MapTheme } from '../state/settings';
 import { SchematicMap } from './SchematicMap';
+import { headingSupported, PLAN_UP_BEARING, requestHeadingPermission, useHeading } from '../services/heading';
 
 export const COLORS = { route: '#60a5fa', routeGlow: '#3b82f6', room: '#93c5fd', you: '#22c55e', dest: '#f59e0b' };
 
@@ -150,6 +151,8 @@ export interface FloorMapProps {
   allow3d?: boolean;
   /** Always the official plan (graph editor: its node layers are drawn on Leaflet). */
   plan?: boolean;
+  /** Navigation: keep the map on you while you walk. */
+  follow?: boolean;
 }
 
 export function FloorMap({
@@ -169,6 +172,7 @@ export function FloorMap({
   fill = false,
   allow3d = true,
   plan = false,
+  follow = false,
 }: FloorMapProps) {
   const { t, i18n } = useTranslation();
   const tr = i18n.language.startsWith('tr');
@@ -180,6 +184,9 @@ export function FloorMap({
   // settings (the map's own component tests) and by the graph editor.
   const wanted: 'simple' | '2d' | '3d' = plan ? '2d' : settingsCtx?.settings.mapView ?? '2d';
   const view = wanted === '3d' && !has3d ? 'simple' : wanted;
+  const [compass, setCompass] = useState(false);
+  const heading = useHeading(compass);
+  const canCompass = useMemo(() => headingSupported(), []);
   const tc = THEME_COLORS[theme];
   const bounds = useMemo<L.LatLngBoundsExpression>(() => floor.bounds, [floor.bounds]);
   const layers = useMemo(() => routeLayersByFloor(route), [route]);
@@ -200,7 +207,7 @@ export function FloorMap({
   return (
     <div data-map-theme={theme} className={`relative overflow-hidden rounded-[14px] border border-line bg-bg2 ${className}`} data-testid="floor-map">
       {view === 'simple' ? (
-        <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} />
+        <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} follow={follow} heading={heading} />
       ) : view === '3d' ? (
         <Suspense fallback={<p className="flex h-full items-center justify-center font-mono text-xs text-text2">{t('common.loading')}</p>}>
           <Map3D floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
@@ -334,6 +341,20 @@ export function FloorMap({
         </p>
       </div>
 
+      {view === 'simple' && canCompass && position && (
+        <button
+          type="button"
+          aria-pressed={compass}
+          aria-label={t('map.compass')}
+          onClick={async () => setCompass(!compass && (await requestHeadingPermission()))}
+          className={`absolute bottom-2.5 right-2.5 z-[600] flex h-9 w-9 items-center justify-center rounded-[10px] border backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
+            compass ? 'border-green/50 bg-green/20 text-green' : 'border-line bg-bg/90 text-text'
+          }`}
+        >
+          <Icon name="compass" size={17} />
+        </button>
+      )}
+
       {settingsCtx && has3d && !plan && (
         <div role="group" aria-label={t('map.viewLabel')} className="absolute bottom-2.5 left-2.5 z-[600] flex rounded-[10px] border border-line bg-bg/90 p-0.5 backdrop-blur">
           {MAP_VIEWS.filter((v) => v !== '3d' || has3d).map((v) => (
@@ -354,9 +375,15 @@ export function FloorMap({
 
       {floors && onFloorChange && (
         <div className="absolute right-2.5 top-2.5 z-[600] flex flex-col items-center gap-1.5">
-          <span aria-hidden="true" className="font-mono text-[11px] text-text3">
-            N ↑
-          </span>
+          {view !== '3d' && (
+            <span aria-hidden="true" className="flex items-center gap-0.5 font-mono text-[11px] text-text3" title="North">
+              N
+              {/* the plans are not drawn north-up: "up" is ~46° (measured on campus, S-04) */}
+              <span className="inline-block" style={{ transform: `rotate(${-PLAN_UP_BEARING}deg)` }}>
+                ↑
+              </span>
+            </span>
+          )}
           <FloorSwitcher
             floors={floors}
             current={floor.floor}

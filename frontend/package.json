@@ -13,7 +13,7 @@
     "build:mock": "vite build --mode mock --outDir dist-mock",
     "e2e": "playwright test",
     "coverage": "vitest run --coverage",
-    "data": "cd .. && python tools/build_web_data.py --block D && python tools/draft_graph.py"
+    "data": "cd .. && python tools/build_web_data.py --block D && python tools/refine_graph.py && python tools/extract_walls.py && python tools/extract_room_boxes.py && python tools/export_seed.py"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",

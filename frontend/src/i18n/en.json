@@ -27,7 +27,17 @@
     },
     "askHint": "Ask in plain words:",
     "askExample": "Where is D232?",
-    "recent": "Recent searches"
+    "recent": "Recent searches",
+    "nearby": "Nearby",
+    "nearest": "Nearest {{what}}",
+    "nearbyNone": "Nothing like that in this building.",
+    "nearbyKinds": {
+      "wc": "Restroom",
+      "cafe": "Café",
+      "library": "Library",
+      "study": "Study space",
+      "prayer": "Prayer room"
+    }
   },
   "language": {
     "switchLabel": "Change language",
@@ -104,7 +114,8 @@
       "offices": "Offices",
       "people": "People",
       "facilities": "Facilities"
-    }
+    },
+    "suggestions": "Suggestions"
   },
   "voice": {
     "notHeard": "Sorry, I did not hear anything.",
@@ -151,7 +162,9 @@
       "simple": "Map",
       "3d": "3D"
     },
-    "startLabel": "{{code}} → START"
+    "startLabel": "{{code}} → START",
+    "recentre": "Re-centre",
+    "compass": "Show which way I am facing"
   },
   "position": {
     "title": "Where are you?",
@@ -208,12 +221,24 @@
       "stairs": "stairs",
       "lift": "lift",
       "label": "Route overview"
-    }
+    },
+    "optFast": "Fastest",
+    "optFree": "Step-free",
+    "optNone": "no route",
+    "options": "Route options",
+    "share": "Share route",
+    "shareText": "My route to {{place}} in TEDU Guide",
+    "linkCopied": "Link copied"
   },
   "arrived": {
     "title": "You have arrived",
     "spoken": "You have arrived at {{place}}",
-    "newSearch": "New search"
+    "newSearch": "New search",
+    "side": {
+      "left": "{{place}} is on your left",
+      "right": "{{place}} is on your right",
+      "ahead": "{{place}} is straight ahead"
+    }
   },
   "consent": {
     "title": "Before you start",
