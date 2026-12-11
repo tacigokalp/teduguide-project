@@ -26,7 +26,7 @@ describe('E2E-NAV-002 search -> route -> start -> arrived', () => {
     expect(await screen.findByText('Route preview', {}, { timeout: 3000 })).toBeInTheDocument();
     expect(screen.getByText(/floors G → 1 → 2/)).toBeInTheDocument();
     await waitFor(() =>
-      expect(document.querySelectorAll('path.tg-route').length > 0).toBe(true),
+      expect([...document.querySelectorAll('path.leaflet-interactive')].some((p) => p.getAttribute('stroke') === '#ef4444')).toBe(true),
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Start' }));

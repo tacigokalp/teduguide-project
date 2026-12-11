@@ -34,7 +34,7 @@ test('E2E-NAV-002 search -> route -> start -> arrived', async ({ page }) => {
   await withConsent(page);
   await routeToD232(page);
   await expect(page.getByText(/floors G → 1 → 2/)).toBeVisible();
-  await expect(page.locator('path.tg-route')).toHaveCount(1); // the route on the prototype-style map
+  await expect(page.locator('path.leaflet-interactive[stroke="#ef4444"]')).toHaveCount(1);
   await page.getByRole('button', { name: 'Start' }).click();
   const total = Number((await page.getByText(/Step 1 of \d+/).textContent())!.match(/of (\d+)/)![1]);
   for (let i = 1; i < total - 1; i++) {
@@ -43,37 +43,6 @@ test('E2E-NAV-002 search -> route -> start -> arrived', async ({ page }) => {
   }
   await page.getByRole('button', { name: 'Next step' }).click(); // last walking step -> arrived
   await expect(page.getByRole('heading', { name: 'You have arrived' })).toBeVisible();
-  await expect(page.getByText('D232 is on your left')).toBeVisible();
-  await axe(page, 'arrived');
-});
-
-test('E2E-UI-010 suggestions while typing open a room', async ({ page }) => {
-  await withConsent(page);
-  await page.goto('/');
-  await page.getByRole('searchbox').fill('d23');
-  await expect(page.getByRole('option', { name: /D232/ })).toBeVisible();
-  await axe(page, 'suggestions');
-  await page.getByRole('option', { name: /D232/ }).click();
-  await expect(page.getByRole('heading', { level: 1, name: /D232/ })).toBeVisible();
-});
-
-test('E2E-UI-011 nearest restroom from D032 + route options', async ({ page }) => {
-  await withConsent(page);
-  await page.goto('/?at=D-0-D032');
-  await expect(page.getByText('Your position: floor G')).toBeVisible();
-  await page.getByRole('button', { name: 'Nearest Restroom' }).click();
-  await expect(page.getByText('Route preview')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText(/D0-1[01]/);
-  const options = page.getByRole('group', { name: 'Route options' });
-  await expect(options.getByRole('button', { name: /Fastest/ })).toHaveAttribute('aria-pressed', 'true');
-  await expect(options.getByRole('button', { name: /Step-free/ })).toBeVisible();
-});
-
-test('E2E-UI-012 a shared route link opens the route', async ({ page }) => {
-  await withConsent(page);
-  await page.goto('/?to=D232&at=D-0-D032');
-  await expect(page.getByText('Route preview')).toBeVisible();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('D232');
 });
 
 test('E2E-POS-001 QR sticker link sets the position', async ({ page }) => {
@@ -107,14 +76,6 @@ test('ACC-UI-001 axe on the main screens (EN and TR)', async ({ page }) => {
   await axe(page, 'navigation');
   await page.goto('/settings');
   await axe(page, 'settings');
-  await page.goto('/map/D/2');
-  await expect(page.getByRole('region', { name: /On floor 2/ })).toBeVisible();
-  await axe(page, 'map');
-  await page.goto('/place/86');
-  await expect(page.getByRole('button', { name: 'Navigate to D232' })).toBeVisible();
-  await axe(page, 'place');
-  await page.goto('/position');
-  await axe(page, 'position');
   await page.goto('/search?q=capin');
   await expect(page.getByText(/Çapın/).first()).toBeVisible();
   await axe(page, 'search');

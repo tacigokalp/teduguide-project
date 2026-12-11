@@ -2,9 +2,8 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { listenOnce, speechInputSupported } from '../services/speech';
-import { Icon } from './Icon';
 
-export function VoiceButton({ onText, compact = false }: { onText: (text: string) => void; compact?: boolean }) {
+export function VoiceButton({ onText }: { onText: (text: string) => void }) {
   const { t, i18n } = useTranslation();
   const [listening, setListening] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -37,11 +36,11 @@ export function VoiceButton({ onText, compact = false }: { onText: (text: string
         onClick={() => void toggle()}
         aria-pressed={listening}
         aria-label={listening ? t('voice.stop') : t('home.voiceButton')}
-        className={`flex shrink-0 items-center justify-center transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
-          compact ? 'h-10 w-10 rounded-[11px]' : 'h-11 w-11 rounded-xl'
-        } ${listening ? 'animate-pulse bg-redStrong text-white shadow-[0_0_0_6px_rgba(239,68,68,0.18)]' : 'bg-blue/20 text-[#93c5fd]'}`}
+        className={`min-h-touch min-w-touch rounded-2xl text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
+          listening ? 'animate-pulse bg-redStrong text-white' : 'bg-card text-text'
+        }`}
       >
-        <Icon name="mic" size={compact ? 15 : 17} />
+        <span aria-hidden="true">🎤</span>
       </button>
       {listening && (
         <span role="status" className="sr-only">

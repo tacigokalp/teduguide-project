@@ -180,7 +180,7 @@ export function GraphEditor({ block = 'D' }: { block?: string }) {
   };
 
   return (
-    <Screen title="Graph editor" menu={false}>
+    <Screen title="Graph editor">
       <Card className="text-sm text-text2">
         <p>
           Pick a tool, then click the plan. <b>Connect</b>: click two nodes. <b>Select</b>: click a node/line to edit. <b>Move</b>: select a node, then click
@@ -197,7 +197,7 @@ export function GraphEditor({ block = 'D' }: { block?: string }) {
         ))}
       </div>
       {current && (
-        <FloorMap floor={current} rooms={rooms.data ?? []} onMapClick={addNode} className="h-[60vh]" plan>
+        <FloorMap floor={current} rooms={rooms.data ?? []} onMapClick={addNode} className="h-[60vh]">
           {graph.edges.map((e, i) => {
             const a = byId.get(e.from);
             const b = byId.get(e.to);

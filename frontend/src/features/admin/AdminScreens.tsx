@@ -38,7 +38,7 @@ export function AdminLogin() {
   };
 
   return (
-    <Screen title={t('admin.login')} menu={false}>
+    <Screen title={t('admin.login')}>
       <Card>
         <form onSubmit={(e) => void submit(e)} className="space-y-3">
           <div>
@@ -291,7 +291,6 @@ export function AdminScreen() {
   if (!adminSession.isLoggedIn) return <Navigate to="/admin/login" replace />;
   return (
     <Screen
-      menu={false}
       title={t('admin.title')}
       actions={
         <Button

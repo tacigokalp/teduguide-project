@@ -30,15 +30,3 @@ Rules: no text in components, every text is in `src/i18n/en.json` **and** `tr.js
 The admin token is kept in memory only; reloading the admin page logs you out on purpose.
 
 Mock admin login: `admin` / `admin123` (mock only).
-
-## Using the real backend (S-07, hybrid mode)
-
-Area A's backend does not have every endpoint yet. In hybrid mode the endpoints it already has go to
-the real server and the rest still come from the mock:
-
-1. Start the backend (see `backend/`), filled with the real D-block data:
-   `python ../tools/build_seed.py --file ../data/seed/d_block.json` (made by `tools/export_seed.py`).
-2. Copy `.env.hybrid.example` to `.env.local` and run `npm run dev`.
-
-`VITE_LIVE_ENDPOINTS` lists what is live (now `health,search`). When the backend gets `POST /query`,
-add `query`; see `src/api/live.ts`. Rooms from the backend are matched to the map by their code.

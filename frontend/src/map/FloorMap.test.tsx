@@ -35,7 +35,7 @@ describe('FloorMap', () => {
   it('draws exactly one route line on each floor of the route', () => {
     for (const f of [0, 2]) {
       const { container, unmount } = render(<FloorMap floor={floor(f)} route={route} />);
-      const lines = container.querySelectorAll('path.tg-route');
+      const lines = [...container.querySelectorAll('path.leaflet-interactive')].filter((p) => p.getAttribute('stroke') === '#ef4444');
       expect(lines).toHaveLength(1);
       unmount();
     }
@@ -43,7 +43,7 @@ describe('FloorMap', () => {
 
   it('draws no route line on a floor the route does not use, but shows the floor picture', () => {
     const { container } = render(<FloorMap floor={floor(1)} route={route} />);
-    expect(container.querySelectorAll('path.tg-route')).toHaveLength(0);
+    expect([...container.querySelectorAll('path.leaflet-interactive')].filter((p) => p.getAttribute('stroke') === '#ef4444')).toHaveLength(0);
     expect(container.querySelector('img.leaflet-image-layer')?.getAttribute('src')).toBe('/floorplans/D/1.webp');
   });
 
@@ -54,20 +54,5 @@ describe('FloorMap', () => {
     on.unmount();
     const off = render(<FloorMap floor={floor(0)} position={pos} />);
     expect(off.container.querySelectorAll('path[fill="#22c55e"][stroke="#fff"]')).toHaveLength(0);
-  });
-});
-
-describe('floor changes (stairs / lift badge)', () => {
-  it('marks where the route leaves this floor, with direction and number of floors', async () => {
-    const { floorChangesOn } = await import('./FloorMap');
-    expect(floorChangesOn(route, 0)).toEqual([{ x: 20, y: 25, kind: 'stairs', delta: 2 }]);
-    expect(floorChangesOn(route, 2)).toEqual([]);
-  });
-
-  it('shows the floor column with the viewed floor pressed', () => {
-    const floors = [floor(0), floor(1), floor(2)];
-    const { getByRole } = render(<FloorMap floor={floor(0)} route={route} floors={floors} onFloorChange={() => undefined} />);
-    expect(getByRole('button', { name: 'Floor 0' })).toHaveAttribute('aria-pressed', 'true');
-    expect(getByRole('button', { name: 'Floor 2' })).toHaveAttribute('aria-pressed', 'false');
   });
 });

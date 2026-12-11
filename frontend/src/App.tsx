@@ -12,7 +12,6 @@ import { PersonScreen, PlaceScreen } from './features/place/PlaceScreen';
 import { PositionScreen } from './features/position/PositionScreen';
 import { SearchScreen } from './features/search/SearchScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
-import { byCode } from './lib/places';
 import { NavigationProvider, useNavigation } from './state/NavigationProvider';
 import { SettingsProvider, useSettings, type Settings } from './state/settings';
 
@@ -25,31 +24,24 @@ function ConsentGate({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
-/**
- * QR stickers can also be plain links: https://tedu-guide.vercel.app/?at=D-0-D032 (Project.md §8).
- * A shared route adds the destination: /?to=D232&at=D-0-D032 (Share on the navigation screen).
- */
+/** QR stickers can also be plain links: https://tedu-guide.vercel.app/?at=D-0-D032 (Project.md §8). */
 function QrLinkHandler() {
   const [params, setParams] = useSearchParams();
   const nav = useNavigation();
   const navigate = useNavigate();
   const at = params.get('at');
-  const to = params.get('to');
   useEffect(() => {
-    if (!at && !to) return;
-    void (async () => {
-      if (at) await nav.scanQr(at).catch(() => undefined);
-      const dest = to ? byCode(to) : null;
-      params.delete('at');
-      params.delete('to');
-      setParams(params, { replace: true });
-      if (dest) {
-        const ok = await nav.goTo(dest);
-        navigate(ok ? '/navigate' : '/position?next=navigate');
-      } else if (nav.destination) navigate('/navigate');
-    })();
+    if (!at) return;
+    void nav
+      .scanQr(at)
+      .catch(() => undefined)
+      .finally(() => {
+        params.delete('at');
+        setParams(params, { replace: true });
+        if (nav.destination) navigate('/navigate');
+      });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [at, to]);
+  }, [at]);
   return null;
 }
 

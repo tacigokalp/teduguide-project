@@ -3,8 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../../api/client';
 import type { Location } from '../../api/types';
-import { Icon } from '../../components/Icon';
-import { Button, ErrorBox, IconTile, InfoRow, Screen, Spinner, TypeBadge, typeIcon, typeTone, useFloorName } from '../../components/ui';
+import { Button, Card, ErrorBox, floorLabel, Screen, Spinner, TypeBadge } from '../../components/ui';
 import { useAsync } from '../../lib/useAsync';
 import { useNavigation } from '../../state/NavigationProvider';
 
@@ -21,73 +20,52 @@ export function PlaceScreen() {
   const { id } = useParams();
   const { t, i18n } = useTranslation();
   const goTo = useGoTo();
-  const floorName = useFloorName();
   const { data: loc, error, loading, reload } = useAsync(() => api.location(Number(id)), [id]);
   const tr = i18n.language.startsWith('tr');
 
   return (
-    <Screen title={loc?.code ?? t('place.title')} eyebrow={t('place.title')}>
+    <Screen title={loc?.code ?? t('place.title')}>
       {loading && <Spinner label={t('common.loading')} />}
       {error && <ErrorBox message={error.message} onRetry={reload} />}
       {loc && (
         <>
-          <section className="rounded-[18px] border border-line bg-card px-[18px] py-5">
-            <div className="flex items-start gap-3.5">
-              <IconTile icon={typeIcon(loc.type)} tone={typeTone(loc.type)} size="lg" />
-              <div className="min-w-0">
-                <p className="font-mono text-sm font-semibold text-red">{loc.code}</p>
-                <h2 className="text-[22px] font-bold leading-tight tracking-tight">{tr ? loc.nameTr ?? loc.name : loc.name}</h2>
-                <p className="mt-2">
-                  <TypeBadge type={loc.type} />
-                </p>
-              </div>
-            </div>
-          </section>
-
-          <div className="flex flex-col gap-2">
-            <InfoRow icon="building" label={t('place.location')} tone="red">
-              {t('common.block', { block: loc.building })} · {floorName(loc.floor)}
-            </InfoRow>
-            {loc.accessible === true && (
-              <InfoRow icon="access" label={t('place.access')} tone="green">
-                <span className="text-green">{t('place.stepFree')}</span>
-              </InfoRow>
-            )}
+          <Card>
+            <p className="font-mono text-red">{loc.code}</p>
+            <h2 className="text-2xl font-bold">{tr ? loc.nameTr ?? loc.name : loc.name}</h2>
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-text2">
+              <TypeBadge type={loc.type} />
+              {t('common.blockFloor', { block: loc.building, floor: floorLabel(loc.floor) })}
+            </p>
+            {loc.accessible === true && <p className="mt-2 text-green">{t('place.stepFree')}</p>}
             {loc.occupants && loc.occupants.length > 0 && (
-              <InfoRow icon="user" label={t('place.occupants')} tone="purple">
+              <div className="mt-3">
+                <h3 className="text-sm font-semibold text-text2">{t('place.occupants')}</h3>
                 <ul>
                   {loc.occupants.map((o) => (
                     <li key={o.personId}>
-                      <Link className="text-purple underline underline-offset-2" to={`/person/${o.personId}`}>
+                      <Link className="text-blue underline" to={`/person/${o.personId}`}>
                         {`${o.title ?? ''} ${o.name}`.trim()}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </InfoRow>
+              </div>
             )}
             {loc.openingHours && (
-              <InfoRow icon="clock" label={t('place.hours')} tone="green">
-                <ul className="font-mono text-[12px]">
+              <div className="mt-3">
+                <h3 className="text-sm font-semibold text-text2">{t('place.hours')}</h3>
+                <ul className="font-mono text-sm">
                   {Object.entries(loc.openingHours).map(([d, h]) => (
                     <li key={d}>
                       {d}: {h}
                     </li>
                   ))}
                 </ul>
-              </InfoRow>
+              </div>
             )}
-          </div>
-
-          <Button className="!min-h-[52px] text-[15px]" onClick={() => void goTo(loc)}>
-            <Icon name="nav" size={17} />
-            {t('common.navigateTo', { place: loc.code })}
-          </Button>
-          <Link
-            to={`/map/${loc.building}/${loc.floor}?focus=${loc.locationId}`}
-            className="flex min-h-touch items-center justify-center gap-2 rounded-[13px] border border-line bg-card text-[14px] font-semibold text-text hover:bg-cardHi focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
-          >
-            <Icon name="map" size={16} />
+          </Card>
+          <Button onClick={() => void goTo(loc)}>{t('common.navigateTo', { place: loc.code })}</Button>
+          <Link to={`/map/${loc.building}/${loc.floor}?focus=${loc.locationId}`} className="text-center text-blue underline">
             {t('place.showOnMap')}
           </Link>
         </>
@@ -100,43 +78,23 @@ export function PersonScreen() {
   const { id } = useParams();
   const { t } = useTranslation();
   const goTo = useGoTo();
-  const floorName = useFloorName();
   const { data: p, error, loading, reload } = useAsync(() => api.person(Number(id)), [id]);
   const { data: loc } = useAsync(() => (p?.locationId ? api.location(p.locationId) : Promise.resolve(null)), [p?.locationId]);
 
   return (
-    <Screen title={t('person.title')} eyebrow={t('person.profile')}>
+    <Screen title={t('person.title')}>
       {loading && <Spinner label={t('common.loading')} />}
       {error && <ErrorBox message={error.message} onRetry={reload} />}
       {p && (
         <>
-          <section className="rounded-[18px] border border-line bg-card px-[18px] py-5 text-center">
-            <span className="mx-auto mb-3 flex h-[72px] w-[72px] items-center justify-center rounded-full border-2 border-purple/30 bg-purple/15 text-purple">
-              <Icon name="user" size={34} />
-            </span>
-            <h2 className="text-[19px] font-bold">{p.name}</h2>
-            {p.title && <p className="mt-1 text-[12.5px] font-semibold text-purple">{p.title}</p>}
-            {p.role && <p className="mt-1 text-[12px] text-text2">{p.role}</p>}
-            {p.department && <p className="mt-1 text-[11.5px] text-text3">{p.department}</p>}
-          </section>
-
-          <div className="flex flex-col gap-2">
-            <InfoRow icon="building" label={t('person.office')} tone="red">
-              <span className="font-mono text-red">{p.room ?? t('person.noRoom')}</span>
-              {loc && (
-                <span className="text-text2">
-                  {' '}
-                  · {t('common.block', { block: loc.building })} · {floorName(loc.floor)}
-                </span>
-              )}
-            </InfoRow>
-          </div>
-
+          <Card>
+            <h2 className="text-2xl font-bold">{`${p.title ?? ''} ${p.name}`.trim()}</h2>
+            {p.role && <p className="text-text2">{p.role}</p>}
+            {p.department && <p className="text-text2">{p.department}</p>}
+            <p className="mt-2 font-mono text-red">{p.room ?? t('person.noRoom')}</p>
+          </Card>
           {loc ? (
-            <Button className="!min-h-[52px] text-[15px]" onClick={() => void goTo(loc)}>
-              <Icon name="nav" size={17} />
-              {t('person.navigateToOffice')}
-            </Button>
+            <Button onClick={() => void goTo(loc)}>{t('person.navigateToOffice')}</Button>
           ) : (
             <p className="text-sm text-text2">{t('person.roomUnknown')}</p>
           )}

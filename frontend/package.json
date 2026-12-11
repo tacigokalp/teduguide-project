@@ -13,7 +13,7 @@
     "build:mock": "vite build --mode mock --outDir dist-mock",
     "e2e": "playwright test",
     "coverage": "vitest run --coverage",
-    "data": "cd .. && python tools/build_web_data.py --block D && python tools/refine_graph.py && python tools/extract_walls.py && python tools/extract_room_boxes.py && python tools/export_seed.py"
+    "data": "cd .. && python tools/build_web_data.py --block D && python tools/draft_graph.py"
   },
   "dependencies": {
     "@fontsource/inter": "^5.1.0",
@@ -26,8 +26,7 @@
     "react-dom": "^18.3.1",
     "react-i18next": "^15.1.4",
     "react-leaflet": "^4.2.1",
-    "react-router-dom": "^6.28.0",
-    "three": "^0.169.0"
+    "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
@@ -38,7 +37,6 @@
     "@types/leaflet": "^1.9.12",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@types/three": "^0.169.0",
     "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^2.1.8",
     "autoprefixer": "^10.4.20",

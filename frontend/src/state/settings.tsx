@@ -7,33 +7,20 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 
 export type Consent = 'unknown' | 'granted' | 'manual';
 
-export type MapView = 'simple' | '3d';
-export const MAP_VIEWS: MapView[] = ['simple', '3d'];
-
-export type MapTheme = 'blueprint' | 'light' | 'neon' | 'slate';
-export const MAP_THEMES: MapTheme[] = ['blueprint', 'light', 'neon', 'slate'];
-
 export interface Settings {
   consent: Consent;
   stepFree: boolean;
   voice: boolean;
   haptics: boolean;
-  mapTheme: MapTheme;
-  /** simple = the 491 prototype's map (default), 3d = extruded walls */
-  mapView: MapView;
 }
 
 const KEY = 'tg.settings';
-export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false, voice: false, haptics: true, mapTheme: 'blueprint', mapView: 'simple' };
+export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false, voice: false, haptics: true };
 
 function load(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) {
-      const s = { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
-      if (!MAP_VIEWS.includes(s.mapView)) s.mapView = 'simple'; // the old "plan" view was removed
-      return s;
-    }
+    if (raw) return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
   } catch {
     // storage blocked or broken: use defaults
   }
@@ -70,9 +57,4 @@ export function useSettings() {
   const ctx = useContext(SettingsContext);
   if (!ctx) throw new Error('useSettings must be used inside <SettingsProvider>');
   return ctx;
-}
-
-/** Settings if there is a provider (the map is also used alone in tests), else null. */
-export function useOptionalSettings() {
-  return useContext(SettingsContext);
 }
