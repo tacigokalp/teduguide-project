@@ -31,12 +31,15 @@ from app.nlp.cues import (
     has_nearest_cue,
     has_person_cue,
     has_where_cue,
+    is_filler,
     wants_accessible,
 )
 from app.nlp.index import CampusIndex
 from app.nlp.normalizer import extract_room_codes
 from app.nlp.parsed import Entities, Intent, ParsedQuery
 
+_NAME_WORD = re.compile(r"[a-z]{4,}")  # letters only: a name, not a code or a number
+_MAX_GUESS_WORDS = 3
 _NEAR_CODE = re.compile(r"[a-hkr](?:\d{1,2}|\d{4})")
 
 
@@ -48,6 +51,20 @@ class RuleIntentParser:
 
     async def parse(self, text: str, lang_hint: str | None = None) -> ParsedQuery:
         return self.parse_sync(text, lang_hint)
+
+    @staticmethod
+    def _name_guess(tokens: list[str], text: str) -> str | None:
+        """The words left after the question words, in the user's own spelling."""
+        if not (has_where_cue(tokens) or has_nav_cue(tokens)):
+            return None
+        words = [w for w in tokens if not is_filler(w) and not has_hours_cue([w])]
+        if not 1 <= len(words) <= _MAX_GUESS_WORDS or not all(
+            _NAME_WORD.fullmatch(w) for w in words
+        ):
+            return None
+        wanted = set(words)
+        original = [w for w in re.findall(r"[^\W\d_]+", text) if fold_tr(w) in wanted]
+        return " ".join(original) if len(original) == len(words) else None
 
     def parse_sync(self, text: str, lang_hint: str | None = None) -> ParsedQuery:
         tokens = fold_tr(text).split()
@@ -81,6 +98,13 @@ class RuleIntentParser:
             or has_info_cue(tokens)
         )
         room_candidates = known or (unknown_codes if wants_place or alone else ())
+        # Nothing matched, but the user asks "where is <words>?": the words may be a place
+        # name with a typing mistake ("libary nerede"). Hand them to the resolver, which
+        # can fix the spelling or say "not found". Only with a where/go cue, only 1-3 words.
+        if not room_candidates and not people and not kind:
+            guess = self._name_guess(tokens, text)
+            if guess:
+                room_candidates = (guess,)
         # "nearest cafeteria": the user does not name one place, the resolver picks
         # the closest of the candidates (or of all places of that type).
         room = None if (nearest and kind) else (room_candidates[0] if room_candidates else None)

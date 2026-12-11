@@ -100,7 +100,7 @@ Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged 
 - `intent` is what the user wants: `navigate`, `locate`, `query_hours`, `find_person`, `general_info` or `unknown`.
 - `parsedBy` is how we understood it: `fastpath` (exact room code, no AI), `llm` (OpenAI), `rules` (simple rules when OpenAI is down).
 - `verified` is `true` only when every room or person in the answer **exists in our database**. The answer text is built from templates, the AI never writes it.
-- `clarification` is `null`, or a question with up to 3 options when the text is unclear.
+- `clarification` is `null`, or a question with up to 3 options when the text is unclear: `{"question": "...", "questionTr": "...", "options": [ {"locationId": 11, "code": "D232", "name": "Classroom D232", "floor": 2} ]}`. `question` is English and `questionTr` is Turkish (like `answer.text` and `answer.textTr`); each option has the same fields as one item of `results`.
 - `route` is `null`, or a Route (section 2.4) when the user wants to go somewhere and we know where they are.
 
 ### 2.4 Get a walking route

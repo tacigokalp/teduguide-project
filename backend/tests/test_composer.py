@@ -96,6 +96,7 @@ def test_person_answers():
     assert "no office" in say("Ece Ar nerede").text or "have no office" in say("find Ece Ar").text
     hours = say("office hours of demirtas", MON_10)
     assert hours.text == "Prof. Aylin Demirtaş's office hours today: 10:00\u201312:00."
+    assert hours.textTr == "Prof. Aylin Demirtaş için bugünkü ofis saatleri: 10:00\u201312:00."
     assert "no office hours today" in say("office hours of demirtas", SUN_10).text
 
 
@@ -163,13 +164,10 @@ def test_the_response_has_exactly_the_keys_of_the_contract_example():
 
 
 def test_a_clarification_has_the_contract_keys():
-    example_keys = {
-        "question",
-        "options",
-    }  # docs/api-contract.md: "a question with up to 3 options"
     _, result = verified("d23 nerede")
     body = composer.response(result, "rules", MON_10).model_dump(mode="json")
-    assert example_keys <= set(body["clarification"]) <= example_keys | {"questionTr"}
+    assert set(body["clarification"]) == {"question", "questionTr", "options"}
+    assert "questionTr" in CONTRACT.read_text(encoding="utf-8")  # documented, not a secret extra
     assert set(body["clarification"]["options"][0]) == set(_contract_example()["results"][0])
 
 
@@ -189,3 +187,94 @@ def test_a_renamed_field_would_fail():
     assert set(body["results"][0]) != set(example["results"][0])
     body["verifed"] = body.pop("verified")  # a typo in a top-level name
     assert set(body) != set(example)
+
+
+# ------------------------------------------------ typing mistakes through the WHOLE chain
+@pytest.mark.parametrize(
+    "text, code",
+    [
+        ("libary nerede", "B-Library"),
+        ("kutuphne nerede", "B-Library"),
+        ("where is libary", "B-Library"),
+        ("yuzme havzu nerede", "E-POOL"),
+        ("kafetrya nerede", None),  # two cafeterias: still a question, never a guess
+    ],
+)
+def test_a_misspelled_name_goes_from_the_parser_to_the_right_place(text, code):
+    parsed, result = verified(text)
+    assert parsed.room_known is False  # the parser did not know it, the resolver fixed it
+    if code is None:
+        assert result.outcome == "ambiguous" and result.verified is False
+    else:
+        assert (result.outcome, result.verified) == ("exact", True)
+        assert [r.code for r in result.results] == [code]
+
+
+def test_a_misspelled_surname_finds_the_person():
+    _, result = verified("demirtash nerede")
+    assert result.verified and result.person.full_name == "Aylin Demirtaş"
+    assert (
+        say("demirtash nerede").text == "Prof. Aylin Demirtaş's office is D203, Block D, floor 2."
+    )
+
+
+def test_a_person_without_an_office_asked_by_where_does_not_crash():
+    _, result = verified("ecee ar nerede")  # typo, no office on record
+    answer = composer.compose(result, MON_10)
+    assert answer.text.strip() and answer.textTr.strip()
+
+
+@pytest.mark.parametrize("text", ["hava nasıl", "merhaba", "100 students", "nerede", "where is"])
+def test_questions_without_a_place_are_still_not_understood(text):
+    assert verified(text)[1].outcome == "unknown"
+
+
+def test_words_that_match_nothing_are_not_found_not_invented():
+    result = verified("zzzz nerede")[1]
+    assert (result.outcome, result.verified, result.results) == ("none", False, [])
+    assert say("zzzz nerede").text == 'I could not find "zzzz" on campus.'
+
+
+# ---------------------------------------------------------------- accessible, no option
+def _accessible(text: str, accessible: bool = False):
+    parsed = fast.parse_sync(text) or rules.parse_sync(text)
+    result = validation.validate(parsed, resolver.resolve(parsed, None, accessible))
+    return result, composer.compose(result, MON_10)
+
+
+def test_when_a_step_free_place_exists_it_is_used_without_a_warning():
+    result, answer = _accessible("engelli tuvalet", True)
+    assert result.results[0].code in {"D-WC0", "D-WC1"}  # D-WC2 is the one that is not accessible
+    assert "step-free" not in answer.text and "erişimine" not in answer.textTr
+
+
+def test_when_no_step_free_place_exists_the_user_is_told():
+    from dataclasses import replace
+
+    from app.nlp.index import CampusIndex
+    from tests.campus_data import LOCATIONS, PEOPLE
+
+    stairs_only = CampusIndex(
+        [replace(loc, accessible=False) if loc.type == "wc" else loc for loc in LOCATIONS], PEOPLE
+    )
+    local = EntityResolver(stairs_only)
+    parsed = RuleIntentParser(stairs_only).parse_sync("engelli tuvalet nerede")
+    assert parsed.wants_accessible  # the words alone are enough, no extra flag needed
+    result = ValidationLayer(stairs_only).validate(parsed, local.resolve(parsed))
+    answer = composer.compose(result, MON_10)
+    assert result.verified is True  # the place is real ...
+    assert result.results  # ... and still offered ...
+    assert answer.text.endswith("so this place may not be accessible.")  # ... with the truth
+    assert answer.textTr.endswith("bu yer erişilebilir olmayabilir.")
+
+
+@pytest.mark.parametrize(
+    "text", ["nerede 2", "where is 100", "x nerede", "ab nerede", "nerede ???"]
+)
+def test_numbers_and_tiny_words_are_not_guessed_as_place_names(text):
+    parsed, result = verified(text)
+    assert result.outcome == "unknown" and parsed.room_candidates == ()
+
+
+def test_a_name_guess_is_at_most_three_words():
+    assert verified("nerede acaba bir iki uc dort besler")[1].outcome == "unknown"

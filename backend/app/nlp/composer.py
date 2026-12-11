@@ -32,6 +32,12 @@ _NOUN_TR = {
 }
 
 
+_NOT_STEP_FREE_EN = "I found no step-free option, so this place may not be accessible."
+_NOT_STEP_FREE_TR = (
+    "Engelli erişimine uygun bir seçenek bulamadım, bu yer erişilebilir olmayabilir."
+)
+
+
 class Answer(BaseModel):
     text: str
     textTr: str
@@ -135,9 +141,20 @@ class ResponseComposer:
             question = self.clarification(result)
             assert question is not None
             return Answer(text=question.question, textTr=question.questionTr)
+        answer = self._answer(result, now)
+        if result.accessible_unmet:
+            return Answer(
+                text=f"{answer.text} {_NOT_STEP_FREE_EN}",
+                textTr=f"{answer.textTr} {_NOT_STEP_FREE_TR}",
+            )
+        return answer
+
+    def _answer(self, result: VerifiedResult, now: datetime) -> Answer:
         if result.intent is Intent.QUERY_HOURS:
             return self._hours(result, now)
         if result.intent is Intent.FIND_PERSON and result.person is not None:
+            return self._person(result)
+        if result.person is not None:  # asked "where is <name>": it was a person
             return self._person(result)
         place = result.places[0]
         return Answer(text=_where_en(place), textTr=_where_tr(place))
@@ -251,5 +268,5 @@ class ResponseComposer:
         spans = format_intervals(tuple(today))
         return Answer(
             text=f"{label}'s office hours today: {spans}.",
-            textTr=f"{label} bugünkü ofis saatleri: {spans}.",
+            textTr=f"{label} için bugünkü ofis saatleri: {spans}.",
         )
