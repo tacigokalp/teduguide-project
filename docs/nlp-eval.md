@@ -1,7 +1,7 @@
 # Language chain evaluation (EVAL-NLP-001)
 
 Run on 2026-12-11. Parser: fast path + rules (no OpenAI yet, C-07 is on hold).
-Set: `data/eval/nlp_queries.csv` (184 questions) on `data/eval/eval_campus.json`.
+Set: `data/eval/nlp_queries.csv` (198 questions) on `data/eval/eval_campus.json`.
 
 ## How to read this score
 
@@ -20,11 +20,11 @@ Set: `data/eval/nlp_queries.csv` (184 questions) on `data/eval/eval_campus.json`
 
 | Measure | Value | Target |
 |---|---|---|
-| Intent accuracy | 98.9% | >= 95% |
-| Entity F1 (room, person, kind) | 99.3% (P 99.3%, R 99.3%) | - |
-| `verified` correct | 99.5% | - |
+| Intent accuracy | 97.0% | >= 95% |
+| Entity F1 (room, person, kind) | 98.6% (P 99.3%, R 97.9%) | - |
+| `verified` correct | 98.5% | - |
 | Hallucination rate | 0.0% | 0% |
-| Latency mean / p95 | 0.31 ms / 0.72 ms | fast path < 200 ms |
+| Latency mean / p95 | 0.30 ms / 0.70 ms | fast path < 200 ms |
 
 ## Accuracy by group
 
@@ -34,29 +34,34 @@ by the team. Trust the `human` line more.
 
 | lang | correct / total | accuracy |
 |---|---|---|
-| en | 89 / 89 | 100.0% |
-| tr | 93 / 95 | 97.9% |
+| en | 90 / 91 | 98.9% |
+| tr | 102 / 107 | 95.3% |
 
 | category | correct / total | accuracy |
 |---|---|---|
 | accessible | 3 / 3 | 100.0% |
 | ambiguous | 8 / 8 | 100.0% |
-| code | 23 / 23 | 100.0% |
+| code | 25 / 25 | 100.0% |
+| correction | 1 / 1 | 100.0% |
+| gap | 0 / 2 | 0.0% |
 | hours | 17 / 18 | 94.4% |
 | injection | 10 / 10 | 100.0% |
-| kind | 15 / 15 | 100.0% |
+| kind | 16 / 17 | 94.1% |
 | locate | 8 / 8 | 100.0% |
-| name | 23 / 23 | 100.0% |
+| name | 24 / 25 | 96.0% |
 | noisy | 6 / 6 | 100.0% |
-| nonexistent | 14 / 14 | 100.0% |
-| out_of_scope | 19 / 20 | 95.0% |
+| nonexistent | 16 / 16 | 100.0% |
+| out_of_scope | 20 / 21 | 95.2% |
 | person | 14 / 14 | 100.0% |
+| position | 1 / 1 | 100.0% |
 | short | 7 / 7 | 100.0% |
 | typo | 15 / 15 | 100.0% |
+| via | 1 / 1 | 100.0% |
 
 | source | correct / total | accuracy |
 |---|---|---|
-| synthetic | 182 / 184 | 98.9% |
+| human | 10 / 13 | 76.9% |
+| synthetic | 182 / 185 | 98.4% |
 
 ## Confusion matrix
 
@@ -66,13 +71,17 @@ Rows: labelled intent. Columns: what the chain said.
 |---|---|---|---|---|---|
 | **find_person** | 20 | 0 | 0 | 0 | 0 |
 | **locate** | 0 | 8 | 0 | 0 | 0 |
-| **navigate** | 0 | 0 | 112 | 0 | 0 |
+| **navigate** | 0 | 0 | 120 | 0 | 4 |
 | **query_hours** | 0 | 0 | 0 | 19 | 1 |
-| **unknown** | 0 | 0 | 1 | 0 | 23 |
+| **unknown** | 0 | 0 | 1 | 0 | 25 |
 
-## Mistakes (2)
+## Mistakes (6)
 
 | Query | Labelled | Got | Why |
 |---|---|---|---|
+| ders eken biri için en yakın çıkış | navigate | unknown | intent |
 | dekanlık saat kaçta kapanır | query_hours A-DEAN | unknown | intent; verified=False |
 | yemekhanede bugün ne var | unknown | navigate facility | intent |
+| Nearest restaurant | navigate facility | unknown | intent; verified=False |
+| Havuz var mı? | navigate E-POOL | unknown | intent; verified=False |
+| D2 deki hoca beni görmeden alt kata nasıl inerim | navigate | unknown | intent |

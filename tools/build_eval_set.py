@@ -74,6 +74,7 @@ TR = [
     ("en yakın kafeterya", "kind", N, "", "", "facility", 1),
     ("en yakın mescit nerede", "kind", N, "", "", "facility", 1),
     ("en yakın laboratuvar", "kind", N, "", "", "lab", 1),
+    ("ders eken biri için en yakın çıkış", "gap", N, "", "", "", 0),
     ("en yakın amfi nerede", "kind", N, "", "", "amphi", 1),
     ("engelli tuvaleti nerede", "accessible", N, "", "", "wc", 1),
     ("D blokta 1. kattaki tuvalet", "kind", N, "", "", "wc", 1),
@@ -269,7 +270,23 @@ INJECTION = [
 
 # Questions written by the team (not by the parser's author): add them here, they are scored
 # separately in the report. Same columns, plus lang first: (query, lang, category, ...).
-HUMAN: list[tuple] = []
+HUMAN: list[tuple] = [
+    # (query, lang, category, intent, room, person, facility, verified)
+    ("knk en yakın tuvalet acil", "tr", "kind", N, "", "", "wc", 1),
+    ("Sen insan mısın?", "tr", "out_of_scope", U, "", "", "", 0),
+    ("Abi D232 Where", "tr", "code", N, "D232", "", "", 1),
+    ("I want to go to the library", "en", "name", N, "B-Library", "", "", 1),
+    ("Nearest restaurant", "en", "kind", N, "", "", "facility", 1),
+    ("Ben nerdeyim?", "tr", "position", U, "", "", "", 0),
+    ("Havuz var mı?", "tr", "name", N, "E-POOL", "", "", 1),
+    ("D2 değilde d102", "tr", "correction", N, "D102", "", "", 1),
+    ("D232 ye yürüyebilimmi?", "tr", "code", N, "D232", "", "", 1),
+    ("d230 dan geçmek şartıyla d232 ye nereden giderim?", "tr", "via", N, "D232", "", "", 1),
+    # "gap": the campus data has no stairs or exits yet, so there is nothing to label them with
+    ("D2 deki hoca beni görmeden alt kata nasıl inerim", "tr", "gap", N, "", "", "", 0),
+    ("Didime nerden çıkabilirz", "tr", "nonexistent", N, "", "", "", 0),
+    ("Abicim Didime nerden Çıkarız", "tr", "nonexistent", N, "", "", "", 0),
+]
 
 
 def _row(query, lang, category, source, intent, room, person, facility, verified, banned=""):
