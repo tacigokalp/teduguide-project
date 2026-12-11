@@ -54,6 +54,8 @@ class Resolution:
     suggestions: list[LocationRecord] = field(default_factory=list)  # only when kind is "none"
     person_suggestions: list[PersonRecord] = field(default_factory=list)
     score: float = 0.0
+    # The user needs a step-free place, none exists, and the nearest ordinary one is offered.
+    accessible_unmet: bool = False
 
 
 class EntityResolver:
@@ -90,13 +92,19 @@ class EntityResolver:
         candidates = [loc for loc in known if loc is not None]
         wants_a_kind = entities.room is None and (entities.facility_type or candidates)
         if wants_a_kind:
-            return self._nearest(candidates, parsed, origin, accessible)
+            return self._nearest(candidates, parsed, origin, accessible or parsed.wants_accessible)
         if candidates and parsed.room_known:
             return self._among(candidates, origin)
         query = entities.room or (parsed.room_candidates[0] if parsed.room_candidates else None)
         if not query:
             return Resolution("none")
-        return self.resolve_room(query, origin)
+        found = self.resolve_room(query, origin)
+        if found.kind == "none" and not parsed.room_known:
+            # "demirtash nerede": no such place, but the words may be somebody's name.
+            person = self.resolve_person(query)
+            if person.kind != "none":
+                return person
+        return found
 
     # ---------------------------------------------------------------------- rooms
     def resolve_room(self, query: str, origin: Origin | None = None) -> Resolution:
@@ -179,6 +187,7 @@ class EntityResolver:
             pool = [loc for loc in self._index.locations if loc.type == entities.facility_type]
         if not pool:  # "facility" is too general to pick from: nothing to offer
             return Resolution("none")
+        unmet = accessible and not any(loc.accessible for loc in pool)
         for keep in (
             (lambda loc: loc.accessible) if accessible else None,
             (lambda loc: loc.building == entities.building) if entities.building else None,
@@ -187,7 +196,12 @@ class EntityResolver:
             if keep is not None and any(keep(loc) for loc in pool):
                 pool = [loc for loc in pool if keep(loc)]  # a filter never empties the pool
         ordered = self._order(pool, origin)
-        return Resolution("exact", locations=ordered[:1], suggestions=ordered[1 : 1 + MAX_OPTIONS])
+        return Resolution(
+            "exact",
+            locations=ordered[:1],
+            suggestions=ordered[1 : 1 + MAX_OPTIONS],
+            accessible_unmet=unmet,
+        )
 
     @staticmethod
     def _order(found: list[LocationRecord], origin: Origin | None) -> list[LocationRecord]:
