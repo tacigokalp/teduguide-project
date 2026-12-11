@@ -95,7 +95,7 @@ def test_capital_dotted_i_inside_a_code_sentence():
         ("A-B013 nerede", ["AB013"]),
         ("db014'e nasıl giderim", ["DB014"]),
         ("D232 ve DB014 arası", ["D232", "DB014"]),
-        ("capin hocanin odasi", []),
+        ("demirtas hocanin odasi", []),
         ("", []),
     ],
 )
