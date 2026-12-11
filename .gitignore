@@ -225,3 +225,6 @@ dist/
 
 # macOS
 .DS_Store
+
+# Fake WiFi data (C-03): rebuilt with tools/make_synthetic_fingerprints.py
+data/fingerprints/SYNTHETIC_*.csv
