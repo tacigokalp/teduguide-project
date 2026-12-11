@@ -20,3 +20,23 @@ Messy sentences a student might type, with the answer we expect. Rooms are the r
 | 13 | d2322 | Clarification: **"Did you mean D232?"** — no silent guess |
 | 14 | hocam d999 nerde | **"I couldn't find D999"** + hint to check the code — never an invented room |
 | 15 | whats the weather like | Polite **"I can only help with finding places on campus"** (unknown intent) |
+
+## Set 2 (English only)
+
+| # | Student types | Expected answer |
+|---|---|---|
+| 1 | yo wheres the toilet on floor 3 | **Restrooms on floor 3**: D3-10 (men) / D3-11 (women), with a route |
+| 2 | where can i get coffee | **Cafeteria (D0-13), ground floor** |
+| 3 | im late for class in d126 help!! | Route to **D126** (classroom, 1st floor), straight away |
+| 4 | which floor is d230 | **D230 is on the 2nd floor** |
+| 5 | is there a lift to db020 | **DB020 (amphi, floor −1)**: step-free route by **lift**, or a clear warning if there isn't one |
+| 6 | wheres the libary | **Ayşe Ilıcak Library**, floors 3–4 (typo still understood), route to the 3rd-floor entrance |
+| 7 | where can i study at night | **24/7 Workspace (D4-8), 4th floor** |
+| 8 | info desk?? | **Infodesk (D3-13.2), 3rd floor**, at the library |
+| 9 | hakan emekci office | **Hakan Emekci, office D206**, 2nd floor |
+| 10 | studio d128 how do i get there | Route to **D128** (studio, 1st floor) |
+| 11 | meeting room downstairs | **Meeting room DB022, floor −1** |
+| 12 | terrace | **Terrace (D4-7), 4th floor** |
+| 13 | d23 | Clarification: **"Which room do you mean? D230, D232…"** (incomplete code) |
+| 14 | where is room 232 | **D232, 2nd floor** (missing "D" still works in D block) |
+| 15 | can u book d232 for me | **"I can't book rooms, but I can show you the way to D232"** (out-of-scope action) |
