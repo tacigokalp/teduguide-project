@@ -128,7 +128,9 @@ class Location(Base):
     subtype: Mapped[str | None] = mapped_column(String(50))
     geom: Mapped[Any | None] = mapped_column(Geometry("POINT", srid=0))
     area: Mapped[Any | None] = mapped_column(Geometry("POLYGON", srid=0))
-    door_node_id: Mapped[int | None] = mapped_column(ForeignKey("nav_nodes.id", ondelete="SET NULL"))
+    door_node_id: Mapped[int | None] = mapped_column(
+        ForeignKey("nav_nodes.id", ondelete="SET NULL")
+    )
     is_accessible: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default="true")
     opening_hours: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
@@ -255,4 +257,6 @@ class AdminAction(Base):
     table_name: Mapped[str | None] = mapped_column(String(50))
     record_id: Mapped[int | None] = mapped_column(Integer)
     diff: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
-    performed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    performed_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

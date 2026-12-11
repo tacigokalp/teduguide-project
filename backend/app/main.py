@@ -1,4 +1,5 @@
 """The FastAPI app. Run it with: uvicorn app.main:app --reload"""
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -12,8 +13,12 @@ def create_app() -> FastAPI:
     app = FastAPI(title="TEDU Guide API", version=health.VERSION)
 
     # CORS: the browser only lets our frontend website call this server if we allow its address.
-    app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origin_list,
-                       allow_methods=["*"], allow_headers=["*"])
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     register_error_handlers(app)
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(locations.router, prefix="/api/v1")

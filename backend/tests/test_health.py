@@ -1,4 +1,5 @@
 """UT-API-001: GET /api/v1/health answers 200 {"status": "ok"}."""
+
 from fastapi.testclient import TestClient
 
 from app.main import app
