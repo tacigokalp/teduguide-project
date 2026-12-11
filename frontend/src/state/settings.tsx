@@ -1,0 +1,60 @@
+/**
+ * User settings kept on this device (KVKK notice: "Your choices on this device").
+ * consent: 'unknown' until the Consent screen is answered; 'granted' allows QR camera / WiFi;
+ * 'manual' = manual position only (no camera, no WiFi).
+ */
+import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
+
+export type Consent = 'unknown' | 'granted' | 'manual';
+
+export interface Settings {
+  consent: Consent;
+  stepFree: boolean;
+  voice: boolean;
+  haptics: boolean;
+}
+
+const KEY = 'tg.settings';
+export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false, voice: false, haptics: true };
+
+function load(): Settings {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
+  } catch {
+    // storage blocked or broken: use defaults
+  }
+  return DEFAULT_SETTINGS;
+}
+
+interface Ctx {
+  settings: Settings;
+  update: (patch: Partial<Settings>) => void;
+}
+
+const SettingsContext = createContext<Ctx | null>(null);
+
+export function SettingsProvider({ children, initial }: { children: ReactNode; initial?: Partial<Settings> }) {
+  const [settings, setSettings] = useState<Settings>(() => ({ ...load(), ...initial }));
+  const update = useCallback((patch: Partial<Settings>) => {
+    setSettings((s) => {
+      const next = { ...s, ...patch };
+      // step-free users usually want spoken instructions too (Project.md B11)
+      if (patch.stepFree === true && s.stepFree === false && patch.voice === undefined) next.voice = true;
+      try {
+        localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  }, []);
+  const value = useMemo(() => ({ settings, update }), [settings, update]);
+  return <SettingsContext.Provider value={value}>{children}</SettingsContext.Provider>;
+}
+
+export function useSettings() {
+  const ctx = useContext(SettingsContext);
+  if (!ctx) throw new Error('useSettings must be used inside <SettingsProvider>');
+  return ctx;
+}

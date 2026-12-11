@@ -1,17 +1,11 @@
 /** UT-UI-001: Home screen renders with the design tokens and a working EN/TR switch. */
-import { act, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { act, fireEvent, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it } from 'vitest';
 import i18n from '../../i18n';
+import { renderWithProviders } from '../../test/render';
 import { HomeScreen } from './HomeScreen';
 
-function renderHome() {
-  return render(
-    <MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <HomeScreen />
-    </MemoryRouter>,
-  );
-}
+const renderHome = () => renderWithProviders(<HomeScreen />);
 
 describe('HomeScreen', () => {
   beforeEach(async () => {
@@ -22,7 +16,8 @@ describe('HomeScreen', () => {
     renderHome();
     expect(screen.getByRole('heading', { level: 1, name: 'Where do you want to go?' })).toBeInTheDocument();
     expect(screen.getByRole('searchbox', { name: 'Search for a room, person or place' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Step-free routes' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Step-free routes' })).toHaveAttribute('href', '/settings');
+    expect(screen.getByText('Position not set yet')).toBeInTheDocument();
   });
 
   it('uses the design tokens', () => {

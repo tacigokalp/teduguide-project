@@ -1,13 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { LanguageSwitch } from '../../components/LanguageSwitch';
+import { VoiceButton } from '../../components/VoiceButton';
+import { useNavigation } from '../../state/NavigationProvider';
+import { useSettings } from '../../state/settings';
 
 const QUICK = [
   { key: 'map', to: '/map', color: 'text-blue' },
-  { key: 'voice', to: '/settings', color: 'text-purple' },
+  { key: 'position', to: '/position', color: 'text-cyan' },
   { key: 'accessible', to: '/settings', color: 'text-green' },
-  { key: 'directory', to: '/map', color: 'text-orange' },
+  { key: 'settings', to: '/settings', color: 'text-orange' },
 ] as const;
 
 /**
@@ -17,12 +20,18 @@ const QUICK = [
 export function HomeScreen() {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const nav = useNavigation();
+  const { settings } = useSettings();
   const [q, setQ] = useState('');
+
+  function search(text: string) {
+    const v = text.trim();
+    if (v) navigate(`/search?q=${encodeURIComponent(v)}`);
+  }
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    const text = q.trim();
-    if (text) navigate(`/search?q=${encodeURIComponent(text)}`);
+    search(q);
   }
 
   return (
@@ -53,6 +62,7 @@ export function HomeScreen() {
           className="min-h-touch min-w-0 flex-1 rounded-2xl bg-card px-4 text-text placeholder:text-text3
                      focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
         />
+        <VoiceButton onText={search} />
         <button
           type="submit"
           className="min-h-touch rounded-2xl bg-redStrong px-4 font-semibold text-white
@@ -62,18 +72,24 @@ export function HomeScreen() {
         </button>
       </form>
 
+      <p className="text-sm text-text2" aria-live="polite">
+        {nav.position
+          ? t('home.youAre', { floor: nav.position.floor === 0 ? 'G' : nav.position.floor })
+          : t('home.noPosition')}
+        {settings.stepFree ? ` · ${t('home.stepFreeOn')}` : ''}
+      </p>
+
       <nav aria-label={t('home.quickNav')}>
         <ul className="grid grid-cols-2 gap-3">
           {QUICK.map(({ key, to, color }) => (
             <li key={key}>
-              <button
-                type="button"
-                onClick={() => navigate(to)}
-                className="min-h-touch w-full rounded-2xl bg-card p-4 text-left hover:bg-cardHi
+              <Link
+                to={to}
+                className="flex min-h-touch w-full rounded-2xl bg-card p-4 text-left hover:bg-cardHi
                            focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
               >
                 <span className={`block text-sm font-semibold ${color}`}>{t(`home.quick.${key}`)}</span>
-              </button>
+              </Link>
             </li>
           ))}
         </ul>

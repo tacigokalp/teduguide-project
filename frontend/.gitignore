@@ -1,0 +1,9 @@
+# The root .gitignore ignores "lib/" (Python packaging); src/lib is frontend code.
+!src/lib/
+node_modules/
+dist/
+dist-mock/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
