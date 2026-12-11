@@ -1,4 +1,5 @@
 """The campus endpoints with a fake repository: no database needed, so CI runs these too."""
+
 from collections.abc import Iterator
 
 import pytest
@@ -8,10 +9,28 @@ from app.db.repository import get_repository
 from app.main import app
 from app.schemas.campus import BuildingOut, FloorOut, LocationOut, PersonOut
 
-ROOM = LocationOut(locationId=1, code="D232", name="Classroom D232", type="classroom",
-                   building="D", floor=2, x=14.2, y=7.9, accessible=True)
-PERSON = PersonOut(personId=7, fullName="Çapın", title="Prof.", role=None, department=None,
-                   faculty=None, email=None, officeHours=None, locationId=1)
+ROOM = LocationOut(
+    locationId=1,
+    code="D232",
+    name="Classroom D232",
+    type="classroom",
+    building="D",
+    floor=2,
+    x=14.2,
+    y=7.9,
+    accessible=True,
+)
+PERSON = PersonOut(
+    personId=7,
+    fullName="Çapın",
+    title="Prof.",
+    role=None,
+    department=None,
+    faculty=None,
+    email=None,
+    officeHours=None,
+    locationId=1,
+)
 
 
 class FakeRepository:
@@ -49,12 +68,23 @@ client = TestClient(app)
 
 
 def test_search_folds_the_text_and_passes_the_filters(repo):
-    r = client.get("/api/v1/locations/search",
-                   params={"q": "ÇAPIN!", "type": "office", "building": "D", "limit": 3})
+    r = client.get(
+        "/api/v1/locations/search",
+        params={"q": "ÇAPIN!", "type": "office", "building": "D", "limit": 3},
+    )
     assert r.status_code == 200
     assert repo.searched == [("capin", "office", "D", 3)]
-    assert set(r.json()[0]) == {"locationId", "code", "name", "type", "building", "floor",
-                                "x", "y", "accessible"}
+    assert set(r.json()[0]) == {
+        "locationId",
+        "code",
+        "name",
+        "type",
+        "building",
+        "floor",
+        "x",
+        "y",
+        "accessible",
+    }
 
 
 def test_only_punctuation_gives_empty_list(repo):
@@ -62,25 +92,33 @@ def test_only_punctuation_gives_empty_list(repo):
     assert repo.searched == []
 
 
-@pytest.mark.parametrize("url", [
-    "/api/v1/locations/search",
-    "/api/v1/locations/search?q=",
-    "/api/v1/locations/search?q=" + "a" * 101,
-    "/api/v1/locations/search?q=a&limit=0",
-    "/api/v1/locations/search?q=a&limit=51",
-    "/api/v1/locations/abc",
-    "/api/v1/locations/0",
-    "/api/v1/people/99999999999",
-])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/api/v1/locations/search",
+        "/api/v1/locations/search?q=",
+        "/api/v1/locations/search?q=" + "a" * 101,
+        "/api/v1/locations/search?q=a&limit=0",
+        "/api/v1/locations/search?q=a&limit=51",
+        "/api/v1/locations/abc",
+        "/api/v1/locations/0",
+        "/api/v1/people/99999999999",
+    ],
+)
 def test_wrong_request_is_400(repo, url):
     r = client.get(url)
     assert r.status_code == 400
     assert r.json()["error"]["code"] == "VALIDATION_ERROR"
 
 
-@pytest.mark.parametrize("url", [
-    "/api/v1/locations/2", "/api/v1/people/8", "/api/v1/buildings/Z/floors",
-])
+@pytest.mark.parametrize(
+    "url",
+    [
+        "/api/v1/locations/2",
+        "/api/v1/people/8",
+        "/api/v1/buildings/Z/floors",
+    ],
+)
 def test_unknown_thing_is_404(repo, url):
     r = client.get(url)
     assert r.status_code == 404

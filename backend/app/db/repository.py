@@ -2,6 +2,7 @@
 
 The endpoints never write SQL. Tests can replace this class with a fake one.
 """
+
 from typing import Annotated
 
 from fastapi import Depends
@@ -55,8 +56,14 @@ _BY_ID_SQL = text(f"{_LOCATION_COLUMNS} WHERE l.is_active AND l.id = :id")
 def _location(row: object) -> LocationOut:
     r = row._mapping  # type: ignore[attr-defined]
     return LocationOut(
-        locationId=r["id"], code=r["code"], name=r["name"], type=r["type"],
-        building=r["building"], floor=r["floor"], x=r["x"], y=r["y"],
+        locationId=r["id"],
+        code=r["code"],
+        name=r["name"],
+        type=r["type"],
+        building=r["building"],
+        floor=r["floor"],
+        x=r["x"],
+        y=r["y"],
         accessible=r["is_accessible"],
     )
 
@@ -65,14 +72,20 @@ class CampusRepository:
     def __init__(self, session: AsyncSession) -> None:
         self.session = session
 
-    async def search(self, folded: str, type: str | None, building: str | None,
-                     limit: int) -> list[LocationOut]:
+    async def search(
+        self, folded: str, type: str | None, building: str | None, limit: int
+    ) -> list[LocationOut]:
         """`folded` is the user's text after fold_tr."""
         await self.session.execute(_SIMILARITY)  # only for this transaction
         rows = await self.session.execute(
             _SEARCH_SQL,
-            {"q": folded, "compact": folded.replace(" ", ""), "type": type,
-             "building": building, "limit": limit},
+            {
+                "q": folded,
+                "compact": folded.replace(" ", ""),
+                "type": type,
+                "building": building,
+                "limit": limit,
+            },
         )
         return [_location(row) for row in rows]
 
@@ -85,9 +98,15 @@ class CampusRepository:
         if p is None:
             return None
         return PersonOut(
-            personId=p.id, fullName=p.full_name, title=p.title, role=p.role,
-            department=p.department, faculty=p.faculty, email=p.email,
-            officeHours=p.office_hours, locationId=p.location_id,
+            personId=p.id,
+            fullName=p.full_name,
+            title=p.title,
+            role=p.role,
+            department=p.department,
+            faculty=p.faculty,
+            email=p.email,
+            officeHours=p.office_hours,
+            locationId=p.location_id,
         )
 
     async def list_buildings(self) -> list[BuildingOut]:
@@ -113,8 +132,10 @@ class CampusRepository:
         floors = await self.session.scalars(
             select(Floor).where(Floor.building_id == building_id).order_by(Floor.level)
         )
-        return [FloorOut(floor=f.level, svgUrl=f.svg_url, widthM=f.width_m, heightM=f.height_m)
-                for f in floors]
+        return [
+            FloorOut(floor=f.level, svgUrl=f.svg_url, widthM=f.width_m, heightM=f.height_m)
+            for f in floors
+        ]
 
 
 def get_repository(session: Annotated[AsyncSession, Depends(get_session)]) -> CampusRepository:

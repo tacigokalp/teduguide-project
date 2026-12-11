@@ -1,4 +1,5 @@
 """IT-API-001..003 against the real seeded database. Skipped when there is no database."""
+
 import pytest
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy import text
@@ -49,10 +50,12 @@ async def test_person_name_finds_the_office_first(client, q):
 # IT-API-002
 async def test_library_does_not_match_a_person_called_ar(client, db):
     async with db.begin() as conn:  # temporary person, removed again below
-        await conn.execute(text(
-            "INSERT INTO people (full_name, search_text, location_id) "
-            "SELECT 'Yağmur Ar', 'yagmur ar', id FROM locations WHERE code = 'D203'"
-        ))
+        await conn.execute(
+            text(
+                "INSERT INTO people (full_name, search_text, location_id) "
+                "SELECT 'Yağmur Ar', 'yagmur ar', id FROM locations WHERE code = 'D203'"
+            )
+        )
     try:
         found = await codes(client, "library")
         assert found[0] == "D-LIB"
@@ -69,10 +72,18 @@ async def test_room_code_is_first(client, q):
     assert (await codes(client, q))[0] == "D232"
 
 
-@pytest.mark.parametrize("q, expected", [
-    ("ibadethane", "D-IBD0"), ("ibadetane", "D-IBD0"), ("libary", "D-LIB"),
-    ("kutuphane", "D-LIB"), ("electronics", "D202"), ("clasrom", "D232"), ("tuvalt", "D-WC0"),
-])
+@pytest.mark.parametrize(
+    "q, expected",
+    [
+        ("ibadethane", "D-IBD0"),
+        ("ibadetane", "D-IBD0"),
+        ("libary", "D-LIB"),
+        ("kutuphane", "D-LIB"),
+        ("electronics", "D202"),
+        ("clasrom", "D232"),
+        ("tuvalt", "D-WC0"),
+    ],
+)
 async def test_words_and_typos(client, q, expected):
     assert expected in await codes(client, q)
 
@@ -84,7 +95,11 @@ async def test_unrelated_words_find_nothing(client, q):
 
 async def test_filters_and_limit(client):
     assert set(await codes(client, "classroom", type="classroom", building="D", limit=2)) <= {
-        "D001", "D101", "D201", "D232"}
+        "D001",
+        "D101",
+        "D201",
+        "D232",
+    }
     assert len(await codes(client, "classroom", limit=2)) == 2
     assert await codes(client, "capin", type="classroom") == []
     assert await codes(client, "capin", building="Z") == []

@@ -39,9 +39,7 @@ async def test_seed_twice_gives_same_counts(engine: AsyncEngine):
 async def test_search_text_is_folded(engine: AsyncEngine):
     await run_seed(engine, load_seed())
     async with engine.connect() as conn:
-        row = await conn.execute(
-            text("SELECT search_text FROM locations WHERE code = 'D-IBD0'")
-        )
+        row = await conn.execute(text("SELECT search_text FROM locations WHERE code = 'D-IBD0'"))
         # "İbadethane" is stored as "ibadethane", so typing it without Turkish letters works
         assert "ibadethane" in row.scalar_one()
 

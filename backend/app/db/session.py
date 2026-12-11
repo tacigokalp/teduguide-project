@@ -3,6 +3,7 @@
 One engine for the whole server. Each request gets its own short session
 through `get_session` (FastAPI calls it for us with Depends).
 """
+
 from collections.abc import AsyncIterator
 from functools import lru_cache
 

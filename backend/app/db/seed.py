@@ -71,7 +71,9 @@ def _point(x: float, y: float) -> WKTElement:
     return WKTElement(f"POINT({x} {y})", srid=0)
 
 
-async def _upsert(session: AsyncSession, model: Any, values: dict[str, Any], keys: list[Any]) -> int:
+async def _upsert(
+    session: AsyncSession, model: Any, values: dict[str, Any], keys: list[Any]
+) -> int:
     """INSERT ... ON CONFLICT (keys) DO UPDATE ... RETURNING id."""
     insert_stmt = pg_insert(model).values(**values)
     key_names = {k.key for k in keys}
@@ -87,7 +89,9 @@ async def seed(session: AsyncSession, data: dict[str, Any]) -> None:
     floor_ids: dict[int, int] = {}
     for f in data["floors"]:
         values = {**f, "building_id": building_id}
-        floor_ids[f["level"]] = await _upsert(session, Floor, values, [Floor.building_id, Floor.level])
+        floor_ids[f["level"]] = await _upsert(
+            session, Floor, values, [Floor.building_id, Floor.level]
+        )
 
     # Nodes and edges have no unique column in the table, so we look them up first.
     node_ids: dict[str, int] = {}
@@ -106,8 +110,9 @@ async def seed(session: AsyncSession, data: dict[str, Any]) -> None:
         )
         if found is None:
             node_ids[n["ref"]] = int(
-                (await session.execute(pg_insert(NavNode).values(**values).returning(NavNode.id)))
-                .scalar_one()
+                (
+                    await session.execute(pg_insert(NavNode).values(**values).returning(NavNode.id))
+                ).scalar_one()
             )
         else:
             await session.execute(update(NavNode).where(NavNode.id == found).values(**values))

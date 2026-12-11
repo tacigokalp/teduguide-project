@@ -2,6 +2,7 @@
 
 A typo in a variable name fails loudly at start-up instead of randomly later.
 """
+
 from functools import lru_cache
 from pathlib import Path
 

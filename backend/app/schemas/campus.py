@@ -1,4 +1,5 @@
 """Response shapes. The field names are the ones in docs/api-contract.md."""
+
 from typing import Any
 
 from pydantic import BaseModel

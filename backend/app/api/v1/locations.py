@@ -1,4 +1,5 @@
 """Rooms, people and buildings (docs/api-contract.md sections 2.2 and 2.5)."""
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query

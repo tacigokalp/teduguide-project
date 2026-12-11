@@ -1,4 +1,5 @@
 """GET /api/v1/health: is the server alive? Used by hosting and uptime monitoring."""
+
 from fastapi import APIRouter
 
 router = APIRouter()
