@@ -2,11 +2,18 @@
 
 Users write the same room in many ways: "D232", "d 232.", "D-232", "d232'de".
 Everything in the NLP chain (fast path, rule parser, resolver) needs ONE form,
-so this module turns all of them into "D232".
+so this module turns all of them into one canonical code such as "D232".
 
-Codes that do not look like <block letter><3 digits> (for example "D-WC0" or
-"A-B013") are NOT handled here. They are found through the folded code index
-built with fold_tr (see Project.md, C4): fold_tr("D-WC0") == "d wc0".
+Supported shapes (block letter = A-H, K, R):
+  - <block><3 digits>      D232, A000
+  - <block>B<3 digits>     DB014, CB012 (basement rooms), also written "A-B013"
+
+Canonical form: upper case, no spaces, no hyphen ("A-B013" -> "AB013").
+The database may store such a code with a hyphen ("A-B013"); always compare
+through code_key(), which gives the same key for both spellings.
+
+Codes with another shape (D-WC0, R-A006, B000B, C-SPORT) are NOT handled by the
+regex. They are found through the folded code index: code_key("D-WC0") == "dwc0".
 """
 
 import re
@@ -16,21 +23,30 @@ from app.core.text import fold_tr
 # Block letters of the campus: A-H, K and R (Rectorate), see Project.md C3.
 _BLOCKS = "a-hkr"
 
-# The whole text is one room code. Works on text that went through fold_tr,
-# which is already lower case and has no punctuation ("D-232." -> "d 232").
-_WHOLE = re.compile(rf"([{_BLOCKS}]) ?(\d{{3}})")
+# <block> [B for basement] <3 digits>, on text that went through fold_tr
+# (lower case, no punctuation: "D-B014." -> "d b014").
+_SHAPE = rf"([{_BLOCKS}])(?: ?(b))? ?(\d{{3}})"
+
+# The whole text is one room code.
+_WHOLE = re.compile(_SHAPE)
 
 # A room code somewhere inside a sentence.
 #  - (?<![a-z0-9_]) : "ad232" is not a code (the letter is part of a longer word)
 #  - (?!\d)         : "d2320" is not a code, but "d232ye" (Turkish suffix) is
-_INSIDE = re.compile(rf"(?<![a-z0-9_])([{_BLOCKS}]) ?(\d{{3}})(?!\d)")
-
-# "a b013": the matched "b013" is the tail of an odd code like "A-B013".
-_SINGLE_LETTER_BEFORE = re.compile(r"(?:^|\s)[a-z]\s$")
+_INSIDE = re.compile(rf"(?<![a-z0-9_]){_SHAPE}(?!\d)")
 
 
-def _canonical(letter: str, digits: str) -> str:
-    return f"{letter.upper()}{digits}"
+def _canonical(letter: str, basement: str | None, digits: str) -> str:
+    return f"{letter.upper()}{'B' if basement else ''}{digits}"
+
+
+def code_key(text: str) -> str:
+    """Spelling-independent key for comparing codes: folded, without spaces.
+
+    >>> code_key("A-B013") == code_key("AB013") == code_key("a b013")
+    True
+    """
+    return fold_tr(text).replace(" ", "")
 
 
 def normalize_room_code(text: str) -> str | None:
@@ -38,13 +54,15 @@ def normalize_room_code(text: str) -> str | None:
 
     >>> normalize_room_code("d 232.")
     'D232'
+    >>> normalize_room_code("db-014")
+    'DB014'
     >>> normalize_room_code("where is d232") is None
     True
     """
     match = _WHOLE.fullmatch(fold_tr(text))
     if match is None:
         return None
-    return _canonical(match.group(1), match.group(2))
+    return _canonical(*match.groups())
 
 
 def extract_room_codes(text: str) -> list[str]:
@@ -54,12 +72,9 @@ def extract_room_codes(text: str) -> list[str]:
     gives ["A100"]; the caller must check every candidate against the database
     (EntityResolver, step C-09) before using it.
     """
-    folded = fold_tr(text)
     found: list[str] = []
-    for match in _INSIDE.finditer(folded):
-        if _SINGLE_LETTER_BEFORE.search(folded[: match.start()]):
-            continue
-        code = _canonical(match.group(1), match.group(2))
+    for match in _INSIDE.finditer(fold_tr(text)):
+        code = _canonical(*match.groups())
         if code not in found:
             found.append(code)
     return found
