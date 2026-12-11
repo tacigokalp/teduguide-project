@@ -6,7 +6,7 @@ import { api } from '../../api/client';
 import type { Location } from '../../api/types';
 import { ErrorBox, Screen, Spinner } from '../../components/ui';
 import { useAsync } from '../../lib/useAsync';
-import { FloorMap, FloorSwitcher } from '../../map/FloorMap';
+import { FloorMap } from '../../map/FloorMap';
 import { useNavigation } from '../../state/NavigationProvider';
 
 export function MapScreen() {
@@ -33,7 +33,6 @@ export function MapScreen() {
       {floors.error && <ErrorBox message={floors.error.message} onRetry={floors.reload} />}
       {floors.data && (
         <>
-          <FloorSwitcher floors={floors.data} current={floor} onChange={setFloor} />
           {current && (
             <FloorMap
               floor={current}
@@ -42,7 +41,11 @@ export function MapScreen() {
               accuracyM={nav.accuracyM}
               destination={focus}
               onRoomSelect={(l) => void goTo(l)}
-              className="h-[44vh]"
+              floors={floors.data}
+              onFloorChange={setFloor}
+              block={block}
+              fill
+              className="h-[54vh]"
             />
           )}
           <p className="flex items-center gap-2 text-[12px] text-text3">

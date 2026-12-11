@@ -136,8 +136,13 @@
     "notAligned": "Floor not aligned yet",
     "floors": "Floors",
     "floorN": "Floor {{floor}}",
-    "tapHint": "Tap a blue circle to see the room and get a route.",
-    "eyebrow": "TED University"
+    "tapHint": "Tap a room name to see it and get a route. Drag to move along the building.",
+    "eyebrow": "TED University",
+    "locate": "Show me on the map",
+    "roomLabels": "Show room names",
+    "viewing": "Viewing",
+    "youShort": "YOU",
+    "fl": "FL"
   },
   "position": {
     "title": "Where are you?",

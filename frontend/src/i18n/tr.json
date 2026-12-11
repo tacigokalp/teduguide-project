@@ -136,8 +136,13 @@
     "notAligned": "Kat henüz hizalanmadı",
     "floors": "Katlar",
     "floorN": "{{floor}}. kat",
-    "tapHint": "Odayı görmek ve rota almak için mavi daireye dokunun.",
-    "eyebrow": "TED Üniversitesi"
+    "tapHint": "Odayı görmek ve rota almak için adına dokunun. Binada gezinmek için sürükleyin.",
+    "eyebrow": "TED Üniversitesi",
+    "locate": "Beni haritada göster",
+    "roomLabels": "Oda adlarını göster",
+    "viewing": "Görüntülenen",
+    "youShort": "SEN",
+    "fl": "KAT"
   },
   "position": {
     "title": "Neredesiniz?",

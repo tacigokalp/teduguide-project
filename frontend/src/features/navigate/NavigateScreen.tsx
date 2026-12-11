@@ -10,7 +10,7 @@ import type { RouteStep } from '../../api/types';
 import { Icon, type IconName } from '../../components/Icon';
 import { Button, Card, ErrorBox, floorLabel, focus, IconTile, Screen, Spinner, TypeBadge, useFloorName } from '../../components/ui';
 import { useAsync } from '../../lib/useAsync';
-import { FloorMap, FloorSwitcher } from '../../map/FloorMap';
+import { FloorMap } from '../../map/FloorMap';
 import { speak, vibrate } from '../../services/speech';
 import { useOnline } from '../../services/offline';
 import { useNavigation } from '../../state/NavigationProvider';
@@ -185,8 +185,17 @@ export function NavigateScreen({ block = 'D' }: { block?: string }) {
             )
           )}
 
-          <FloorSwitcher floors={floors.data} current={shownFloor} highlight={route.floorsInvolved} onChange={setViewFloor} />
-          <FloorMap floor={current} route={route} position={nav.position} accuracyM={nav.accuracyM} destination={destination} className="h-64" />
+          <FloorMap
+            floor={current}
+            route={route}
+            position={nav.position}
+            accuracyM={nav.accuracyM}
+            destination={destination}
+            floors={floors.data}
+            onFloorChange={setViewFloor}
+            block={block}
+            className="h-[300px]"
+          />
 
           <ol aria-hidden="true" className="-mx-1 flex items-start overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
             {route.steps.map((s, i) => {

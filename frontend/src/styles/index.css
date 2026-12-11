@@ -15,3 +15,88 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- Floor map in the 491 design (src/map/FloorMap.tsx) ---- */
+/* The official plans are white with dark-blue walls: invert them into a dark plan with light walls. */
+.tg-plan {
+  filter: invert(0.92) sepia(0.6) hue-rotate(185deg) saturate(2.6) brightness(0.85) contrast(1.1);
+}
+.tg-map {
+  background: #0d1220 !important;
+}
+.tg-map .leaflet-popup-content-wrapper,
+.tg-map .leaflet-popup-tip {
+  background: #141820;
+  color: #f0f2f5;
+  border: 1px solid rgb(255 255 255 / 0.13);
+}
+.tg-pin {
+  background: none;
+  border: none;
+}
+.tg-pin > span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-weight: 700;
+  pointer-events: auto;
+}
+.tg-room-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #93c5fd;
+  box-shadow: 0 0 0 3px rgb(147 197 253 / 0.2);
+  cursor: pointer;
+}
+.tg-room {
+  font-size: 10px;
+  color: #dbe7ff;
+  text-shadow: 0 0 3px #0d1119, 0 0 6px #0d1119;
+  cursor: pointer;
+}
+.tg-you,
+.tg-dest {
+  transform: translate(-50%, calc(-100% - 14px)) !important;
+  padding: 2px 8px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  color: #080b12;
+  pointer-events: none !important;
+}
+.tg-you {
+  background: #4ade80;
+  box-shadow: 0 4px 14px rgb(34 197 94 / 0.45);
+}
+.tg-dest {
+  background: #f59e0b;
+  box-shadow: 0 4px 14px rgb(245 158 11 / 0.45);
+}
+.tg-shaft-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transform: translate(-15px, -50%) !important;
+  pointer-events: none !important;
+}
+.tg-shaft {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #60a5fa, #3b82f6);
+  color: #fff;
+  font-size: 15px;
+  box-shadow: 0 4px 14px rgb(59 130 246 / 0.5);
+}
+.tg-shaft-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #60a5fa;
+  color: #080b12;
+  font-size: 10px;
+}

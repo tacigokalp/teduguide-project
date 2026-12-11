@@ -13,7 +13,7 @@ import { Button, Card, ErrorBox, floorLabel, Screen, Spinner } from '../../compo
 import { QrScanner } from '../../components/QrScanner';
 import { foldTr } from '../../lib/text';
 import { useAsync } from '../../lib/useAsync';
-import { FloorMap, FloorSwitcher } from '../../map/FloorMap';
+import { FloorMap } from '../../map/FloorMap';
 import { useNavigation } from '../../state/NavigationProvider';
 import { useSettings } from '../../state/settings';
 
@@ -129,11 +129,13 @@ export function PositionScreen({ block = 'D' }: { block?: string }) {
 
       {mode === 'map' && floors.data && current && (
         <>
-          <FloorSwitcher floors={floors.data} current={floor} onChange={setFloor} />
           <FloorMap
             floor={current}
             position={nav.position}
             className="h-[50vh]"
+            floors={floors.data}
+            onFloorChange={setFloor}
+            block={block}
             onMapClick={(x, y) => nav.setManualPosition({ buildingCode: block, floor, x, y })}
           />
           <p className="text-sm text-text2">{t('position.tapMap')}</p>
