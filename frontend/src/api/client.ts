@@ -22,6 +22,8 @@ import type {
   Route,
   RouteRequest,
 } from './types';
+import { findRoomCode } from '../lib/text';
+import { fromLiveHealth, fromLiveLocation, LIVE, LIVE_HEADER, type LiveLocation } from './live';
 
 export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '/api/v1';
 const TIMEOUT_MS = 8000;
@@ -49,7 +51,7 @@ export const adminSession = {
   },
 };
 
-async function rawRequest<T>(method: string, path: string, body?: unknown, auth = false): Promise<T> {
+async function rawRequest<T>(method: string, path: string, body?: unknown, auth = false, live = false): Promise<T> {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   const headers: Record<string, string> = { Accept: 'application/json' };
@@ -60,6 +62,7 @@ async function rawRequest<T>(method: string, path: string, body?: unknown, auth 
     payload = JSON.stringify(body);
   }
   if (auth && tokens) headers.Authorization = `Bearer ${tokens.accessToken}`;
+  if (live) headers[LIVE_HEADER] = '1'; // hybrid mode: the mock worker lets this through to the real backend
   try {
     const res = await fetch(`${API_BASE}${path}`, { method, headers, body: payload, signal: ctrl.signal });
     if (res.status === 204) return undefined as T;
@@ -78,13 +81,13 @@ async function rawRequest<T>(method: string, path: string, body?: unknown, auth 
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown, auth = false): Promise<T> {
+async function request<T>(method: string, path: string, body?: unknown, auth = false, live = false): Promise<T> {
   try {
-    return await rawRequest<T>(method, path, body, auth);
+    return await rawRequest<T>(method, path, body, auth, live);
   } catch (e) {
     if (!(e instanceof ApiError)) throw e;
     // one retry for GET on network/timeout/5xx
-    if (method === 'GET' && (e.status === 0 || e.status >= 500)) return rawRequest<T>(method, path, body, auth);
+    if (method === 'GET' && (e.status === 0 || e.status >= 500)) return rawRequest<T>(method, path, body, auth, live);
     // admin: refresh the access token once on 401
     if (auth && e.status === 401 && tokens) {
       try {
@@ -106,12 +109,34 @@ const q = (params: Record<string, string | number | undefined>) => {
   return str ? `?${str}` : '';
 };
 
+function liveSearch(text: string, opts: { type?: string; building?: string; limit?: number }) {
+  return request<LiveLocation[]>('GET', `/locations/search${q({ q: text, ...opts })}`, undefined, false, true).then((rows) =>
+    rows.map(fromLiveLocation),
+  );
+}
+
 export const api = {
-  health: () => request<Health>('GET', '/health'),
-  query: (body: QueryRequest) => request<QueryResponse>('POST', '/query', body),
+  health: () =>
+    LIVE.has('health')
+      ? request<Parameters<typeof fromLiveHealth>[0]>('GET', '/health', undefined, false, true).then(fromLiveHealth)
+      : request<Health>('GET', '/health'),
+  query: async (body: QueryRequest) => {
+    const res = await request<QueryResponse>('POST', '/query', body, false, LIVE.has('query'));
+    // Until the backend has POST /query (S-11): understand the sentence locally, but take the
+    // rooms from the backend's real search (S-07).
+    if (LIVE.has('search') && !LIVE.has('query')) {
+      const text = findRoomCode(body.text) ?? body.text; // a code in the sentence, else the student's own words
+      const live = await liveSearch(text, { limit: 10 }).catch(() => null);
+      if (live) return { ...res, results: live, verified: live.length > 0 || (res.people?.length ?? 0) > 0 };
+    }
+    return res;
+  },
   search: (text: string, opts: { type?: string; building?: string; limit?: number } = {}) =>
-    request<Location[]>('GET', `/locations/search${q({ q: text, ...opts })}`),
-  location: (id: number) => request<Location>('GET', `/locations/${id}`),
+    LIVE.has('search') ? liveSearch(text, opts) : request<Location[]>('GET', `/locations/search${q({ q: text, ...opts })}`),
+  location: (id: number) =>
+    id < 0 // a room only the backend knows (see fromLiveLocation)
+      ? request<LiveLocation>('GET', `/locations/${Math.abs(id)}`, undefined, false, true).then(fromLiveLocation)
+      : request<Location>('GET', `/locations/${id}`),
   person: (id: number) => request<Person>('GET', `/people/${id}`),
   buildings: () => request<Building[]>('GET', '/buildings'),
   floors: (code: string) => request<Floor[]>('GET', `/buildings/${code}/floors`),
