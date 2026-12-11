@@ -72,6 +72,23 @@ class SurveyCsvTest {
         assertEquals(3, s.scans)
     }
 
+    @Test
+    fun scansOfCountsOnlyThatLabelAndOnlyOncePerScan() {
+        val lines = listOf(
+            SurveyCsv.HEADER,
+            SurveyCsv.line("P1", 0, 1000, "d", "00:00:00:00:00:01", "", -50, 2412),
+            SurveyCsv.line("P1", 0, 1000, "d", "00:00:00:00:00:02", "", -60, 2412), // same scan, 2nd access point
+            SurveyCsv.line("P1", 0, 2000, "d", "00:00:00:00:00:01", "", -51, 2412),
+            SurveyCsv.line("P1B", 0, 3000, "d", "00:00:00:00:00:01", "", -70, 2412), // other label, similar name
+            "",
+        )
+        assertEquals(2, SurveyCsv.scansOf(lines, "P1"))
+        assertEquals(1, SurveyCsv.scansOf(lines, "P1B"))
+        assertEquals(0, SurveyCsv.scansOf(lines, "P2"))
+        assertEquals(0, SurveyCsv.scansOf(emptyList(), "P1"))
+        assertEquals(0, SurveyCsv.scansOf(listOf(SurveyCsv.HEADER), "P1"))
+    }
+
     /** A small CSV reader for the tests: understands quotes. */
     private fun parse(line: String): List<String> {
         val out = ArrayList<String>()

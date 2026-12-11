@@ -58,6 +58,10 @@ enum class Msg(val tr: String, val en: String) {
         "✔ %s kaydedildi.\n%d ölçüm, %d WiFi cihazı bulundu.\nSıradaki noktaya geç.",
         "✔ %s saved.\n%d scans, %d WiFi devices found.\nGo to the next point.",
     ),
+    SAVED_AGAIN(
+        "ℹ %s daha önce de ölçülmüştü, şimdi toplam %d tarama var. Başka bir yerde ölçtüysen \"Son noktayı sil\"e bas.",
+        "ℹ %s was measured before, now %d scans in total. If this was a different spot, press \"Delete last point\".",
+    ),
     NOTHING_TO_DELETE("Silinecek bir şey yok.", "Nothing to delete."),
     SURE("Emin misin?", "Are you sure?"),
     SURE_NAMED(

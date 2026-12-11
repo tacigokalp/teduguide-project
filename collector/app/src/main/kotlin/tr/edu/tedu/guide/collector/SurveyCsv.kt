@@ -80,6 +80,13 @@ object SurveyCsv {
         return Stats(rows.size, points.size, scans.size)
     }
 
+    /** How many scans of this label are already in the file (a scan = one timestamp). */
+    fun scansOf(lines: List<String>, label: String): Int =
+        lines.filter { it != HEADER && it.substringBefore(',') == label }
+            .map { field(it, 4) }
+            .toSet()
+            .size
+
     /** The n-th field of a line written by [line] (fields before ssid never hold a comma). */
     private fun field(line: String, index: Int): String = line.split(',').getOrElse(index) { "" }
 }

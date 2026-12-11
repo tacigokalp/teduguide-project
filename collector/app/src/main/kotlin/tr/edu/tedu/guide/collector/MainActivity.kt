@@ -338,9 +338,11 @@ class MainActivity : Activity() {
             say(s(Msg.NOT_SAVED, SCANS, fresh), Tone.BAD)
             return
         }
+        val before = SurveyCsv.scansOf(if (file.exists()) file.readLines() else emptyList(), label)
         append(rows)
         val heard = rows.map { it.split(',')[6] }.toSet().size
-        say(s(Msg.SAVED, label, SCANS, heard), Tone.GOOD)
+        val note = if (before > 0) "\n" + s(Msg.SAVED_AGAIN, label, before + SCANS) else ""
+        say(s(Msg.SAVED, label, SCANS, heard) + note, Tone.GOOD)
     }
 
     // ------------------------------------------------------------------ file

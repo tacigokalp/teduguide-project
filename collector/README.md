@@ -31,6 +31,8 @@ gradle :app:assembleDebug          # app/build/outputs/apk/debug/app-debug.apk
 2. Pick the floor with + / − (0 = ground, -1 = basement). Hold the phone at hand height. Press **ÖLÇ**.
 3. Turn around and press **ÖLÇ** again with the same label (your body blocks the signal).
 4. Wrong label? **Son noktayı sil** removes the rows of the last saved point.
+   If the label was already measured, the green box adds a note ("ℹ D0-C2 was measured before, now 20 scans in total").
+   It only warns: measuring the same point twice (e.g. turning around) is fine, but a wrong label at another spot is not.
 
 The screen has a **TR | EN** switch (top right); the app starts in the phone's language.
 Delete asks "Are you sure?" first.
