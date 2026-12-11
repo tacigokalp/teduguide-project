@@ -146,7 +146,13 @@
     "no3d": "3D is not available on this device. Switch to 2D.",
     "viewLabel": "Map view",
     "onThisFloor": "On floor {{floor}}",
-    "filterRooms": "Enter the name of the room"
+    "filterRooms": "Enter the name of the room",
+    "views": {
+      "simple": "Map",
+      "2d": "Plan",
+      "3d": "3D"
+    },
+    "startLabel": "{{code}} → START"
   },
   "position": {
     "title": "Where are you?",
@@ -195,7 +201,15 @@
     "fl": "fl",
     "accuracy": "accuracy",
     "manual": "manual",
-    "destination": "Destination"
+    "destination": "Destination",
+    "tl": {
+      "start": "Start",
+      "end": "End",
+      "corridor": "corridor",
+      "stairs": "stairs",
+      "lift": "lift",
+      "label": "Route overview"
+    }
   },
   "arrived": {
     "title": "You have arrived",
@@ -232,15 +246,15 @@
     "consentGranted": "Position allowed (map, QR code, WiFi in the Android app).",
     "consentManual": "Manual position only.",
     "changeConsent": "Change privacy choice",
-    "mapStyle": "Map style (2D)",
-    "map3d": "3D map",
+    "mapStyle": "Plan style",
     "map3dHint": "Show floors in 3D when the device supports it. Drag to turn, pinch to zoom.",
     "themes": {
       "blueprint": "Blueprint",
       "light": "Clean light",
       "neon": "Neon night",
       "slate": "Slate & green"
-    }
+    },
+    "mapView": "Map view"
   },
   "admin": {
     "title": "Admin",

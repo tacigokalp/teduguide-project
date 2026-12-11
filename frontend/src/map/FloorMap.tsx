@@ -34,7 +34,8 @@ import { useTranslation } from 'react-i18next';
 import { Circle, CircleMarker, ImageOverlay, MapContainer, Marker, Polyline, Popup, useMap, useMapEvents } from 'react-leaflet';
 import type { Floor, Location, Position, Route } from '../api/types';
 import { Icon } from '../components/Icon';
-import { useOptionalSettings, type MapTheme } from '../state/settings';
+import { MAP_VIEWS, useOptionalSettings, type MapTheme, type MapView } from '../state/settings';
+import { SchematicMap } from './SchematicMap';
 
 export const COLORS = { route: '#60a5fa', routeGlow: '#3b82f6', room: '#93c5fd', you: '#22c55e', dest: '#f59e0b' };
 
@@ -172,7 +173,9 @@ export function FloorMap({
   const settingsCtx = useOptionalSettings();
   const theme: MapTheme = settingsCtx?.settings.mapTheme ?? 'blueprint';
   const has3d = useMemo(() => allow3d && canUse3d(), [allow3d]);
-  const view: '2d' | '3d' = has3d && (settingsCtx?.settings.mapView ?? '2d') === '3d' ? '3d' : '2d';
+  // Without settings (component tests) the official plan is shown; in the app the prototype's simple map.
+  const wanted: MapView = settingsCtx?.settings.mapView ?? '2d';
+  const view: MapView = wanted === '3d' && !has3d ? 'simple' : wanted;
   const tc = THEME_COLORS[theme];
   const bounds = useMemo<L.LatLngBoundsExpression>(() => floor.bounds, [floor.bounds]);
   const layers = useMemo(() => routeLayersByFloor(route), [route]);
@@ -192,7 +195,9 @@ export function FloorMap({
 
   return (
     <div data-map-theme={theme} className={`relative overflow-hidden rounded-[14px] border border-line bg-bg2 ${className}`} data-testid="floor-map">
-      {view === '3d' ? (
+      {view === 'simple' ? (
+        <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
+      ) : view === '3d' ? (
         <Suspense fallback={<p className="flex h-full items-center justify-center font-mono text-xs text-text2">{t('common.loading')}</p>}>
           <Map3D floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
         </Suspense>
@@ -316,26 +321,28 @@ export function FloorMap({
       </MapContainer>
       )}
 
-      <div className="pointer-events-none absolute left-2.5 top-2.5 z-[600] rounded-[10px] border border-line bg-bg/90 px-2.5 py-1.5 backdrop-blur">
-        <p className="text-[8.5px] font-bold uppercase tracking-[0.08em] text-text3">{t('map.viewing')}</p>
-        <p className="text-[11.5px] font-semibold text-text">
+      <div
+        className={`pointer-events-none absolute z-[600] ${view === 'simple' ? 'left-3.5 top-3' : 'left-2.5 top-2.5 rounded-[10px] border border-line bg-bg/90 px-2.5 py-1.5 backdrop-blur'}`}
+      >
+        <p className={`font-bold uppercase tracking-[0.08em] text-text3 ${view === 'simple' ? 'text-[10px]' : 'text-[8.5px]'}`}>{t('map.viewing')}</p>
+        <p className={`font-semibold text-text ${view === 'simple' ? 'text-[13px]' : 'text-[11.5px]'}`}>
           {t('common.block', { block })} · {floorName}
         </p>
       </div>
 
-      {has3d && settingsCtx && (
+      {settingsCtx && (
         <div role="group" aria-label={t('map.viewLabel')} className="absolute bottom-2.5 left-2.5 z-[600] flex rounded-[10px] border border-line bg-bg/90 p-0.5 backdrop-blur">
-          {(['2d', '3d'] as const).map((v) => (
+          {MAP_VIEWS.filter((v) => v !== '3d' || has3d).map((v) => (
             <button
               key={v}
               type="button"
               aria-pressed={view === v}
               onClick={() => settingsCtx.update({ mapView: v })}
-              className={`h-8 min-w-[40px] rounded-lg px-2 font-mono text-[11px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
+              className={`h-8 min-w-[40px] rounded-lg px-2 text-[11px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
                 view === v ? 'bg-text text-bg' : 'text-text2 hover:text-text'
               }`}
             >
-              {v.toUpperCase()}
+              {t(`map.views.${v}`)}
             </button>
           ))}
         </div>
@@ -343,9 +350,8 @@ export function FloorMap({
 
       {floors && onFloorChange && (
         <div className="absolute right-2.5 top-2.5 z-[600] flex flex-col items-center gap-1.5">
-          <span aria-hidden="true" className="flex h-7 w-7 flex-col items-center justify-center rounded-full border border-line bg-bg/90 text-[8px] font-bold leading-none text-text2">
-            N
-            <span className="text-[9px]">▲</span>
+          <span aria-hidden="true" className="font-mono text-[11px] text-text3">
+            N ↑
           </span>
           <FloorSwitcher
             floors={floors}
@@ -381,7 +387,7 @@ export function FloorSwitcher({
     <div
       role="group"
       aria-label={t('map.floors')}
-      className={vertical ? 'flex flex-col gap-1 rounded-xl border border-line bg-bg/90 p-1 backdrop-blur' : 'flex gap-1.5'}
+      className={vertical ? 'flex flex-col gap-1' : 'flex gap-1.5'}
     >
       {[...floors]
         .sort((a, b) => b.floor - a.floor)
@@ -390,13 +396,13 @@ export function FloorSwitcher({
           const isTarget = target === f.floor;
           const onRoute = highlight.includes(f.floor);
           const look = active
-            ? 'bg-green text-bg'
+            ? 'bg-green text-black'
             : isTarget
-              ? 'bg-orange text-bg'
-              : onRoute
-                ? 'bg-blue/25 text-[#93c5fd]'
-                : vertical
-                  ? 'text-text2 hover:bg-cardHi'
+              ? 'bg-orange text-black'
+              : vertical
+                ? `bg-white/5 backdrop-blur hover:bg-white/10 ${onRoute ? 'text-[#93c5fd]' : 'text-text3'}`
+                : onRoute
+                  ? 'bg-blue/25 text-[#93c5fd]'
                   : 'border border-line bg-card text-text2';
           return (
             <button
@@ -406,10 +412,10 @@ export function FloorSwitcher({
               aria-label={t('map.floorN', { floor: f.label })}
               onClick={() => onChange(f.floor)}
               className={`font-mono text-[12px] font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
-                vertical ? 'h-8 w-9 rounded-lg' : 'min-h-touch min-w-0 flex-1 rounded-xl'
+                vertical ? 'h-7 w-7 rounded-md text-[11px]' : 'min-h-touch min-w-0 flex-1 rounded-xl'
               } ${look}`}
             >
-              {f.label}
+              {vertical ? (f.floor < 0 ? `B${-f.floor}` : String(f.floor)) : f.label}
             </button>
           );
         })}

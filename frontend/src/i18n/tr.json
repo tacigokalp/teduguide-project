@@ -146,7 +146,13 @@
     "no3d": "Bu cihazda 3D kullanılamıyor. 2D görünüme geçin.",
     "viewLabel": "Harita görünümü",
     "onThisFloor": "{{floor}}. katta",
-    "filterRooms": "Oda adını yazın"
+    "filterRooms": "Oda adını yazın",
+    "views": {
+      "simple": "Harita",
+      "2d": "Plan",
+      "3d": "3D"
+    },
+    "startLabel": "{{code}} → BAŞLANGIÇ"
   },
   "position": {
     "title": "Neredesiniz?",
@@ -195,7 +201,15 @@
     "fl": "kat",
     "accuracy": "doğruluk",
     "manual": "elle",
-    "destination": "Hedef"
+    "destination": "Hedef",
+    "tl": {
+      "start": "Başlangıç",
+      "end": "Varış",
+      "corridor": "koridor",
+      "stairs": "merdiven",
+      "lift": "asansör",
+      "label": "Rota özeti"
+    }
   },
   "arrived": {
     "title": "Vardınız",
@@ -232,15 +246,15 @@
     "consentGranted": "Konuma izin verildi (harita, QR kod, Android uygulamasında WiFi).",
     "consentManual": "Yalnızca elle konum.",
     "changeConsent": "Gizlilik seçimini değiştir",
-    "mapStyle": "Harita stili (2D)",
-    "map3d": "3D harita",
+    "mapStyle": "Plan stili",
     "map3dHint": "Cihaz destekliyorsa katları 3D göster. Döndürmek için sürükleyin, yakınlaştırmak için iki parmak kullanın.",
     "themes": {
       "blueprint": "Mavi plan",
       "light": "Açık",
       "neon": "Neon gece",
       "slate": "Gri ve yeşil"
-    }
+    },
+    "mapView": "Harita görünümü"
   },
   "admin": {
     "title": "Yönetim",

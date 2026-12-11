@@ -7,6 +7,9 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 
 export type Consent = 'unknown' | 'granted' | 'manual';
 
+export type MapView = 'simple' | '2d' | '3d';
+export const MAP_VIEWS: MapView[] = ['simple', '2d', '3d'];
+
 export type MapTheme = 'blueprint' | 'light' | 'neon' | 'slate';
 export const MAP_THEMES: MapTheme[] = ['blueprint', 'light', 'neon', 'slate'];
 
@@ -16,11 +19,12 @@ export interface Settings {
   voice: boolean;
   haptics: boolean;
   mapTheme: MapTheme;
-  mapView: '2d' | '3d';
+  /** simple = the 491 prototype's map (default), 2d = the official plan, 3d = extruded walls */
+  mapView: MapView;
 }
 
 const KEY = 'tg.settings';
-export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false, voice: false, haptics: true, mapTheme: 'blueprint', mapView: '3d' };
+export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false, voice: false, haptics: true, mapTheme: 'blueprint', mapView: 'simple' };
 
 function load(): Settings {
   try {

@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../../api/client';
-import type { RouteStep } from '../../api/types';
+import type { Route, RouteStep } from '../../api/types';
 import { Icon, type IconName } from '../../components/Icon';
 import { Button, Card, ErrorBox, floorLabel, focus, IconTile, Screen, Spinner, TypeBadge, useFloorName } from '../../components/ui';
 import { useAsync } from '../../lib/useAsync';
@@ -15,6 +15,7 @@ import { speak, vibrate } from '../../services/speech';
 import { useOnline } from '../../services/offline';
 import { useNavigation } from '../../state/NavigationProvider';
 import { useSettings } from '../../state/settings';
+import campus from '../../data/campus.D.json';
 
 const ICON: Record<RouteStep['type'], IconName> = { walk: 'up', turn: 'turn-r', stairs: 'stairs', elevator: 'elev', arrive: 'flag' };
 
@@ -197,30 +198,7 @@ export function NavigateScreen({ block = 'D' }: { block?: string }) {
             className="h-[340px]"
           />
 
-          <ol aria-hidden="true" className="-mx-1 flex items-start overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-            {route.steps.map((s, i) => {
-              const done = state.status !== 'ROUTE_READY' && i < state.stepIndex;
-              const now = state.status !== 'ROUTE_READY' && i === state.stepIndex;
-              const big = s.type === 'stairs' || s.type === 'elevator';
-              return (
-                <li key={s.index} className="flex min-w-0 flex-1 items-start">
-                  <span className="flex min-w-[46px] flex-col items-center">
-                    {big ? (
-                      <span className="flex h-[26px] w-[26px] items-center justify-center rounded-[7px] bg-blue/15 text-blue shadow-[0_0_0_3px_rgba(59,130,246,0.14)]">
-                        <Icon name={stepIcon(s)} size={13} />
-                      </span>
-                    ) : (
-                      <span
-                        className={`my-2 h-2.5 w-2.5 rounded-full ${i === 0 ? 'bg-green' : s.type === 'arrive' ? 'bg-orange' : now ? 'bg-red' : done ? 'bg-text3' : 'bg-text2'}`}
-                      />
-                    )}
-                    <span className={`mt-1 font-mono text-[9px] ${now ? 'text-text' : 'text-text3'}`}>{s.distanceM >= 1 ? `${Math.round(s.distanceM)} m` : floorLabel(s.floor)}</span>
-                  </span>
-                  {i < route.steps.length - 1 && <span className="mt-3 h-px min-w-[6px] flex-1 border-t border-dashed border-lineHi" />}
-                </li>
-              );
-            })}
-          </ol>
+          <RouteTimeline route={route} destinationCode={destination.code} />
 
           <div className="grid grid-cols-3 gap-2">
             <Stat big={t('navigate.minutes', { min: Math.max(1, Math.round(route.etaSec / 60)) })} small={t('navigate.arrival')} />
@@ -325,5 +303,83 @@ function Stat({ big, small, green = false }: { big: string; small: string; green
       <p className={`text-[12.5px] font-bold ${green ? 'text-green' : 'text-text'}`}>{big}</p>
       <p className="mt-0.5 text-[9.5px] text-text3">{small}</p>
     </div>
+  );
+}
+
+type TimelineNode = { kind: 'start' | 'corridor' | 'stairs' | 'elevator' | 'end'; label: string; sub: string };
+
+const floorTag = (f: number) => (f < 0 ? `FB${-f}` : `F${f}`);
+
+/** The route in a few words, like the prototype: start, corridors with metres, stairs/lift, end. */
+export function summariseRoute(route: Route, startCode: string | null, destinationCode: string, words: { start: string; end: string; corridor: string; stairs: string; lift: string }): TimelineNode[] {
+  const out: TimelineNode[] = [{ kind: 'start', label: startCode ?? words.start, sub: words.start }];
+  let walked = 0;
+  const flush = () => {
+    if (walked >= 1) out.push({ kind: 'corridor', label: words.corridor, sub: `${Math.round(walked)} m` });
+    walked = 0;
+  };
+  route.steps.forEach((s, i) => {
+    if (s.type === 'walk' || s.type === 'turn') walked += s.distanceM;
+    else if (s.type === 'stairs' || s.type === 'elevator') {
+      const to = route.steps.slice(i + 1).find((n) => n.floor !== s.floor)?.floor ?? s.floor;
+      flush();
+      const d = to - s.floor;
+      out.push({ kind: s.type, label: `${s.type === 'elevator' ? words.lift : words.stairs} ${d > 0 ? '↑' : '↓'}${Math.abs(d)}`, sub: `${floorTag(s.floor)}→${floorTag(to)}` });
+    }
+  });
+  flush();
+  out.push({ kind: 'end', label: destinationCode, sub: words.end });
+  return out;
+}
+
+function nearestRoomCode(route: Route): string | null {
+  const first = route.steps[0];
+  if (!first?.polyline.length) return null;
+  const [x, y] = first.polyline[0];
+  let best: { code: string; d: number } | null = null;
+  for (const l of campus.locations) {
+    if (l.floor !== first.floor) continue;
+    const d = Math.hypot(l.x - x, l.y - y);
+    if (!best || d < best.d) best = { code: l.code, d };
+  }
+  return best && best.d < 12 ? best.code : null;
+}
+
+function RouteTimeline({ route, destinationCode }: { route: Route; destinationCode: string }) {
+  const { t } = useTranslation();
+  const nodes = useMemo(
+    () =>
+      summariseRoute(route, nearestRoomCode(route), destinationCode, {
+        start: t('navigate.tl.start'),
+        end: t('navigate.tl.end'),
+        corridor: t('navigate.tl.corridor'),
+        stairs: t('navigate.tl.stairs'),
+        lift: t('navigate.tl.lift'),
+      }),
+    [route, destinationCode, t],
+  );
+  return (
+    <ol aria-label={t('navigate.tl.label')} className="-mx-1 flex items-start overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      {nodes.map((n, i) => (
+        <li key={i} className="flex min-w-0 flex-1 items-start">
+          <span className="flex min-w-[58px] flex-col items-center text-center">
+            {n.kind === 'stairs' || n.kind === 'elevator' ? (
+              <span className="flex h-[30px] w-[30px] items-center justify-center rounded-lg bg-blue/15 text-blue">
+                <Icon name={n.kind === 'elevator' ? 'elev' : 'stairs'} size={15} />
+              </span>
+            ) : (
+              <span
+                className={`my-[7px] h-4 w-4 rounded-full ${
+                  n.kind === 'start' ? 'bg-green shadow-[0_0_0_5px_rgba(34,197,94,0.2)]' : n.kind === 'end' ? 'bg-orange shadow-[0_0_0_5px_rgba(245,158,11,0.2)]' : 'bg-[#4b5468]'
+                }`}
+              />
+            )}
+            <span className="mt-1.5 whitespace-nowrap text-[12.5px] font-semibold text-text">{n.label}</span>
+            <span className="whitespace-nowrap font-mono text-[10.5px] text-text3">{n.sub}</span>
+          </span>
+          {i < nodes.length - 1 && <span aria-hidden="true" className="mt-[15px] h-px min-w-[8px] flex-1 border-t border-dashed border-lineHi" />}
+        </li>
+      ))}
+    </ol>
   );
 }
