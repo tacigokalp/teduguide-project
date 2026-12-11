@@ -50,6 +50,7 @@ class VerifiedResult(BaseModel):
     person: PersonRecord | None = Field(default=None, exclude=True)
     person_options: list[PersonRecord] = Field(default_factory=list, exclude=True)
     asked: str | None = Field(default=None, exclude=True)
+    accessible_unmet: bool = Field(default=False, exclude=True)
 
 
 class ValidationLayer:
@@ -75,6 +76,7 @@ class ValidationLayer:
                 results=[_item(p) for p in places],
                 places=places,
                 person=person,
+                accessible_unmet=resolution.accessible_unmet,
             )
 
         if resolution.kind == "ambiguous" and (places or resolution.people):
