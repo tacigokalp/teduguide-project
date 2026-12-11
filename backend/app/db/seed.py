@@ -59,6 +59,12 @@ def validate_seed(data: dict[str, Any]) -> None:
             raise ValueError(f"location {loc['code']}: unknown floor level {loc['level']}")
         if loc.get("door") and loc["door"] not in refs:
             raise ValueError(f"location {loc['code']}: unknown door node {loc['door']}")
+    names = [p["full_name"] for p in data.get("people", [])]
+    if len(names) != len(set(names)):
+        raise ValueError("people names must be unique in the seed file")
+    for person in data.get("people", []):
+        if person["office"] not in codes:
+            raise ValueError(f"person {person['full_name']}: unknown office {person['office']}")
 
 
 def _point(x: float, y: float) -> WKTElement:
@@ -126,6 +132,7 @@ async def seed(session: AsyncSession, data: dict[str, Any]) -> None:
         else:
             await session.execute(update(NavEdge).where(NavEdge.id == found).values(**values))
 
+    location_ids: dict[str, int] = {}
     for loc in data["locations"]:
         values = {
             "floor_id": floor_ids[loc["level"]],
@@ -140,7 +147,28 @@ async def seed(session: AsyncSession, data: dict[str, Any]) -> None:
             # The same function that will fold the user's search text (A-05).
             "search_text": fold_tr(f"{loc['code']} {loc['name']} {loc.get('name_tr') or ''}"),
         }
-        await _upsert(session, Location, values, [Location.code])
+        location_ids[loc["code"]] = await _upsert(session, Location, values, [Location.code])
+
+    # People have no unique column either: we find them by name.
+    for person in data.get("people", []):
+        values = {
+            "full_name": person["full_name"],
+            "title": person.get("title"),
+            "role": person.get("role"),
+            "department": person.get("department"),
+            "faculty": person.get("faculty"),
+            "email": person.get("email"),
+            "office_hours": person.get("office_hours"),
+            "location_id": location_ids[person["office"]],
+            "search_text": fold_tr(f"{person.get('title') or ''} {person['full_name']}"),
+        }
+        found = await session.scalar(
+            select(Person.id).where(Person.full_name == person["full_name"])
+        )
+        if found is None:
+            await session.execute(pg_insert(Person).values(**values))
+        else:
+            await session.execute(update(Person).where(Person.id == found).values(**values))
 
 
 COUNTED = [Building, Floor, NavNode, NavEdge, Location, Person, AccessPoint, AdminUser]

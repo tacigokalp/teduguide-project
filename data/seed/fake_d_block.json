@@ -410,6 +410,11 @@
       "y": 8.0,
       "door": "D2-C3",
       "accessible": true
-    }
+    },
+    {"code": "D-LIB", "level": 0, "name": "Library", "name_tr": "Kütüphane", "type": "facility", "subtype": null, "x": 40.0, "y": 22.0, "door": "D0-C2", "accessible": true}
+  ],
+  "people": [
+    {"full_name": "Çapın", "title": "Prof.", "role": "Faculty member", "email": "capin@example.com", "office": "D102", "office_hours": {"mon": "10:00-12:00"}},
+    {"full_name": "Deniz Örnek", "title": "Dr.", "role": "Instructor", "email": "deniz.ornek@example.com", "office": "D203"}
   ]
 }

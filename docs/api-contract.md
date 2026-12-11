@@ -37,6 +37,12 @@ Example of a list: `[Location, Location]` means "a list with two rooms in it".
 - `code` is the room number. `type` is `classroom`, `office`, `lab`, `wc` and so on.
 - `x` and `y` are metres on the floor plan (origin bottom-left, y goes up). Floor numbers are integers: ground floor `0`, the roof is `5`.
 
+**Person** (one staff member):
+```json
+{"personId": 7, "fullName": "Çapın", "title": "Prof.", "role": "Faculty member", "department": null, "faculty": null, "email": "capin@example.com", "officeHours": {"mon": "10:00-12:00"}, "locationId": 123}
+```
+- `locationId` is the office; ask `/locations/{id}` for the room. Everything except `personId` and `fullName` can be `null`.
+
 **Origin** (where the user is now). The phone sends **one** of these:
 - `{"nodeId": 8841}`: a point of our walking map (best choice: no coordinates leave the phone).
 - `{"locationId": 123}`: the user picked a room from the list as the starting point.
@@ -62,6 +68,7 @@ Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged 
 `GET /api/v1/locations/search?q=capin`
 - `q` is the text the user typed. It also finds `Çapın` when you type `capin` (Turkish letters are ignored).
 - Optional: `&type=classroom`, `&building=D`, `&limit=10` (maximum results).
+- A person is found by **whole words** of the name only (`capin` finds Prof. Çapın, `cap` does not). The result is the **Location** of their office.
 - You get **a list of Locations**, best match first:
 ```json
 [{"locationId": 123, "code": "D232", "name": "Classroom D232", "type": "classroom", "building": "D", "floor": 2, "x": 14.2, "y": 7.9, "accessible": true}]
