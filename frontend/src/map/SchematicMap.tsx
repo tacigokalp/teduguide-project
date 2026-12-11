@@ -38,9 +38,11 @@ export interface SchematicMapProps {
   destination?: Location | null;
   rooms?: Location[];
   onRoomSelect?: (loc: Location) => void;
+  /** Tap on the map (metres), e.g. "I am here" on the position screen. */
+  onMapClick?: (x: number, y: number) => void;
 }
 
-export function SchematicMap({ floor, route, position, destination, rooms = [], onRoomSelect }: SchematicMapProps) {
+export function SchematicMap({ floor, route, position, destination, rooms = [], onRoomSelect, onMapClick }: SchematicMapProps) {
   const { t, i18n } = useTranslation();
   const tr = i18n.language.startsWith('tr');
   const box = useRef<HTMLDivElement>(null);
@@ -116,14 +118,17 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
   // drag to move, wheel / pinch to zoom
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const pinch = useRef(0);
+  const tap = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const onDown = (e: React.PointerEvent) => {
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    tap.current = pointers.current.size === 1 ? { x: e.clientX, y: e.clientY, moved: false } : null;
   };
   const onMove = (e: React.PointerEvent) => {
     const prev = pointers.current.get(e.pointerId);
     if (!prev) return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (tap.current && Math.hypot(e.clientX - tap.current.x, e.clientY - tap.current.y) > 6) tap.current.moved = true;
     if (pointers.current.size === 1) {
       setView((v) => ({ ...v, cx: v.cx - (e.clientX - prev.x) / k, cy: v.cy + (e.clientY - prev.y) / k }));
     } else if (pointers.current.size === 2) {
@@ -134,6 +139,11 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
     }
   };
   const onUp = (e: React.PointerEvent) => {
+    if (onMapClick && tap.current && !tap.current.moved && pointers.current.size === 1) {
+      const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      onMapClick(view.cx + (e.clientX - r.left - size.w / 2) / k, view.cy - (e.clientY - r.top - size.h / 2) / k);
+    }
+    tap.current = null;
     pointers.current.delete(e.pointerId);
     if (pointers.current.size < 2) pinch.current = 0;
   };

@@ -197,7 +197,7 @@ export function GraphEditor({ block = 'D' }: { block?: string }) {
         ))}
       </div>
       {current && (
-        <FloorMap floor={current} rooms={rooms.data ?? []} onMapClick={addNode} className="h-[60vh]">
+        <FloorMap floor={current} rooms={rooms.data ?? []} onMapClick={addNode} className="h-[60vh]" plan>
           {graph.edges.map((e, i) => {
             const a = byId.get(e.from);
             const b = byId.get(e.to);

@@ -34,7 +34,7 @@ import { useTranslation } from 'react-i18next';
 import { Circle, CircleMarker, ImageOverlay, MapContainer, Marker, Polyline, Popup, useMap, useMapEvents } from 'react-leaflet';
 import type { Floor, Location, Position, Route } from '../api/types';
 import { Icon } from '../components/Icon';
-import { MAP_VIEWS, useOptionalSettings, type MapTheme, type MapView } from '../state/settings';
+import { MAP_VIEWS, useOptionalSettings, type MapTheme } from '../state/settings';
 import { SchematicMap } from './SchematicMap';
 
 export const COLORS = { route: '#60a5fa', routeGlow: '#3b82f6', room: '#93c5fd', you: '#22c55e', dest: '#f59e0b' };
@@ -148,6 +148,8 @@ export interface FloorMapProps {
   fill?: boolean;
   /** Offer the 3D view (not where you tap the map to set your position). */
   allow3d?: boolean;
+  /** Always the official plan (graph editor: its node layers are drawn on Leaflet). */
+  plan?: boolean;
 }
 
 export function FloorMap({
@@ -166,6 +168,7 @@ export function FloorMap({
   block = 'D',
   fill = false,
   allow3d = true,
+  plan = false,
 }: FloorMapProps) {
   const { t, i18n } = useTranslation();
   const tr = i18n.language.startsWith('tr');
@@ -173,9 +176,10 @@ export function FloorMap({
   const settingsCtx = useOptionalSettings();
   const theme: MapTheme = settingsCtx?.settings.mapTheme ?? 'blueprint';
   const has3d = useMemo(() => allow3d && canUse3d(), [allow3d]);
-  // Without settings (component tests) the official plan is shown; in the app the prototype's simple map.
-  const wanted: MapView = settingsCtx?.settings.mapView ?? '2d';
-  const view: MapView = wanted === '3d' && !has3d ? 'simple' : wanted;
+  // In the app: the prototype's simple map (or 3D). The Leaflet plan is only used where there are no
+  // settings (the map's own component tests) and by the graph editor.
+  const wanted: 'simple' | '2d' | '3d' = plan ? '2d' : settingsCtx?.settings.mapView ?? '2d';
+  const view = wanted === '3d' && !has3d ? 'simple' : wanted;
   const tc = THEME_COLORS[theme];
   const bounds = useMemo<L.LatLngBoundsExpression>(() => floor.bounds, [floor.bounds]);
   const layers = useMemo(() => routeLayersByFloor(route), [route]);
@@ -196,7 +200,7 @@ export function FloorMap({
   return (
     <div data-map-theme={theme} className={`relative overflow-hidden rounded-[14px] border border-line bg-bg2 ${className}`} data-testid="floor-map">
       {view === 'simple' ? (
-        <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
+        <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} />
       ) : view === '3d' ? (
         <Suspense fallback={<p className="flex h-full items-center justify-center font-mono text-xs text-text2">{t('common.loading')}</p>}>
           <Map3D floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
@@ -330,7 +334,7 @@ export function FloorMap({
         </p>
       </div>
 
-      {settingsCtx && (
+      {settingsCtx && has3d && !plan && (
         <div role="group" aria-label={t('map.viewLabel')} className="absolute bottom-2.5 left-2.5 z-[600] flex rounded-[10px] border border-line bg-bg/90 p-0.5 backdrop-blur">
           {MAP_VIEWS.filter((v) => v !== '3d' || has3d).map((v) => (
             <button

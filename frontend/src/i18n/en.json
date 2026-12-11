@@ -149,7 +149,6 @@
     "filterRooms": "Enter the name of the room",
     "views": {
       "simple": "Map",
-      "2d": "Plan",
       "3d": "3D"
     },
     "startLabel": "{{code}} → START"
@@ -246,14 +245,7 @@
     "consentGranted": "Position allowed (map, QR code, WiFi in the Android app).",
     "consentManual": "Manual position only.",
     "changeConsent": "Change privacy choice",
-    "mapStyle": "Plan style",
     "map3dHint": "Show floors in 3D when the device supports it. Drag to turn, pinch to zoom.",
-    "themes": {
-      "blueprint": "Blueprint",
-      "light": "Clean light",
-      "neon": "Neon night",
-      "slate": "Slate & green"
-    },
     "mapView": "Map view"
   },
   "admin": {

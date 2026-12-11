@@ -149,7 +149,6 @@
     "filterRooms": "Oda adını yazın",
     "views": {
       "simple": "Harita",
-      "2d": "Plan",
       "3d": "3D"
     },
     "startLabel": "{{code}} → BAŞLANGIÇ"
@@ -246,14 +245,7 @@
     "consentGranted": "Konuma izin verildi (harita, QR kod, Android uygulamasında WiFi).",
     "consentManual": "Yalnızca elle konum.",
     "changeConsent": "Gizlilik seçimini değiştir",
-    "mapStyle": "Plan stili",
     "map3dHint": "Cihaz destekliyorsa katları 3D göster. Döndürmek için sürükleyin, yakınlaştırmak için iki parmak kullanın.",
-    "themes": {
-      "blueprint": "Mavi plan",
-      "light": "Açık",
-      "neon": "Neon gece",
-      "slate": "Gri ve yeşil"
-    },
     "mapView": "Harita görünümü"
   },
   "admin": {

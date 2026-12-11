@@ -7,8 +7,8 @@ import { createContext, useCallback, useContext, useMemo, useState, type ReactNo
 
 export type Consent = 'unknown' | 'granted' | 'manual';
 
-export type MapView = 'simple' | '2d' | '3d';
-export const MAP_VIEWS: MapView[] = ['simple', '2d', '3d'];
+export type MapView = 'simple' | '3d';
+export const MAP_VIEWS: MapView[] = ['simple', '3d'];
 
 export type MapTheme = 'blueprint' | 'light' | 'neon' | 'slate';
 export const MAP_THEMES: MapTheme[] = ['blueprint', 'light', 'neon', 'slate'];
@@ -19,7 +19,7 @@ export interface Settings {
   voice: boolean;
   haptics: boolean;
   mapTheme: MapTheme;
-  /** simple = the 491 prototype's map (default), 2d = the official plan, 3d = extruded walls */
+  /** simple = the 491 prototype's map (default), 3d = extruded walls */
   mapView: MapView;
 }
 
@@ -29,7 +29,11 @@ export const DEFAULT_SETTINGS: Settings = { consent: 'unknown', stepFree: false,
 function load(): Settings {
   try {
     const raw = localStorage.getItem(KEY);
-    if (raw) return { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
+    if (raw) {
+      const s = { ...DEFAULT_SETTINGS, ...(JSON.parse(raw) as Partial<Settings>) };
+      if (!MAP_VIEWS.includes(s.mapView)) s.mapView = 'simple'; // the old "plan" view was removed
+      return s;
+    }
   } catch {
     // storage blocked or broken: use defaults
   }
