@@ -47,7 +47,14 @@ def test_every_label_points_at_something_that_exists():
     names = {p.full_name for p in campus.people}
     types = {loc.type for loc in campus.locations}
     for r in ROWS:
-        assert r.intent in {"navigate", "locate", "query_hours", "find_person", "unknown"}, r
+        assert r.intent in {
+            "navigate",
+            "locate",
+            "query_hours",
+            "find_person",
+            "general_info",
+            "unknown",
+        }, r
         assert r.room == "" or r.room in codes, r
         assert r.person == "" or r.person in names, r
         assert r.facility == "" or r.facility in types, r

@@ -286,6 +286,9 @@ HUMAN: list[tuple] = [
     ("D2 deki hoca beni görmeden alt kata nasıl inerim", "tr", "gap", N, "", "", "", 0),
     ("Didime nerden çıkabilirz", "tr", "nonexistent", N, "", "", "", 0),
     ("Abicim Didime nerden Çıkarız", "tr", "nonexistent", N, "", "", "", 0),
+    # found by Taci in a chat test: both were wrong before the fix of 2026-12-11
+    ("kütüphane değil yemekhane nerede", "tr", "correction", N, "", "", "facility", 0),
+    ("kayıt ne zaman", "tr", "out_of_scope", "general_info", "", "", "", 0),
 ]
 
 
