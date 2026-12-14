@@ -1,0 +1,64 @@
+name: Android APK
+
+# B-15: builds the TEDU Guide Android app (Capacitor) on every frontend change.
+# Download it from the run's "Artifacts" section (tedu-guide-debug-apk), unzip, and install app-debug.apk on a phone
+# (allow "Install unknown apps"). No Android Studio needed.
+#
+# Which data the APK uses:
+#   - repository variable VITE_API_URL not set  -> built-in test data (same as `npm run build:mock`)
+#   - VITE_API_URL set (Settings -> Variables)  -> the real backend, e.g. https://<render-app>/api/v1
+on:
+  push:
+    paths: ["frontend/**", ".github/workflows/android.yml"]
+  pull_request:
+    branches: [main]
+    paths: ["frontend/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+jobs:
+  apk:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: frontend
+    env:
+      VITE_API_URL: ${{ vars.VITE_API_URL }}
+      VITE_LIVE_ENDPOINTS: ${{ vars.VITE_LIVE_ENDPOINTS }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the web app and copy it into the Android project
+        run: |
+          if [ -n "$VITE_API_URL" ]; then npm run build:android:live; else npm run build:android; fi
+
+      - name: Build the APK
+        working-directory: frontend/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tedu-guide-debug-apk
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
