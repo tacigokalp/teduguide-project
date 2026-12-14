@@ -6,6 +6,7 @@ import '@fontsource/inter/700.css';
 import '@fontsource/jetbrains-mono/400.css';
 import './styles/index.css';
 import './i18n';
+import { Capacitor } from '@capacitor/core';
 import { App } from './App';
 
 /**
@@ -17,10 +18,16 @@ const useMock =
 
 async function start() {
   if (useMock) {
-    const { worker } = await import('./mocks/browser');
-    await worker.start({ onUnhandledRequest: 'bypass', quiet: true });
-  } else if ('serviceWorker' in navigator && import.meta.env.PROD) {
-    // offline support (B-17): only in real builds, never together with the mock worker
+    try {
+      const { worker } = await import('./mocks/browser');
+      await worker.start({ onUnhandledRequest: 'bypass', quiet: true });
+    } catch (e) {
+      // never leave a blank screen (e.g. a WebView without service workers): show the app anyway
+      console.warn('[TEDU Guide] mock API could not start', e);
+    }
+  } else if ('serviceWorker' in navigator && import.meta.env.PROD && !Capacitor.isNativePlatform()) {
+    // offline support (B-17): only on the website (the Android app already has its files on the phone),
+    // and never together with the mock worker
     const { registerSW } = await import('virtual:pwa-register');
     registerSW({ immediate: true });
   }

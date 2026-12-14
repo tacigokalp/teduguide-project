@@ -13,9 +13,13 @@
     "build:mock": "vite build --mode mock --outDir dist-mock",
     "e2e": "playwright test",
     "coverage": "vitest run --coverage",
-    "data": "cd .. && python tools/build_web_data.py --block D && python tools/refine_graph.py && python tools/extract_walls.py && python tools/extract_room_boxes.py && python tools/export_seed.py"
+    "data": "cd .. && python tools/build_web_data.py --block D && python tools/refine_graph.py && python tools/extract_walls.py && python tools/extract_room_boxes.py && python tools/export_seed.py",
+    "build:android": "vite build --mode mock --outDir dist-app && cap sync android",
+    "build:android:live": "vite build --outDir dist-app && cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/core": "^6.2.4",
     "@fontsource/inter": "^5.1.0",
     "@fontsource/jetbrains-mono": "^5.1.1",
     "i18next": "^23.16.8",
@@ -31,6 +35,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.1",
+    "@capacitor/cli": "^6.2.4",
     "@playwright/test": "^1.63.0",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^6.6.3",
