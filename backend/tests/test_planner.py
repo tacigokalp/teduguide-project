@@ -9,10 +9,8 @@ Floor 2:              5 ---------20-------- 6 ---5--- 7 (door)
 8 is a door that is not connected to anything.
 """
 
-import json
 import math
 import random
-from pathlib import Path as FilePath
 
 import networkx as nx
 import pytest
@@ -25,6 +23,7 @@ from app.routing.planner import (
     plan_route,
     shortest_path,
 )
+from tests.nav_data import load_d_block
 
 NODES = [
     GraphNode(1, "D", 1, 0, 0, "entrance"),
@@ -201,30 +200,7 @@ def test_same_cost_as_networkx_on_random_maps(accessible):
 
 @pytest.fixture(scope="module")
 def d_block() -> tuple[NavGraph, dict[str, int]]:
-    """The real D-block walking map (draft), and room code -> door node."""
-    file = FilePath(__file__).parents[2] / "data" / "nav" / "D.json"
-    data = json.loads(file.read_text(encoding="utf-8"))
-    number = {n["id"]: i for i, n in enumerate(data["nodes"])}
-    floor = {n["id"]: n["floor"] for n in data["nodes"]}
-    g = NavGraph()
-    g.build(
-        [
-            GraphNode(number[n["id"]], "D", n["floor"], n["x"], n["y"], n["kind"], n["accessible"])
-            for n in data["nodes"]
-        ],
-        [
-            GraphEdge(
-                number[e["from"]],
-                number[e["to"]],
-                e["weightM"],
-                e["kind"],
-                e["accessible"],
-                floors_spanned=abs(floor[e["from"]] - floor[e["to"]]),
-            )
-            for e in data["edges"]
-        ],
-    )
-    return g, {n["room"]: number[n["id"]] for n in data["nodes"] if n["room"]}
+    return load_d_block()
 
 
 def test_db014_to_db018_is_23_metres(d_block):
