@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Any
 
 from geoalchemy2 import WKTElement
-from sqlalchemy import func, select, update
+from sqlalchemy import delete, func, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncEngine, AsyncSession, async_sessionmaker
 
@@ -29,7 +29,9 @@ from app.db.models import (
 )
 
 # repo root = backend/app/db/seed.py -> three levels up
-DEFAULT_SEED_FILE = Path(__file__).resolve().parents[3] / "data" / "seed" / "fake_d_block.json"
+SEED_FOLDER = Path(__file__).resolve().parents[3] / "data" / "seed"
+DEFAULT_SEED_FILE = SEED_FOLDER / "fake_d_block.json"  # small made-up data for the tests
+REAL_SEED_FILE = SEED_FOLDER / "d_block.json"  # the real D block (tools/export_seed.py)
 
 
 def load_seed(path: Path = DEFAULT_SEED_FILE) -> dict[str, Any]:
@@ -176,6 +178,45 @@ async def seed(session: AsyncSession, data: dict[str, Any]) -> None:
             await session.execute(update(Person).where(Person.id == found).values(**values))
 
 
+async def remove_old_rows(session: AsyncSession, data: dict[str, Any]) -> None:
+    """Delete the rows of this building that are not in the file. Other buildings are not touched.
+
+    Floors are never deleted, because WiFi measurements belong to a floor.
+
+    Without this, nodes of an older map stay in the database and routes could use them.
+    """
+    building_id = select(Building.id).where(Building.code == data["building"]["code"])
+    floors = select(Floor.id).where(Floor.building_id.in_(building_id))
+    rooms = select(Location.id).where(Location.floor_id.in_(floors))
+    nodes = select(NavNode.id).where(NavNode.floor_id.in_(floors))
+
+    rows = await session.execute(
+        select(NavNode.ref_code, NavNode.id).where(NavNode.floor_id.in_(floors))
+    )
+    node_ids = {ref: node_id for ref, node_id in rows}
+    edges = [(node_ids[e["a"]], node_ids[e["b"]]) for e in data["edges"]]
+    refs = [n["ref"] for n in data["nodes"]]
+    codes = [loc["code"] for loc in data["locations"]]
+    names = [p["full_name"] for p in data.get("people", [])]
+
+    # People first: they are found through their room, and the room may be deleted below.
+    statements = [
+        delete(Person).where(Person.location_id.in_(rooms), Person.full_name.not_in(names)),
+        delete(NavEdge).where(
+            NavEdge.from_node.in_(nodes),
+            NavEdge.to_node.in_(nodes),
+            tuple_(NavEdge.from_node, NavEdge.to_node).not_in(edges),
+        ),
+        delete(Location).where(Location.floor_id.in_(floors), Location.code.not_in(codes)),
+        delete(NavNode).where(
+            NavNode.floor_id.in_(floors),
+            NavNode.ref_code.is_(None) | NavNode.ref_code.not_in(refs),
+        ),
+    ]
+    for statement in statements:
+        await session.execute(statement.execution_options(synchronize_session=False))
+
+
 COUNTED = [Building, Floor, NavNode, NavEdge, Location, Person, AccessPoint, AdminUser]
 
 
@@ -187,9 +228,16 @@ async def count_rows(session: AsyncSession) -> dict[str, int]:
     return counts
 
 
-async def run_seed(engine: AsyncEngine, data: dict[str, Any]) -> dict[str, int]:
-    """Seed in one transaction (all or nothing), then return the row counts."""
+async def run_seed(
+    engine: AsyncEngine, data: dict[str, Any], replace: bool = False
+) -> dict[str, int]:
+    """Seed in one transaction (all or nothing), then return the row counts.
+
+    replace=True also deletes what this building had before and is not in the file.
+    """
     async with async_sessionmaker(engine, expire_on_commit=False)() as session:
         async with session.begin():
             await seed(session, data)
+            if replace:
+                await remove_old_rows(session, data)
         return await count_rows(session)
