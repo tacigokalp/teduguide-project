@@ -18,6 +18,17 @@ CODES = {
 }
 
 
+class ApiError(Exception):
+    """Raise this when an answer needs its own error code, e.g. ROUTE_NOT_FOUND."""
+
+    def __init__(self, status: int, code: str, message: str, details: dict | None = None) -> None:
+        super().__init__(message)
+        self.status = status
+        self.code = code
+        self.message = message
+        self.details = details
+
+
 def error_response(
     status: int, code: str, message: str, details: dict | None = None
 ) -> JSONResponse:
@@ -28,6 +39,10 @@ def error_response(
 
 
 def register_error_handlers(app: FastAPI) -> None:
+    @app.exception_handler(ApiError)
+    async def api_error(_: Request, exc: ApiError) -> JSONResponse:
+        return error_response(exc.status, exc.code, exc.message, exc.details)
+
     @app.exception_handler(HTTPException)
     async def http_error(_: Request, exc: HTTPException) -> JSONResponse:
         return error_response(

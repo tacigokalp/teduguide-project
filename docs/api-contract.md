@@ -46,13 +46,14 @@ Example of a list: `[Location, Location]` means "a list with two rooms in it".
 **Origin** (where the user is now). The phone sends **one** of these:
 - `{"nodeId": 8841}`: a point of our walking map (best choice: no coordinates leave the phone).
 - `{"locationId": 123}`: the user picked a room from the list as the starting point.
+- `{"buildingCode": "D", "floor": 2, "x": 22.5, "y": 20.6}`: a point on the floor plan, in metres (from WiFi, or a tap on the map). Only for `/route`.
 - `null`: we do not know where the user is.
 
 **Errors** always look the same, with an HTTP status number:
 ```json
 {"error": {"code": "ROUTE_NOT_FOUND", "message": "No route found.", "details": {}}}
 ```
-Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged in), `FORBIDDEN` (403, no permission), `NOT_FOUND` (404), `ROUTE_NOT_FOUND` (404), `NO_ACCESSIBLE_ROUTE` (409), `GRAPH_VERSION_MISMATCH` (409), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500).
+Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged in), `FORBIDDEN` (403, no permission), `NOT_FOUND` (404), `ROUTE_NOT_FOUND` (404), `NO_ACCESSIBLE_ROUTE` (409), `POSITION_OFF_GRAPH` (422), `GRAPH_VERSION_MISMATCH` (409), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500).
 
 **General rules:** all addresses start with `/api/v1`. Data is JSON. Field names are written like `locationId` (camelCase). Only the `/admin/...` addresses need a login token; everyone else (guests) needs no login. The server **never saves or logs** a user's position or question.
 
@@ -122,7 +123,9 @@ Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged 
 }
 ```
 - `steps` is the list of instructions. `type` is `walk`, `stairs`, `elevator`, `turn` or `arrive`. `turn` is `left`, `right`, `straight` or `null`. `polyline` is the line to draw on the map (a list of `[x, y]` points).
-- Errors: `404 ROUTE_NOT_FOUND` (no way there), `409 NO_ACCESSIBLE_ROUTE` (no step-free way; the standard route is suggested).
+- `from` is an Origin (section 1), but not `null`. The answer also has `"accessible"`: the mode you asked for.
+- `distanceM` counts only walking, not the metres on the stairs or in the lift.
+- Errors: `404 NOT_FOUND` (no such room), `404 ROUTE_NOT_FOUND` (no way there), `409 NO_ACCESSIBLE_ROUTE` (no step-free way; the standard route is in `details.alternative`), `422 POSITION_OFF_GRAPH` (the position is more than 10 m from every point of the walking map).
 - Why POST and not GET: so a position never shows up in a web address or a log.
 
 ### 2.5 Floor plans and the walking map
