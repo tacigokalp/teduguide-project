@@ -9,7 +9,7 @@ from fastapi import Depends
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models import Building, Floor, NavEdge, NavNode, Person
+from app.db.models import Building, Floor, Location, NavEdge, NavNode, Person
 from app.db.session import get_session
 from app.routing.graph import GraphEdge, GraphNode
 from app.schemas.campus import BuildingOut, FloorOut, LocationOut, PersonOut
@@ -93,6 +93,17 @@ class CampusRepository:
     async def get_location(self, location_id: int) -> LocationOut | None:
         row = (await self.session.execute(_BY_ID_SQL, {"id": location_id})).first()
         return _location(row) if row else None
+
+    async def get_door(self, location_id: int) -> tuple[str, int | None] | None:
+        """(room code, its door node on the walking map). None means: there is no such room."""
+        row = (
+            await self.session.execute(
+                select(Location.code, Location.door_node_id).where(
+                    Location.id == location_id, Location.is_active
+                )
+            )
+        ).first()
+        return (row.code, row.door_node_id) if row else None
 
     async def get_person(self, person_id: int) -> PersonOut | None:
         p = await self.session.get(Person, person_id)

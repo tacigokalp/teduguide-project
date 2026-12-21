@@ -71,17 +71,26 @@ class NavGraph:
         self.neighbours = new_neighbours
 
     def nearest_node(
-        self, building: str, floor: int, x: float, y: float, max_dist: float = 10.0
+        self,
+        building: str,
+        floor: int,
+        x: float,
+        y: float,
+        max_dist: float = 10.0,
+        accessible: bool = False,
     ) -> GraphNode:
         """The closest node on that floor. Raises PositionOffGraph if it is beyond max_dist metres.
 
         The building is needed because every building has its own x, y origin.
+        With accessible=True, nodes that are not step-free (stairs) are skipped.
         """
         best = None
         best_distance = math.inf
 
         for node in self.nodes.values():
             if node.building != building or node.floor != floor:
+                continue
+            if accessible and not node.accessible:
                 continue
             distance = math.hypot(node.x - x, node.y - y)  # straight line, in metres
             if distance < best_distance:
