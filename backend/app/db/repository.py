@@ -6,11 +6,12 @@ The endpoints never write SQL. Tests can replace this class with a fake one.
 from typing import Annotated
 
 from fastapi import Depends
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models import Building, Floor, Person
+from app.db.models import Building, Floor, NavEdge, NavNode, Person
 from app.db.session import get_session
+from app.routing.graph import GraphEdge, GraphNode
 from app.schemas.campus import BuildingOut, FloorOut, LocationOut, PersonOut
 
 _LOCATION_COLUMNS = """
@@ -136,6 +137,39 @@ class CampusRepository:
             FloorOut(floor=f.level, svgUrl=f.svg_url, widthM=f.width_m, heightM=f.height_m)
             for f in floors
         ]
+
+    async def all_nodes(self) -> list[GraphNode]:
+        """Every node of the walking map, restricted ones too (NavGraph leaves those out)."""
+        rows = await self.session.execute(
+            select(
+                NavNode.id,
+                Building.code,
+                Floor.level,
+                func.ST_X(NavNode.geom),
+                func.ST_Y(NavNode.geom),
+                NavNode.kind,
+                NavNode.is_accessible,
+                NavNode.is_restricted,
+            )
+            .join(Floor, Floor.id == NavNode.floor_id)
+            .join(Building, Building.id == Floor.building_id)
+        )
+        return [GraphNode(*row) for row in rows]
+
+    async def all_edges(self) -> list[GraphEdge]:
+        rows = await self.session.execute(
+            select(
+                NavEdge.from_node,
+                NavEdge.to_node,
+                NavEdge.weight_m,
+                NavEdge.kind,
+                NavEdge.is_accessible,
+                NavEdge.is_restricted,
+                NavEdge.bidirectional,
+                NavEdge.floors_spanned,
+            )
+        )
+        return [GraphEdge(*row) for row in rows]
 
 
 def get_repository(session: Annotated[AsyncSession, Depends(get_session)]) -> CampusRepository:
