@@ -13,8 +13,8 @@ import {
   SimulatedProvider,
   snapToGraph,
   WifiProvider,
-  type PositioningProvider,
 } from '../services/positioning';
+import { asProvider, PositionManager } from '../services/positioning/PositionManager';
 import { loadLastRoute, saveLastRoute } from '../services/offline';
 import { initialTracker, track, type Fix, type TrackerState } from './liveNavigation';
 import { initialNavigationState, navigationReducer, type NavigationState } from './navigation';
@@ -54,8 +54,6 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
 
   const graph = useRef<Indexed | null>(null);
   const tracker = useRef<TrackerState>(initialTracker);
-  const provider = useRef<PositioningProvider | null>(null);
-  const manual = useRef(new ManualProvider());
   const qr = useRef(new QrAnchorProvider());
   const latest = useRef({ state, destination, position, stepFree: settings.stepFree });
   latest.current = { state, destination, position, stepFree: settings.stepFree };
@@ -99,24 +97,32 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
     [requestRoute],
   );
 
-  const switchProvider = useCallback(
-    (p: PositioningProvider) => {
-      provider.current?.stop();
-      provider.current = p;
-      p.start(onFix);
-    },
-    [onFix],
-  );
+  // C-08: WiFi (Android app, with consent), then QR, then manual (see PositionManager)
+  const consent = useRef(settings.consent);
+  consent.current = settings.consent;
+  const onFixRef = useRef(onFix);
+  onFixRef.current = onFix;
+  const [positioning] = useState(() => {
+    const manual = new ManualProvider();
+    return new PositionManager(
+      [
+        asProvider(
+          'wifi',
+          (onError) => new WifiProvider(onError),
+          () => consent.current === 'granted' && WifiProvider.available(),
+        ),
+        // never scanned itself: scanQr() below hands the fix over, so it arrives once
+        asProvider('qr', () => new QrAnchorProvider()),
+        asProvider('manual', () => manual),
+      ],
+      (fix) => onFixRef.current(fix),
+    );
+  });
 
-  // Default provider: WiFi in the Android app (with consent), otherwise manual.
   useEffect(() => {
-    if (settings.consent === 'granted' && WifiProvider.available()) {
-      switchProvider(new WifiProvider(() => switchProvider(manual.current)));
-    } else {
-      switchProvider(manual.current);
-    }
-    return () => provider.current?.stop();
-  }, [settings.consent, switchProvider]);
+    positioning.start();
+    return () => positioning.stop();
+  }, [settings.consent, positioning]);
 
   const goTo = useCallback(
     async (loc: Location) => {
@@ -145,7 +151,7 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
       next: () => dispatch({ type: 'NEXT_STEP' }),
       arrive: () => dispatch({ type: 'ARRIVE' }),
       reset: () => {
-        if (provider.current instanceof SimulatedProvider) switchProvider(manual.current);
+        if (positioning.active === 'simulated') positioning.use('manual');
         setDestination(null);
         dispatch({ type: 'RESET' });
       },
@@ -162,21 +168,18 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
         dispatch({ type: 'ROUTE_RECEIVED', route: saved.route });
         return true;
       },
-      setManualPosition: (p) => {
-        if (provider.current !== manual.current) switchProvider(manual.current);
-        manual.current.set(p);
-      },
+      setManualPosition: (p) => positioning.selectPoint(p),
       scanQr: async (payload) => {
         // a QR scan is one fix, not a running provider: deliver it directly
-        onFix(await qr.current.scan(payload));
+        positioning.accept(await qr.current.scan(payload));
       },
       simulateWalk: (opts) => {
         const r = latest.current.state.route;
-        if (r) switchProvider(new SimulatedProvider(r, building, opts));
+        if (r) positioning.run(asProvider('simulated', () => new SimulatedProvider(r, building, opts)));
       },
-      stopTracking: () => switchProvider(manual.current),
+      stopTracking: () => positioning.use('manual'),
     }),
-    [state, destination, position, positionSource, accuracyM, goTo, requestRoute, switchProvider, onFix, building],
+    [state, destination, position, positionSource, accuracyM, goTo, requestRoute, positioning, building],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
