@@ -149,7 +149,7 @@ def _errors(outcomes: Sequence[Outcome]) -> dict[str, float | int | None]:
     errors = [o.error_m for o in outcomes if o.error_m is not None]
     right = sum(o.fix is not None and o.fix.floor == o.floor for o in outcomes)
 
-    def stat(value: float) -> float:
+    def stat(value: Any) -> float:  # numpy scalar; older stubs do not call it a float
         return round(float(value), 2)
 
     return {
