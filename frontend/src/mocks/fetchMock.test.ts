@@ -35,3 +35,13 @@ describe('installFetchMock (Android app test data, B-15)', () => {
     expect(real).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('mockResponse', () => {
+  it('skips a handler that matches but gives no answer (the bug seen on the phone)', async () => {
+    const { http, HttpResponse } = await import('msw');
+    const list = [http.all('*', () => undefined), http.get('*/api/v1/ping', () => HttpResponse.json({ ok: true }))];
+    const { mockResponse } = await import('./fetchMock');
+    const res = await mockResponse(new Request(`${location.origin}/api/v1/ping`), list);
+    expect(await res?.json()).toEqual({ ok: true });
+  });
+});

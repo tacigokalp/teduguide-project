@@ -8,6 +8,7 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // app-local plugins must be registered before super.onCreate
         registerPlugin(SpeechInputPlugin.class);
+        registerPlugin(SpeechOutputPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

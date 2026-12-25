@@ -58,11 +58,20 @@ export function listenOnce(lang: string): { result: Promise<string>; cancel: () 
   return { result, cancel: () => r.abort() };
 }
 
-export const speechOutputSupported = () => typeof globalThis.speechSynthesis !== 'undefined';
+/** In the Android app the WebView has no speechSynthesis; a native plugin uses Android's text-to-speech. */
+type SpeechOutputPlugin = { speak(o: { text: string; lang: string }): Promise<void> };
+const SpeechOutput = registerPlugin<SpeechOutputPlugin>('SpeechOutput');
+const nativeTts = () => Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('SpeechOutput');
+
+export const speechOutputSupported = () => nativeTts() || typeof globalThis.speechSynthesis !== 'undefined';
 
 /** Speak a text, cancelling whatever is still being spoken. */
 export function speak(text: string, lang: string) {
-  if (!speechOutputSupported()) return;
+  if (nativeTts()) {
+    void SpeechOutput.speak({ text, lang: lang.startsWith('tr') ? 'tr-TR' : 'en-US' }).catch(() => undefined);
+    return;
+  }
+  if (typeof globalThis.speechSynthesis === 'undefined') return;
   const synth = globalThis.speechSynthesis;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
