@@ -25,7 +25,8 @@ import type {
 import { findRoomCode } from '../lib/text';
 import { fromLiveHealth, fromLiveLocation, LIVE, LIVE_HEADER, type LiveLocation } from './live';
 
-export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') ?? '/api/v1';
+// `||`, not `??`: CI passes VITE_API_URL as an empty string when the variable is not set (Android APK build)
+export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/$/, '') || '/api/v1';
 const TIMEOUT_MS = 8000;
 
 export class ApiError extends Error {

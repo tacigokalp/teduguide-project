@@ -54,7 +54,7 @@ jobs:
 
       - name: Build the web app and copy it into the Android project
         run: |
-          if [ -n "$VITE_API_URL" ]; then npm run build:android:live; else npm run build:android; fi
+          if [ -n "$VITE_API_URL" ]; then npm run build:android:live; else unset VITE_API_URL VITE_LIVE_ENDPOINTS && npm run build:android; fi
 
       - name: Build the APK
         working-directory: frontend/android
