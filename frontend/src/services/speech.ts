@@ -3,6 +3,7 @@
  * Voice input uses the browser's SpeechRecognition. In Chrome the audio goes to Google
  * (said on the Consent screen / privacy notice). Where it is not supported, the mic is hidden.
  */
+import { Capacitor, registerPlugin } from '@capacitor/core';
 
 type Recognition = {
   lang: string;
@@ -20,10 +21,19 @@ function recognitionCtor(): (new () => Recognition) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-export const speechInputSupported = () => recognitionCtor() !== null;
+/** In the Android app the WebView's SpeechRecognition does not work; a native plugin opens Android's speech dialog. */
+type SpeechInputPlugin = { listen(o: { lang: string }): Promise<{ text: string }> };
+const SpeechInput = registerPlugin<SpeechInputPlugin>('SpeechInput');
+const nativeSpeech = () => Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('SpeechInput');
+
+export const speechInputSupported = () => nativeSpeech() || recognitionCtor() !== null;
 
 /** Listen once and resolve with what was said. lang: "tr" | "en". */
 export function listenOnce(lang: string): { result: Promise<string>; cancel: () => void } {
+  if (nativeSpeech()) {
+    const result = SpeechInput.listen({ lang: lang.startsWith('tr') ? 'tr-TR' : 'en-US' }).then((r) => r.text);
+    return { result, cancel: () => undefined };
+  }
   const Ctor = recognitionCtor();
   if (!Ctor) return { result: Promise.reject(new Error('not-supported')), cancel: () => undefined };
   const r = new Ctor();
