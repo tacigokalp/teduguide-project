@@ -3,7 +3,7 @@ name = "teduguide-backend"
 version = "0.1.0"
 description = "TEDU Guide backend (FastAPI)"
 requires-python = ">=3.11"
-# Only what we need now. More libraries are added when a step needs them (e.g. networkx in A-10, openai in S-11).
+# Only what we need now. More libraries are added when a step needs them (e.g. openai in C-07).
 dependencies = [
     "fastapi",
     "uvicorn[standard]",
@@ -17,7 +17,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-asyncio", "httpx", "ruff", "mypy"]
+dev = ["pytest", "pytest-asyncio", "httpx", "ruff", "mypy", "networkx", "numpy"]  # numpy: C-10 training
 
 [build-system]
 requires = ["setuptools>=68"]

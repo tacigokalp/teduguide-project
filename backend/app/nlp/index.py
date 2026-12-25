@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from app.core.text import fold_tr
-from app.nlp.normalizer import code_key, extract_room_codes
+from app.nlp.normalizer import code_key, dashed_codes, extract_room_codes
 
 _MIN_WINDOW = 5  # we always look at least this many words; longer if a name needs it
 _MIN_STEM = 3
@@ -162,11 +162,22 @@ class CampusIndex:
     def location_by_code(self, text: str) -> LocationRecord | None:
         return self._by_code.get(code_key(text))
 
+    def keep_codes_whole(self, text: str) -> str:
+        """Write each dashed code we know as one word, before the text is cut into words.
+
+        "D0-13 nerede" -> "d0_13  nerede". Without this the words would be "d0", "13" and
+        the hyphen, which tells D0-13 from D013, would be gone. Unknown codes stay as typed.
+        """
+        for match, key in reversed(dashed_codes(text)):
+            if key in self._by_code:
+                text = f"{text[: match.start()]}{key} {text[match.end() :]}"
+        return text
+
     def match_phrase(self, tokens: list[str]) -> list[LocationRecord]:
         """Locations whose code or name is exactly these (folded) words."""
         if not tokens:
             return []
-        by_code = self._by_code.get("".join(tokens))
+        by_code = self._by_code.get(code_key(" ".join(tokens)))
         if by_code is not None:
             return [by_code]
         for last in stem_variants(tokens[-1]):

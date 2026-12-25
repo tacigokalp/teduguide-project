@@ -46,6 +46,7 @@ class NlpService:
         accessible: bool = False,
         now: datetime | None = None,
     ) -> Outcome:
+        text = self.index.keep_codes_whole(text)
         parsed = self._fast.parse_sync(text) or self._rules.parse_sync(text)
         if parsed.intent is Intent.UNKNOWN:
             parsed = self._rescue(parsed)

@@ -1,6 +1,6 @@
 # Language chain evaluation (EVAL-NLP-001)
 
-Run on 2026-12-11. Parser: fast path + rules (no OpenAI yet, C-07 is on hold).
+Run on 2026-12-25. Parser: fast path + rules (no OpenAI yet, C-07 is on hold).
 Set: `data/eval/nlp_queries.csv` (200 questions) on `data/eval/eval_campus.json`.
 
 ## How to read this score
@@ -24,7 +24,7 @@ Set: `data/eval/nlp_queries.csv` (200 questions) on `data/eval/eval_campus.json`
 | Entity F1 (room, person, kind) | 98.6% (P 99.3%, R 98.0%) | - |
 | `verified` correct | 98.5% | - |
 | Hallucination rate | 0.0% | 0% |
-| Latency mean / p95 | 0.34 ms / 0.79 ms | fast path < 200 ms |
+| Latency mean / p95 | 0.33 ms / 0.73 ms | fast path < 200 ms |
 
 ## Accuracy by group
 

@@ -1,0 +1,8 @@
+# Built pages hold the radio map; survey files hold real access-point addresses. This repo is public.
+assets/
+web.html
+build/
+__pycache__/
+*.csv
+*.keystore
+*.jks

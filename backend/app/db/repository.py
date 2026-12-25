@@ -6,11 +6,13 @@ The endpoints never write SQL. Tests can replace this class with a fake one.
 from typing import Annotated
 
 from fastapi import Depends
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models import Building, Floor, Person
+from app.db.models import Building, Floor, Location, NavEdge, NavNode, Person
 from app.db.session import get_session
+from app.nlp.index import LocationRecord, PersonRecord
+from app.routing.graph import GraphEdge, GraphNode
 from app.schemas.campus import BuildingOut, FloorOut, LocationOut, PersonOut
 
 _LOCATION_COLUMNS = """
@@ -52,6 +54,23 @@ LIMIT :limit
 
 _BY_ID_SQL = text(f"{_LOCATION_COLUMNS} WHERE l.is_active AND l.id = :id")
 
+# Everything the language chain (S-11) needs about every place and every person.
+_ALL_LOCATIONS_SQL = text("""
+SELECT l.id, l.code, l.name, l.name_tr, l.type, b.code AS building, f.level AS floor,
+       ST_X(l.geom) AS x, ST_Y(l.geom) AS y, l.is_accessible, l.opening_hours
+FROM locations l
+JOIN floors f ON f.id = l.floor_id
+JOIN buildings b ON b.id = f.building_id
+WHERE l.is_active
+ORDER BY l.code
+""")
+_ALL_PEOPLE_SQL = text("""
+SELECT p.id, p.full_name, l.code AS office, p.title, p.role, p.office_hours
+FROM people p
+LEFT JOIN locations l ON l.id = p.location_id AND l.is_active
+ORDER BY p.full_name
+""")
+
 
 def _location(row: object) -> LocationOut:
     r = row._mapping  # type: ignore[attr-defined]
@@ -92,6 +111,52 @@ class CampusRepository:
     async def get_location(self, location_id: int) -> LocationOut | None:
         row = (await self.session.execute(_BY_ID_SQL, {"id": location_id})).first()
         return _location(row) if row else None
+
+    async def get_door(self, location_id: int) -> tuple[str, int | None] | None:
+        """(room code, its door node on the walking map). None means: there is no such room."""
+        row = (
+            await self.session.execute(
+                select(Location.code, Location.door_node_id).where(
+                    Location.id == location_id, Location.is_active
+                )
+            )
+        ).first()
+        return (row.code, row.door_node_id) if row else None
+
+    async def all_location_records(self) -> list[LocationRecord]:
+        """Every active place, for the language chain's index (S-11)."""
+        rows = (await self.session.execute(_ALL_LOCATIONS_SQL)).mappings()
+        return [
+            LocationRecord(
+                code=r["code"],
+                name=r["name"],
+                name_tr=r["name_tr"],
+                type=r["type"],
+                id=r["id"],
+                building=r["building"],
+                floor=r["floor"],
+                x=r["x"],
+                y=r["y"],
+                accessible=r["is_accessible"],
+                opening_hours=r["opening_hours"],
+            )
+            for r in rows
+        ]
+
+    async def all_person_records(self) -> list[PersonRecord]:
+        """Every person with the code of their office, for the language chain's index (S-11)."""
+        rows = (await self.session.execute(_ALL_PEOPLE_SQL)).mappings()
+        return [
+            PersonRecord(
+                full_name=r["full_name"],
+                location_code=r["office"],
+                id=r["id"],
+                title=r["title"],
+                role=r["role"],
+                office_hours=r["office_hours"],
+            )
+            for r in rows
+        ]
 
     async def get_person(self, person_id: int) -> PersonOut | None:
         p = await self.session.get(Person, person_id)
@@ -136,6 +201,39 @@ class CampusRepository:
             FloorOut(floor=f.level, svgUrl=f.svg_url, widthM=f.width_m, heightM=f.height_m)
             for f in floors
         ]
+
+    async def all_nodes(self) -> list[GraphNode]:
+        """Every node of the walking map, restricted ones too (NavGraph leaves those out)."""
+        rows = await self.session.execute(
+            select(
+                NavNode.id,
+                Building.code,
+                Floor.level,
+                func.ST_X(NavNode.geom),
+                func.ST_Y(NavNode.geom),
+                NavNode.kind,
+                NavNode.is_accessible,
+                NavNode.is_restricted,
+            )
+            .join(Floor, Floor.id == NavNode.floor_id)
+            .join(Building, Building.id == Floor.building_id)
+        )
+        return [GraphNode(*row) for row in rows]
+
+    async def all_edges(self) -> list[GraphEdge]:
+        rows = await self.session.execute(
+            select(
+                NavEdge.from_node,
+                NavEdge.to_node,
+                NavEdge.weight_m,
+                NavEdge.kind,
+                NavEdge.is_accessible,
+                NavEdge.is_restricted,
+                NavEdge.bidirectional,
+                NavEdge.floors_spanned,
+            )
+        )
+        return [GraphEdge(*row) for row in rows]
 
 
 def get_repository(session: Annotated[AsyncSession, Depends(get_session)]) -> CampusRepository:
