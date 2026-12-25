@@ -20,11 +20,14 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.positioning.knn import FEATURE_MODES, METRICS, RadioMap
+from app.positioning.gp import GpMap, build_gp_map
+from app.positioning.knn import FEATURE_MODES, METRICS, Fix, RadioMap
+from app.positioning.train import Point, Scan
 
 FIXTURE = ROOT / "frontend/src/services/positioning/__fixtures__/knn-parity.json"
 MAIN_CASES = 200  # LLD 3.4: the same 200 scans through both versions
 OTHER_CASES = 30  # for every other metric / featureMode, so no branch is untested
+GP_FIXTURE = FIXTURE.with_name("gp-parity.json")
 
 
 def _bssid(i: int) -> str:
@@ -81,6 +84,41 @@ def _special(points: list[dict[str, Any]]) -> list[list[tuple[str, int]]]:
     ]
 
 
+def _expected(fix: Fix | None) -> dict[str, Any] | None:
+    if fix is None:
+        return None
+    return {
+        "floor": fix.floor,
+        "x": round(fix.x, 6),
+        "y": round(fix.y, 6),
+        "confidence": round(fix.confidence, 6),
+        "errorM": round(fix.error_m, 6),
+        "knownAps": fix.known_aps,
+        "fallbackRequired": fix.fallback_required,
+    }
+
+
+def build_gp() -> dict[str, Any]:
+    """The GP map method: one made-up radio map, built by the real builder."""
+    rng = random.Random(492)
+    aps, world = _world(rng)
+    points = {f"P{i}": Point(f"P{i}", p["f"], p["x"], p["y"]) for i, p in enumerate(world)}
+    survey = []
+    for label, p in points.items():
+        for phone, offset in (("phone-a", 0), ("phone-b", -4)):  # phones hear differently
+            for n in range(3 if phone == "phone-a" else 2):
+                heard = _scan(rng, aps, {"f": p.floor, "x": p.x, "y": p.y})
+                readings = tuple((b.lower(), s + offset) for b, s in heard)
+                survey.append(Scan(label, phone, str(n), readings))
+    corridor = [(float(x), float(y)) for x in range(2, 60, 2) for y in range(6, 21, 2)]
+    radio = build_gp_map(survey, points, {f: corridor for f in (-1, 0, 1)})
+    model = GpMap(radio)
+    special = _special(world)
+    scans = special + [_scan(rng, aps, rng.choice(world)) for _ in range(MAIN_CASES - len(special))]
+    cases = [{"scan": s, "expected": _expected(model.estimate(s))} for s in scans]
+    return {"map": radio, "cases": cases}
+
+
 def build() -> dict[str, Any]:
     rng = random.Random(491)
     aps, points = _world(rng)
@@ -107,28 +145,17 @@ def build() -> dict[str, Any]:
         special = _special(points)
         scans = special + [_scan(rng, aps, rng.choice(points)) for _ in range(count - len(special))]
         for scan in scans:
-            fix = model.estimate(scan)
-            expected = None
-            if fix is not None:
-                expected = {
-                    "floor": fix.floor,
-                    "x": round(fix.x, 6),
-                    "y": round(fix.y, 6),
-                    "confidence": round(fix.confidence, 6),
-                    "errorM": round(fix.error_m, 6),
-                    "knownAps": fix.known_aps,
-                    "fallbackRequired": fix.fallback_required,
-                }
+            expected = _expected(model.estimate(scan))
             cases.append({"map": name, "scan": scan, "expected": expected})
     return {"maps": maps, "cases": cases}
 
 
 def main() -> None:
     FIXTURE.parent.mkdir(parents=True, exist_ok=True)
-    data = build()
-    text = json.dumps(data, separators=(",", ":"))
-    FIXTURE.write_text(text + "\n", encoding="utf-8", newline="\n")
-    print(f"{FIXTURE.relative_to(ROOT)}: {len(data['cases'])} cases")
+    for path, data in ((FIXTURE, build()), (GP_FIXTURE, build_gp())):
+        text = json.dumps(data, separators=(",", ":"))
+        path.write_text(text + "\n", encoding="utf-8", newline="\n")
+        print(f"{path.relative_to(ROOT)}: {len(data['cases'])} cases")
 
 
 if __name__ == "__main__":

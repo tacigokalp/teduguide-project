@@ -241,7 +241,7 @@ def test_committed_survey_points_are_on_the_floor_plans():
     text = (ROOT / "data" / "positioning" / "d_block_points.json").read_text(encoding="utf-8")
     points = load_points(json.loads(text))
     counts = {level: sum(p.floor == level for p in points.values()) for level in (-1, 0, 1)}
-    assert counts == {-1: 20, 0: 21, 1: 26}
+    assert counts == {-1: 20, 0: 24, 1: 26}
     for p in points.values():
         assert 0 < p.x < size[p.floor][0] and 0 < p.y < size[p.floor][1], p.label
 
