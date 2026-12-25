@@ -247,8 +247,8 @@
     "position": "Your position in the building, only if you allow it: a point you pick on the map, a QR code you scan, or (Android app only) the WiFi signals your phone can hear.",
     "notStored": "We use these only to answer your request. We do not store your position and we do not need your name, an account or a login.",
     "voice": "Voice input: if you use the microphone, your browser's speech service turns your voice into text. In Google Chrome the audio is sent to Google.",
-    "more1": "If your question is not a simple room code, only its text is sent to OpenAI to be understood – no position, name or device data.",
-    "more2": "Your settings and your last route stay in this browser so the app can work for a short time without internet.",
+    "more1": "Your question is understood on our own server. It is not sent to any other company, and the server does not keep it.",
+    "more2": "Your settings, your last route and your last 4 searches stay in this browser on your device: the searches are shown as suggestions, and the route lets the app work for a short time without internet. You can delete the searches in Settings → Privacy.",
     "more3": "Under KVKK (Law 6698, Article 11) you can ask what data is processed about you. You can change this choice any time in Settings.",
     "readMore": "Read more",
     "less": "Show less",
@@ -271,7 +271,9 @@
     "consentManual": "Manual position only.",
     "changeConsent": "Change privacy choice",
     "map3dHint": "Show floors in 3D when the device supports it. Drag to turn, pinch to zoom.",
-    "mapView": "Map view"
+    "mapView": "Map view",
+    "clearRecent": "Delete recent searches",
+    "recentCleared": "Recent searches deleted."
   },
   "admin": {
     "title": "Admin",

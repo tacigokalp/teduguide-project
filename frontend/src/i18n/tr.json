@@ -247,8 +247,8 @@
     "position": "Bina içindeki konumunuz, yalnızca izin verirseniz: haritada seçtiğiniz bir nokta, okuttuğunuz bir QR kod veya (yalnızca Android uygulamasında) telefonunuzun algıladığı WiFi sinyalleri.",
     "notStored": "Bu bilgileri yalnızca isteğinizi yanıtlamak için kullanırız. Konumunuzu saklamayız; adınıza, bir hesaba veya girişe ihtiyacımız yoktur.",
     "voice": "Sesli giriş: Mikrofonu kullanırsanız tarayıcınızın konuşma hizmeti sesinizi yazıya çevirir. Google Chrome'da ses kaydı Google'a gönderilir.",
-    "more1": "Sorunuz basit bir oda kodu değilse anlaşılması için yalnızca metni OpenAI'a gönderilir – konum, ad veya cihaz bilgisi gönderilmez.",
-    "more2": "Ayarlarınız ve son rotanız, uygulama kısa süre internetsiz çalışabilsin diye bu tarayıcıda kalır.",
+    "more1": "Sorunuz kendi sunucumuzda anlaşılır. Başka bir şirkete gönderilmez ve sunucu onu saklamaz.",
+    "more2": "Ayarlarınız, son rotanız ve son 4 aramanız cihazınızdaki bu tarayıcıda kalır: aramalar öneri olarak gösterilir, rota ise uygulamanın kısa süre internetsiz çalışmasını sağlar. Aramaları Ayarlar → Gizlilik bölümünden silebilirsiniz.",
     "more3": "KVKK (6698 sayılı Kanun, 11. madde) uyarınca hakkınızda hangi verilerin işlendiğini sorabilirsiniz. Bu seçimi Ayarlar'dan istediğiniz zaman değiştirebilirsiniz.",
     "readMore": "Devamını oku",
     "less": "Daha az göster",
@@ -271,7 +271,9 @@
     "consentManual": "Yalnızca elle konum.",
     "changeConsent": "Gizlilik seçimini değiştir",
     "map3dHint": "Cihaz destekliyorsa katları 3D göster. Döndürmek için sürükleyin, yakınlaştırmak için iki parmak kullanın.",
-    "mapView": "Harita görünümü"
+    "mapView": "Harita görünümü",
+    "clearRecent": "Son aramaları sil",
+    "recentCleared": "Son aramalar silindi."
   },
   "admin": {
     "title": "Yönetim",
