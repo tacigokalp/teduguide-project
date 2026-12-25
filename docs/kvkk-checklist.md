@@ -1,14 +1,15 @@
 # Privacy (KVKK) checklist (C-15)
 
 Checked on 2026-12-25 against `main` at `131d446`, by reading the code (and, for the
-server log, by running the server). This is a student team's check, not legal advice.
+server log, by running the server). Item 1 was checked again at `2307bce`, after A-19 was
+merged. This is a student team's check, not legal advice.
 
-**Result: not ready to sign as it is.** One item fails in the code, and the privacy text
-describes things that do not exist yet.
+**Result: not ready to sign as it is.** The log problem is fixed, but the privacy text still
+describes things that do not exist and leaves one out.
 
 | # | Check | Result | Evidence |
 |---|---|---|---|
-| 1 | No position, WiFi values or typed text in server logs | **FAIL** (typed text) | `GET /api/v1/locations/search?q=...` puts the text in the web address, and uvicorn's access log prints the full address. In hybrid mode the app can send the whole sentence there (`api/client.ts`). Seen when running the server: `"GET /api/v1/locations/search?q=ahmet+hocanin+odasi+nerede HTTP/1.1"`. Position and WiFi values travel in POST bodies, which are not logged. There is no log filter and no log test (Project.md A12). |
+| 1 | No position, WiFi values or typed text in server logs | PASS (fixed by A-19, PR #34) | The access log drops everything after `?` (`backend/app/core/logs.py`, tested in `backend/tests/test_privacy_logs.py`). Seen when running the server: a search is logged as `"GET /api/v1/locations/search HTTP/1.1"`. Position and WiFi values travel in POST bodies, which are not logged. |
 | 2 | No database table stores users' positions | PASS | `backend/app/db/models.py`: campus, navigation, admin and survey tables only. The `fingerprint_*` tables are for survey data, not for users. |
 | 3 | Only the question text goes to OpenAI | NOT BUILT | No code calls OpenAI (C-07). The consent screen already says the text is sent there. |
 | 4 | Parsed questions are cached for at most 1 hour | NOT BUILT | No cache exists. The privacy notice says the server keeps one. |
@@ -33,8 +34,7 @@ describes things that do not exist yet.
 
 ## To do before signing
 
-- [ ] Stop logging the search text (Area A): drop the query string from the access log, and add
-      the log test of A12.
+- [x] Stop logging the search text (A-19, merged).
 - [ ] Correct points 1-3 above in `docs/privacy-notice.md` and the consent screen (Area B / C).
 - [ ] Point 4 together with C-13.
 - [ ] Fill in the `[TODO]` items; ask the advisor about KVKK Art. 9.
