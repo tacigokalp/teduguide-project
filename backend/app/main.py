@@ -3,7 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.v1 import health, locations, routes
+from app.api.v1 import health, locations, query, routes
 from app.core.config import get_settings
 from app.core.errors import register_error_handlers
 from app.core.logs import hide_query_text_in_access_log
@@ -27,6 +27,7 @@ def create_app() -> FastAPI:
     app.include_router(health.router, prefix="/api/v1")
     app.include_router(locations.router, prefix="/api/v1")
     app.include_router(routes.router, prefix="/api/v1")
+    app.include_router(query.router, prefix="/api/v1")
     return app
 
 

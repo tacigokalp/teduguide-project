@@ -6,6 +6,7 @@ import pytest
 from sqlalchemy import text
 
 from app.db.seed import REAL_SEED_FILE, load_seed, run_seed
+from app.nlp import store as nlp_store
 from app.routing import store
 from tests.nav_data import FILE as GRAPH_FILE
 from tests.test_campus_api_db import client, db  # noqa: F401  (pytest fixtures)
@@ -17,11 +18,13 @@ async def real(db):  # noqa: F811
     data = load_seed(REAL_SEED_FILE)
     counts = await run_seed(db, data, replace=True)
     store.forget_graph()
+    nlp_store.forget_nlp()
     yield data, counts
     async with db.begin() as conn:  # this is tedu_test (see conftest.py), never the real app
         await conn.execute(text("TRUNCATE buildings, people CASCADE"))
     await run_seed(db, load_seed())
     store.forget_graph()
+    nlp_store.forget_nlp()
 
 
 async def room_id(client, code: str) -> int:  # noqa: F811
@@ -93,6 +96,18 @@ async def test_db014_to_db018(real, client):  # noqa: F811
         "Sola dönün ve 23 m yürüyün",
         "DB018 konumuna vardınız. Solunuzda",
     ]
+
+
+# IT-API-008
+@pytest.mark.parametrize("text", ["D232 nerede?", "Where is D232?", "d232"])
+async def test_query_d232_from_d032(real, client, text):  # noqa: F811
+    body = {"text": text, "origin": {"locationId": await room_id(client, "D032")}}
+    r = await client.post("/api/v1/query", json=body)
+    assert r.status_code == 200, r.text
+    answer = r.json()
+    assert answer["intent"] == "navigate" and answer["verified"] is True
+    assert [x["code"] for x in answer["results"]] == ["D232"]
+    assert answer["route"]["steps"][-1]["text"].startswith("You have arrived at D232")
 
 
 def test_the_seed_file_has_the_newest_walking_map():

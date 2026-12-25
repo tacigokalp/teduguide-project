@@ -13,7 +13,7 @@ from app.routing.graph import NavGraph, PositionOffGraph
 from app.routing.planner import NoAccessibleRoute, RouteNotFound, plan_route
 from app.routing.steps import build_route
 from app.routing.store import get_graph
-from app.schemas.route import FromLocation, FromNode, RouteIn, RouteOut
+from app.schemas.route import FromLocation, FromNode, FromPosition, RouteIn, RouteOut
 
 router = APIRouter()
 
@@ -32,8 +32,13 @@ async def find_door(repo: CampusRepository, location_id: int) -> tuple[str, int]
     return code, node_id
 
 
-async def find_start(body: RouteIn, repo: CampusRepository, graph: NavGraph) -> int:
-    start = body.start
+async def find_start(
+    start: FromNode | FromLocation | FromPosition,
+    accessible: bool,
+    repo: CampusRepository,
+    graph: NavGraph,
+) -> int:
+    """The node where the user is. An error if we cannot find it."""
     if isinstance(start, FromNode):
         return start.nodeId
     if isinstance(start, FromLocation):
@@ -41,7 +46,7 @@ async def find_start(body: RouteIn, repo: CampusRepository, graph: NavGraph) -> 
         return node_id
     try:
         node = graph.nearest_node(
-            start.buildingCode, start.floor, start.x, start.y, accessible=body.accessible
+            start.buildingCode, start.floor, start.x, start.y, accessible=accessible
         )
     except PositionOffGraph as e:
         raise ApiError(
@@ -53,7 +58,7 @@ async def find_start(body: RouteIn, repo: CampusRepository, graph: NavGraph) -> 
 @router.post("/route", response_model=RouteOut)
 async def route(body: RouteIn, repo: Repo, graph: Graph) -> RouteOut:
     # 1. Where from, where to?
-    start_id = await find_start(body, repo, graph)
+    start_id = await find_start(body.start, body.accessible, repo, graph)
     code, goal_id = await find_door(repo, body.to.locationId)
 
     # 2. The best way (A-11), then 3. the instructions (A-12).
