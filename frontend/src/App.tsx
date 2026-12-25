@@ -12,6 +12,7 @@ import { PersonScreen, PlaceScreen } from './features/place/PlaceScreen';
 import { PositionScreen } from './features/position/PositionScreen';
 import { SearchScreen } from './features/search/SearchScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
+import { DiagnosticsScreen } from './features/diagnostics/DiagnosticsScreen';
 import { byCode } from './lib/places';
 import { NavigationProvider, useNavigation } from './state/NavigationProvider';
 import { SettingsProvider, useSettings, type Settings } from './state/settings';
@@ -71,6 +72,7 @@ export function AppRoutes() {
           <Route path="/arrived" element={<ArrivedScreen />} />
           <Route path="/consent" element={<ConsentScreen />} />
           <Route path="/settings" element={<SettingsScreen />} />
+          <Route path="/diagnostics" element={<DiagnosticsScreen />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/*" element={<AdminScreen />} />
           <Route path="/author/graph" element={<GraphEditor />} />

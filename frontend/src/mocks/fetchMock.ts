@@ -1,6 +1,7 @@
 import type { RequestHandler } from 'msw';
 import { LIVE_HEADER } from '../api/live';
 import { handlers } from './handlers';
+import { note } from '../lib/diag';
 
 /**
  * Test data without a service worker (B-15). The Android app (Capacitor) does not run the MSW
@@ -23,6 +24,13 @@ export function installFetchMock(target: { fetch: typeof fetch } = globalThis) {
     const request = new Request(input instanceof URL ? input.href : input, init);
     const url = new URL(request.url, globalThis.location?.href ?? 'http://localhost/');
     if (!url.pathname.startsWith('/api/') || request.headers.get(LIVE_HEADER)) return realFetch(input, init);
-    return (await mockResponse(request)) ?? realFetch(input, init);
+    try {
+      const res = await mockResponse(request);
+      if (res) return res;
+      note(`no mock answer: ${request.method} ${url.pathname}`);
+    } catch (e) {
+      note(`mock error on ${url.pathname}: ${e instanceof Error ? `${e.name}: ${e.message}` : String(e)}`);
+    }
+    return realFetch(input, init);
   };
 }

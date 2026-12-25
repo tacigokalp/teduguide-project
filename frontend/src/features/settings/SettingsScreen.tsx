@@ -77,6 +77,9 @@ export function SettingsScreen() {
           {t('settings.changeConsent')}
         </Link>
       </Card>
+      <Link to="/diagnostics" className="block py-2 text-center text-sm text-text3 underline">
+        Diagnostics
+      </Link>
     </Screen>
   );
 }
