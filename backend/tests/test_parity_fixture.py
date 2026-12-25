@@ -39,3 +39,19 @@ def test_parity_data_covers_what_it_should() -> None:
     assert {a["floor"] for a in answered} == {-1, 0, 1}
     assert {a["fallbackRequired"] for a in answered} == {True, False}
     assert any(c["expected"] is None for c in cases)
+
+
+def test_committed_gp_parity_data_matches_the_python_estimator() -> None:
+    committed = json.loads(parity.GP_FIXTURE.read_text(encoding="utf-8"))
+    fresh = json.loads(json.dumps(parity.build_gp()))
+    hint = "run: python tools/make_parity_fixture.py"
+
+    assert committed["map"] == fresh["map"], hint
+    assert len(committed["cases"]) == len(fresh["cases"]) == 200, hint
+    for old, new in zip(committed["cases"], fresh["cases"], strict=True):
+        assert old["scan"] == new["scan"], hint
+        expected = new["expected"]
+        assert old["expected"] == (expected and pytest.approx(expected, abs=1e-5)), hint
+    answered = [c["expected"] for c in committed["cases"] if c["expected"]]
+    assert {a["floor"] for a in answered} == {-1, 0, 1}
+    assert len(answered) < 200  # some scans must get no answer

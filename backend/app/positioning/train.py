@@ -264,6 +264,7 @@ def _table(title: str, groups: Mapping[str, Mapping[str, Any]]) -> list[str]:
 def render_report(metrics: Mapping[str, Any], points: int, floors: int) -> str:
     """docs/positioning-eval.md: aggregated numbers only, no measurement and no BSSID."""
     chosen = metrics["chosen"]
+    gp = metrics["gp"]
     lines = [
         "# WiFi positioning: measured accuracy (EVAL-POS-001)",
         "",
@@ -275,19 +276,29 @@ def render_report(metrics: Mapping[str, Any], points: int, floors: int) -> str:
         "",
         "Targets: median <= 3 m, p90 <= 5 m, floor >= 95%.",
     ]
-    lines += _table("", {"all": metrics, "design default": metrics["baseline"]})
-    lines += _table("floor", metrics["perFloor"])
-    lines += _table("phone", metrics["perDevice"])
+    lines += _table(
+        "method",
+        {
+            "GP map (used by the app)": gp,
+            "k-NN (comparison)": metrics,
+            "k-NN, design default": metrics["baseline"],
+        },
+    )
+    lines += ["", "## GP map"]
+    lines += _table("floor", gp["perFloor"])
+    lines += _table("phone", gp["perDevice"])
     met = [
-        ("median", metrics["medianM"] is not None and metrics["medianM"] <= 3),
-        ("p90", metrics["p90M"] is not None and metrics["p90M"] <= 5),
-        ("floor", metrics["floorAcc"] >= 0.95),
+        ("median", gp["medianM"] is not None and gp["medianM"] <= 3),
+        ("p90", gp["p90M"] is not None and gp["p90M"] <= 5),
+        ("floor", gp["floorAcc"] >= 0.95),
     ]
     lines += [
         "",
-        "Targets met: "
+        "Targets met by the GP map: "
         + ", ".join(f"{name} {'yes' if ok else '**no**'}" for name, ok in met)
         + ".",
+        "",
+        "## k-NN (comparison)",
         "",
         "Chosen settings: "
         + f"features `{chosen['featureMode']}`, metric `{chosen['metric']}`, "
@@ -296,7 +307,10 @@ def render_report(metrics: Mapping[str, Any], points: int, floors: int) -> str:
         "",
         "## Limits of these numbers",
         "",
-        "- The settings were chosen on the same folds, so live use will likely be a bit worse.",
+        "- The settings of both methods were compared on these same points, so live use will",
+        "  likely be a bit worse. For the GP map, other settings tried gave 2.8 to 3.5 m.",
+        "- The GP map also knows where one can walk (`d_block_cells.json`); without that",
+        "  its median was about 0.5 m worse.",
         "- No test on another day: the design asks for one and it has not been done.",
         "- Metres are counted only when the floor is right.",
         "- The ground floor was measured with one phone only.",
