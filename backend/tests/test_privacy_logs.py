@@ -1,25 +1,62 @@
 """IT-SEC-003: send requests with a typed text and a position, then search the server log.
 
-Starts the real server (uvicorn) on a free port, because only the real server writes the
-access log. Works without a database: the requests may fail, but their log lines are written.
+Starts the real server (uvicorn) on a free port inside this test, because only the real server
+writes the access log. The database is replaced by a fake one, so the test never waits for a
+database (on some computers a missing database made each request hang until a timeout).
 """
 
 import json
 import logging
 import socket
-import subprocess
-import sys
+import threading
 import time
 import urllib.error
 import urllib.request
-from pathlib import Path
 
 import pytest
+import uvicorn
 
 from app.core.logs import HideQueryText
+from app.db.repository import get_repository
+from app.main import app
+from app.nlp import store as nlp_store
+from app.routing import store as graph_store
 
 TYPED = "kutuphane543"  # what a user typed into the search box
 X, Y = 543.21, 678.98  # a position (metres on the floor plan)
+
+
+class FakeRepository:
+    """Answers at once: an empty campus."""
+
+    async def search(self, folded, type, building, limit):
+        return []
+
+    async def all_nodes(self):
+        return []
+
+    async def all_edges(self):
+        return []
+
+    async def all_location_records(self):
+        return []
+
+    async def all_person_records(self):
+        return []
+
+    async def get_door(self, location_id):
+        return None
+
+
+class Collect(logging.Handler):
+    """Keeps every log line the server writes."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.lines: list[str] = []
+
+    def emit(self, record: logging.LogRecord) -> None:
+        self.lines.append(record.getMessage())
 
 
 def free_port() -> int:
@@ -39,22 +76,23 @@ def send(url: str, body: dict | None = None) -> None:
 
 @pytest.fixture(scope="module")
 def server_log() -> str:
+    collect = Collect()
+    loggers = [logging.getLogger(name) for name in ("uvicorn.access", "uvicorn.error")]
+    for logger in loggers:
+        logger.addHandler(collect)
+        logger.setLevel(logging.INFO)
+    app.dependency_overrides[get_repository] = FakeRepository
     port = free_port()
-    server = subprocess.Popen(
-        [sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(port)],
-        cwd=Path(__file__).parents[1],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-    )
+    # log_config=None: uvicorn keeps our logging setup, so the lines reach `collect`.
+    server = uvicorn.Server(uvicorn.Config(app, port=port, log_config=None, lifespan="off"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
     base = f"http://127.0.0.1:{port}/api/v1"
     try:
-        for _ in range(100):  # wait until the server answers
-            try:
-                urllib.request.urlopen(f"{base}/health", timeout=1).read()
+        for _ in range(100):  # wait until the server is up
+            if server.started:
                 break
-            except OSError:
-                time.sleep(0.1)
+            time.sleep(0.05)
         send(f"{base}/locations/search?q={TYPED}")
         send(
             f"{base}/route",
@@ -63,16 +101,26 @@ def server_log() -> str:
                 "to": {"locationId": 1},
             },
         )
+        send(
+            f"{base}/query",
+            {"text": TYPED, "origin": {"buildingCode": "D", "floor": 1, "x": X, "y": Y}},
+        )
     finally:
-        server.terminate()
-        output, _ = server.communicate(timeout=10)
-    return output
+        server.should_exit = True
+        thread.join(timeout=10)
+        app.dependency_overrides.clear()
+        graph_store.forget_graph()
+        nlp_store.forget_nlp()
+        for logger in loggers:
+            logger.removeHandler(collect)
+    return "\n".join(collect.lines)
 
 
 def test_the_requests_were_logged(server_log):
     """Otherwise the next tests would prove nothing."""
     assert "/locations/search" in server_log
     assert "/route" in server_log
+    assert "/query" in server_log
 
 
 def test_typed_text_is_not_in_the_log(server_log):
