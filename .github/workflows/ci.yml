@@ -34,5 +34,12 @@ jobs:
       - name: Tests (pytest)
         run: python -m pytest -q
 
+      # A-19: stop if one of our libraries has a known security hole.
+      - name: Known vulnerabilities (pip-audit)
+        run: |
+          pip install pip-audit
+          pip freeze --exclude-editable > /tmp/requirements.txt
+          pip-audit -r /tmp/requirements.txt --no-deps --progress-spinner off
+
   # The frontend job (eslint, vitest, build) is added when Area B's
   # React app is merged into main.
