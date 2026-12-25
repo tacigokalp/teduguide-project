@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { NavGraph, Route } from '../../api/types';
 import { indexGraph } from '../../nav/graph';
-import { parseQrPayload, QrAnchorProvider, SimulatedProvider, snapToGraph } from '.';
+import { localQrPosition, parseQrPayload, QrAnchorProvider, SimulatedProvider, snapToGraph } from '.';
 
 // six-node test graph: a corridor along y=0 and a branch up at x=10
 const six = indexGraph({
@@ -53,6 +53,20 @@ describe('QR payloads', () => {
     ['tg:v1:D:-1:DB014', { building: 'D', floor: -1, code: 'DB014' }],
     ['hello world', null],
   ])('%s', (raw, expected) => expect(parseQrPayload(raw)).toEqual(expected));
+
+  it.each([
+    ['tg:v1:D:0:S-ENTRANCE', { floor: 0, x: 40.54, y: 4.78 }], // main entrance node
+    ['https://tedu-guide.vercel.app/?at=D-0-S-ENTRANCE', { floor: 0, x: 40.54, y: 4.78 }],
+    ['tg:v1:D:-1:LIFT', { floor: -1, x: 34.68, y: 20.49 }],
+  ])('a known sticker (%s) resolves on the phone, no server needed', (raw, where) => {
+    expect(localQrPosition(parseQrPayload(raw)!)).toMatchObject({ buildingCode: 'D', ...where });
+  });
+
+  it('a room sticker puts you at its door', () => {
+    const p = localQrPosition({ building: 'D', floor: 2, code: 'D232' })!;
+    expect(p.floor).toBe(2);
+    expect(localQrPosition({ building: 'D', floor: 2, code: 'NOPE' })).toBeNull();
+  });
 
   it('QrAnchorProvider resolves a sticker through POST /position', async () => {
     const p = new QrAnchorProvider();
