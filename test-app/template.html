@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>D blok navigasyon testi</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#080b12;--hi:#222a3b;--ink:#f0f2f5;--mute:#a3abbd}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,Roboto,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button,select{font:inherit;color:inherit;background:var(--hi);border:0;border-radius:12px;min-height:46px;padding:0 12px}
+button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:1px}
+[aria-pressed=true]{background:#f0f2f5;color:#080b12;font-weight:600}
+.top,.sheet{width:100%;max-width:760px;margin:0 auto;padding:10px 14px;display:grid;gap:8px}
+.r{display:flex;gap:8px;align-items:center}.r>.g{flex:1}
+.map{position:relative;flex:1;min-height:180px;background:#f7f8fc}
+#map{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.map button{position:absolute;right:10px;bottom:10px;z-index:1;background:#141820;font-size:15px}
+#flr{right:auto;left:10px;bottom:auto;top:10px;font-weight:600}#say{font-size:22px;font-weight:650;line-height:1.2}#sub,#msg{color:var(--mute);font-size:15px}#msg.bad{color:#fbbf24}
+#go{background:#dc2626;font-weight:600}[hidden]{display:none!important}
+</style></head><body>
+<div class="top"><div class="r"><button id="live" class="g"></button><button id="sim" class="g"></button><button id="lang"></button></div>
+<div class="r"><label for="dest" id="lbl"></label><select id="dest" class="g"></select></div></div>
+<div class="map"><svg id="map" role="img" aria-label="D0"></svg><button id="flr"></button><button id="view"></button></div>
+<div class="sheet"><div id="say" aria-live="polite"></div><div id="sub"></div><div id="msg"></div>
+<div class="r"><button id="go" class="g"></button><button id="fixme" class="g"></button><button id="share" class="g"></button><button id="undo"></button></div></div>
+<script>
+{
+const D=/*DATA*/;
+const T={tr:{live:'Canlı konum',sim:'Simülasyon',to:'Hedef',none:'Hedef seçme, sadece konum',all:'Tüm kat',follow:'Takip et',walk:'Yürüt',stop:'Durdur',share:'Sonucu paylaş',undo:'Sil',saved:(n)=>`Kaydedildi (${n}). Şimdi başka bir yere yürü.`,fixme:'Yerimi düzelt',fixing:'Haritada durduğun yere dokun',settle:(n)=>`Konum netleşiyor (${n}/3)`,settleSub:'İlk konum kayabilir. Birkaç adım yürü veya Yerimi düzelt düğmesine bas.',
+wait:'WiFi taranıyor…',permission:'Konum izni gerekli. İzin penceresinde "Kesin" konumu seç.',wifi:'WiFi kapalı. Aç.',location:'Telefonun konumu kapalı. Aç.',throttled:'Android yeni tarama vermedi. Geliştirici seçeneklerinde "Kablosuz ağ taramasını sınırlandır" kapalı olmalı.',
+lost:'Konum bulunamadı',floor:['Zemin kat','Kat −1','Kat 1'],to3:['zemin kata','Kat −1\'e','Kat 1\'e'],stairs:'merdivenle',elevator:'asansörle',via:(t,v,f,up)=>`${t[v]} ${t.to3[f]} ${up?'çık':'in'}`,wrong:'Kat yanlış bulundu',lostSub:'Bilinen WiFi cihazı çok az. D Blokta −1, 0 veya 1. katta mısın?',here:'Yaklaşık buradasın',near:'Hedefe çok yakınsın',nearSub:'Kapı numaralarına bak, konum birkaç metre kayabilir.',
+liveMsg:'Telefonu düz, ekranı sana bakacak ve ucu yürüdüğün yöne dönük tut. Haritada durduğun yere dokun, kaydedilir.',weak:'Sinyaller kayıtlara az benziyor, konum şüpheli.',simMsg:'Kayıtlı ölçümler ve sanal adımlar, 2 kat hızlı. Kırmızı: gerçek yer. Mavi: WiFi tahmini.',only:' Canlı konum yalnız Android uygulamasında.',
+left:(m)=>`${m} m kaldı`,go:(m)=>`${m} m yürü`,L:'sola dön',R:'sağa dön',then:', sonra ',err:(m)=>`Fark ${m} m`,chk:(n,m)=>`${n} kontrol, ortanca hata ${m} m`,aps:(n,s)=>`${n} bilinen cihaz, ${s} sn önce`},
+en:{live:'Live position',sim:'Simulation',to:'Go to',none:'No destination, position only',all:'Whole floor',follow:'Follow',walk:'Walk',stop:'Pause',share:'Share result',undo:'Undo',saved:(n)=>`Saved (${n}). Now walk to another place.`,fixme:'Correct my place',fixing:'Tap where you are on the map',settle:(n)=>`Finding your position (${n}/3)`,settleSub:'The first position can be off. Walk a few steps or press Correct my place.',
+wait:'Scanning WiFi…',permission:'Location permission needed. Choose "Precise" in the dialog.',wifi:'WiFi is off. Turn it on.',location:'Phone location is off. Turn it on.',throttled:'Android gave no new scan. "Wi-Fi scan throttling" must be off in Developer options.',
+lost:'Position not found',floor:['Ground floor','Floor −1','Floor 1'],to3:['the ground floor','floor −1','floor 1'],stairs:'take the stairs',elevator:'take the lift',via:(t,v,f,up)=>`${t[v]} ${up?'up':'down'} to ${t.to3[f]}`,wrong:'Wrong floor found',lostSub:'Too few known WiFi devices. Are you in D Block on floor −1, 0 or 1?',here:'You are about here',near:'You are very close',nearSub:'Look at the door numbers, the position can be a few metres off.',
+liveMsg:'Hold the phone flat with its top pointing where you walk. Tap where you really are on the map to save it.',weak:'The signals match the records poorly, so the position is doubtful.',simMsg:'Recorded scans and simulated steps, 2x speed. Red: true place. Blue: WiFi estimate.',only:' Live position works only in the Android app.',
+left:(m)=>`${m} m left`,go:(m)=>`Walk ${m} m`,L:'turn left',R:'turn right',then:', then ',err:(m)=>`Off by ${m} m`,chk:(n,m)=>`${n} checks, median error ${m} m`,aps:(n,s)=>`${n} known devices, ${s} s ago`}};
+const $=i=>document.getElementById(i),P=D.points,L=Object.keys(P),N=D.aps.length,IX=new Map(D.aps.map((a,i)=>[a,i])),hyp=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const med=a=>{a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2};
+const lvl=p=>p[1]<-60?1:p[1]>100?2:0,LEV=[0,-1,1],USE=D.use.map(u=>{const m=new Uint8Array(D.aps.length);for(const i of u)m[i]=1;return m}),CL=D.cells.map(lvl),S=D.scans.map(([l,k,dev,s])=>({l,k,dev,v:s.split(' ').map(t=>{const[a,r]=t.split(':');return[+a,-r]})}));
+const dense=v=>{const d=new Float64Array(N).fill(-100);for(const[a,r]of v)if(r>=-90)d[a]=r;return d};
+/** One fingerprint per spot: the median of each phone's scans, then the mean of the phones. */
+const mk=use=>L.map(l=>{const m=S.filter(s=>s.l===l&&use(s)),o=new Float64Array(N),dv=[...new Set(m.map(s=>s.dev))];for(const q of dv){const d=m.filter(s=>s.dev===q).map(s=>dense(s.v));for(let i=0;i<N;i++)o[i]+=med(d.map(x=>x[i]))/dv.length}return[l,o]});
+const FULL=radio(()=>true),HALF=radio(s=>!s.k),C=D.cells,TEMP=12;
+/** The expected signal of every device in every 1 m cell, filled in between the surveyed spots. */
+function radio(use){
+  const m=mk(use),mu=[0,1,2].map(f=>{const q=m.filter(([l])=>lvl(P[l])===f),o=new Float64Array(N);for(const[,v]of q)for(let i=0;i<N;i++)o[i]+=v[i]/q.length;return o});
+  return D.cells.map((_,c)=>{const u=mu[CL[c]],f=Float64Array.from(u),[first,...w]=D.W[c];w.forEach((k,j)=>{const v=m[first+j][1];for(let i=0;i<N;i++)f[i]+=k*(v[i]-u[i])});return f});
+}
+/** First the floor (all devices), then the place (only the devices heard on that floor).
+ *  p: how well each cell fits, sums to 1 on every floor. mass: how likely each floor is. null = too few known devices. */
+function fit(v,map){
+  const known=v.filter(x=>x[1]>=-90).length;if(known<6)return null;
+  const q=dense(v),A=[],B=[],R=[];
+  map.forEach((f,c)=>{const m=USE[CL[c]],n=D.use[CL[c]].length;let s=0,o=0;for(let i=0;i<N;i++){const e=(f[i]-q[i])**2;s+=e;if(m[i])o+=e}
+    const l=Math.log(D.var[c]);A.push((-.5*s/D.var[c]-.5*N*l)/TEMP);B.push((-.5*o/D.var[c]-.5*n*l)/TEMP);R.push(Math.sqrt(o/n))});
+  const top=Math.max(...A),mass=[0,0,0],best=[-1/0,-1/0,-1/0],rm=[0,0,0],sum=[0,0,0];
+  A.forEach((a,c)=>{const f=CL[c];mass[f]+=Math.exp(a-top);if(B[c]>best[f]){best[f]=B[c];rm[f]=R[c]}});
+  const p=B.map((b,c)=>{const x=Math.exp(b-best[CL[c]]);sum[CL[c]]+=x;return x}),t=mass[0]+mass[1]+mass[2],fl=mass.indexOf(Math.max(...mass));
+  return{p:p.map((x,c)=>x/sum[CL[c]]),mass:mass.map(x=>x/t),floor:fl,known,rms:rm[fl]};
+}
+const cell=new Map(C.map(([x,y],i)=>[Math.round(x*2)+','+Math.round(y*2),i])),memo=new Map();
+/** Nearest cell, or -1 when the place is not walkable. */
+function cellOf(x,y){const k=Math.round(x*4)+','+Math.round(y*4);if(memo.has(k))return memo.get(k);let b=-1,d=1.1;for(let i=0;i<C.length;i++){const e=Math.max(Math.abs(C[i][0]-x),Math.abs(C[i][1]-y));if(e<d){d=e;b=i}}memo.set(k,b);return b}
+const rnd=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
+/** Particle filter: 500 guesses walk with every step and are judged by every WiFi scan. */
+class Tracker{
+  constructor(){this.q=null;this.hist=[];this.f=null;this.sw=0;this.walked=false}
+  seed(f){const a=[];for(let i=0;i<500;i++)a.push(this.draw(f));this.q=a;this.norm()}
+  draw(f){let r=Math.random(),c=0;while(c<C.length-1&&(r-=f.p[c])>0)c++;while(!f.p[c]&&c>0)c--;return{x:C[c][0]+Math.random()-.5,y:C[c][1]+Math.random()-.5,b:rnd()*.35,w:1}}
+  /** The person says where they stand: all guesses start there, within about 1 m. */
+  // Until the first step (at most 30 s) WiFi may not move that place.
+  place(p){const a=[];while(a.length<500){const x=p[0]+rnd()*.8,y=p[1]+rnd()*.8;if(cellOf(x,y)>=0)a.push({x,y,b:rnd()*.35,w:1/500})}this.q=a;this.hist=[];this.held=null;this.f=lvl(p);this.sw=0}
+  /** heading: radians on the plan (0 = right, counter-clockwise) */
+  step(h,t,n=1){
+    this.walked=true;const len=.68*n;this.hist.push([t,Math.cos(h)*len,Math.sin(h)*len]);if(this.hist.length>40)this.hist.shift();if(!this.q)return;
+    for(const p of this.q){const a=h+p.b+rnd()*.12,l=len*(1+rnd()*.15),x=p.x+Math.cos(a)*l,y=p.y+Math.sin(a)*l;p.b+=rnd()*.03;if(cellOf(x,y)>=0){p.x=x;p.y=y}else p.w*=.6}
+    this.norm();
+  }
+  /** t: the moment in the middle of the scan. Steps after it are taken back before judging. */
+  scan(f,t){
+    // Which floor? Two scans in a row must agree before the floor changes.
+    const best=f.floor,held=this.held!==undefined&&!this.hist.length;
+    if(!this.q)this.f=best;else if(best!==this.f&&f.mass[best]>.9&&!held){if(++this.sw<2)return;this.f=best;this.q=null;this.hist=[];this.held=undefined}
+    this.sw=0;f={p:f.p.map((p,c)=>CL[c]===this.f?p:0)};
+    if(!this.q)return this.seed(f);if(this.held!==undefined&&!this.hist.length){this.held??=t;if(t-this.held<30000)return}let dx=0,dy=0;for(const[s,x,y]of this.hist)if(s>t){dx+=x;dy+=y}
+    const blind=!this.walked,moved=blind||this.hist.some(([s])=>s>t-5000),pow=moved?1:.5;
+    // No step was ever counted: the person may have walked unseen, so trust the scan far more.
+    if(blind)for(const p of this.q){const x=p.x+rnd()*4,y=p.y+rnd()*2;if(cellOf(x,y)>=0){p.x=x;p.y=y}}
+    for(const p of this.q){let c=cellOf(p.x-dx,p.y-dy);if(c<0)c=cellOf(p.x,p.y);p.w*=((c<0?0:f.p[c])+2e-4)**pow;}
+    this.norm();this.resample();
+    for(let i=0;i<(blind?300:20);i++){const g=this.draw(f);g.x+=dx;g.y+=dy;if(cellOf(g.x,g.y)>=0){g.w=1/500;this.q[Math.floor(Math.random()*500)]=g}}
+    this.norm();
+  }
+  norm(){const s=this.q.reduce((a,p)=>a+p.w,0)||1;for(const p of this.q)p.w/=s;if(1/this.q.reduce((a,p)=>a+p.w*p.w,0)<200)this.resample()}
+  resample(){const q=this.q,o=[],u=Math.random()/500;let c=q[0].w,i=0;for(let k=0;k<500;k++){while(u+k/500>c&&i<499)c+=q[++i].w;const p=q[i],x=p.x+rnd()*.25,y=p.y+rnd()*.25,ok=cellOf(x,y)>=0;o.push({x:ok?x:p.x,y:ok?y:p.y,b:p.b,w:1/500})}this.q=o}
+  near(p){return cellOf(...p)>=0?p:C.filter(c=>lvl(c)===lvl(p)).reduce((a,b)=>hyp(a,p)<hyp(b,p)?a:b)}
+  get(){let x=0,y=0,s=0;for(const p of this.q){x+=p.w*p.x;y+=p.w*p.y}for(const p of this.q)s+=p.w*((p.x-x)**2+(p.y-y)**2);return{p:[x,y],r:Math.sqrt(s)}}
+}
+// ---- walking map
+const G=D.nodes,adj=G.map(()=>[]);for(const[a,b,w]of D.edges){adj[a].push([b,w]);adj[b].push([a,w])}
+function snap(p){let best;for(const[a,b,,up]of D.edges){if(up)continue;const A=G[a],B=G[b],dx=B[0]-A[0],dy=B[1]-A[1],n=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p[0]-A[0])*dx+(p[1]-A[1])*dy)/n)),q=[A[0]+t*dx,A[1]+t*dy],d=hyp(p,q);if(!best||d<best.d)best={q,d,a,b}}return best}
+function route(p,door){
+  const s=snap(p),dist=G.map(()=>1/0),prev=[],open=new Set([s.a,s.b]);dist[s.a]=hyp(s.q,G[s.a]);dist[s.b]=hyp(s.q,G[s.b]);
+  while(open.size){let u=-1;for(const o of open)if(u<0||dist[o]<dist[u])u=o;open.delete(u);for(const[v,w]of adj[u])if(dist[u]+w<dist[v]){dist[v]=dist[u]+w;prev[v]=u;open.add(v)}}
+  if(!isFinite(dist[door]))return null;const path=[];for(let u=door;u!==undefined;u=prev[u])path.unshift(u);
+  // line: up to the stairs or lift if the floor changes there, else up to the door
+  const jump=i=>i>0&&i<path.length&&lvl(G[path[i]])!==lvl(G[path[i-1]]),cut=path.findIndex((_,i)=>jump(i)),all=[s.q,...path.map(u=>G[u])];
+  const via=cut<0?null:D.edges.find(e=>e[3]&&e.includes(path[cut-1])&&e.includes(path[cut]))[3];let end=cut;while(cut>0&&jump(end+1))end++;
+  return{all,line:cut<0?all:all.slice(0,cut+1),via,to:cut<0?null:lvl(G[path[end]]),m:dist[door]};
+}
+/** First walk and the turn after it. Bends under 35 degrees and pieces under 2 m are ignored. */
+function advice(line){
+  const seg=[];for(let i=1;i<line.length;i++){const d=hyp(line[i-1],line[i]);if(d<.05)continue;const h=Math.atan2(line[i][1]-line[i-1][1],line[i][0]-line[i-1][0]),z=seg.at(-1);
+    if(z&&Math.abs(ang(h-z.h))<.61)z.d+=d;else seg.push({h,d})}
+  const big=seg.filter(s=>s.d>=2),out=[];for(const s of big){const z=out.at(-1);if(z&&Math.abs(ang(s.h-z.h))<.61)z.d+=s.d;else out.push({...s})}
+  if(!out.length)return null;return{m:out[0].d,turn:out[1]?(ang(out[1].h-out[0].h)>0?'L':'R'):null};
+}
+function ang(a){return Math.atan2(Math.sin(a),Math.cos(a))}
+// ---- state
+const START=D.rooms.findIndex(r=>r.tr.startsWith('D128'));
+const app=window.TG;let lang='tr',live=!!app,dest=null,fix=null,fixAt=0,status='wait',est=null,shown=null,rt=null,truth=null,checks=[],follow=true,cam=null;
+let me=[...P['0:C10']],hold=null,walkLine=null,walking=false,last=0,lastScan=0,simErr=[],trk=new Tracker(),spread=3,scanAt=[],stepLeft=0,bias=0,fixing=false,scans=0,lastV=null,stepsAll=0,savedAt=0;const KEY='tg-checks-v6';
+try{checks=JSON.parse(localStorage.getItem(KEY))||[]}catch{checks=[]}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(checks))}catch{}};
+/** Saves one real place next to the guess and the scan. A second tap at the same spot replaces the first. */
+function save(t,kind){
+  const z=checks.at(-1),c={t,p:est?[...est]:null,e:!est||lvl(t)!==lvl(est)?99:hyp(t,est),kind,at:Date.now(),steps:stepsAll,v:lastV};
+  if(z&&z.steps===c.steps&&c.at-z.at<60000&&lvl(z.t)===lvl(t)&&hyp(z.t,t)<8){c.p=z.p;c.v=z.v;c.e=!z.p||lvl(t)!==lvl(z.p)?99:hyp(t,z.p);if(z.kind==='fix')c.kind='fix';checks.pop()}
+  checks.push(c);savedAt=Date.now();keep();
+}
+
+const f1=x=>x.toFixed(1).replace('.',lang==='tr'?',':'.'),px=p=>[D.M[0]*p[0]+D.M[2]*p[1]+D.M[4],D.M[1]*p[0]+D.M[3]*p[1]+D.M[5]];
+const inv=([u,v])=>{const[a,b,c,d,e,f]=D.M,k=a*d-b*c;u-=e;v-=f;return[(d*u-c*v)/k,(a*v-b*u)/k]};
+$('map').innerHTML=`${D.boxes.map(b=>`<image href="${b.img}" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}"/>`).join('')}<polyline id="ln" fill="none" stroke="#f97316" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><circle id="goal" r="14" fill="#f97316" stroke="#fff" stroke-width="5"/>
+<circle id="halo" r="${5*D.M[0]}" fill="#3b82f6" opacity=".16"/><circle id="est" r="15" fill="#2563eb" stroke="#fff" stroke-width="5"/><circle id="tru" r="12" fill="#dc2626" stroke="#fff" stroke-width="4"/>`;
+const at=(id,p)=>{$(id).style.display=p?'':'none';if(p){const[u,v]=px(p);$(id).setAttribute('cx',u);$(id).setAttribute('cy',v)}};
+function take(v,mid){
+  fix=fit(v,live?FULL:HALF);fixAt=Date.now();status=fix?'ok':'lost';
+  if(fix){trk.scan(fix,mid);scans++}else{trk=new Tracker();scans=0}
+  move();
+}
+function move(){if(trk.q){const g=trk.get();est=g.p;spread=g.r;if(!live)simErr.push(lvl(est)===lvl(me)?hyp(est,me):NaN)}else est=null;plan()}
+/** az: compass degrees. On the plan, up is 46 degrees and right is 136 degrees (measured, S-04). */
+window.onStep=(az,n)=>{if(!live)return;stepsAll+=n;trk.step((136-az)*Math.PI/180,Date.now(),n);if(trk.q)move()};
+function plan(){rt=est&&dest!==null?route(est,D.rooms[dest].door):null;text()}
+window.onScan=(list,ms=5000)=>{if(!live)return;lastV=list.filter(x=>IX.has(x[0])).map(([a,r])=>[IX.get(a),r]);take(lastV,Date.now()-ms/2)};
+window.onStatus=s=>{if(!live)return;if(s!=='throttled'||Date.now()-fixAt>15000){status=s;text()}};
+function simScan(p,mid){const l=L.reduce((a,b)=>hyp(P[a],p)<hyp(P[b],p)?a:b),c=S.filter(s=>s.l===l&&s.k);take(c[Math.floor(Math.random()*c.length)].v,mid)}
+const seen=()=>follow?lvl(shown??est??me):cam?.f??lvl(shown??me),summary=t=>{const e=checks.map(c=>c.e).filter(x=>x<99);return t.chk(checks.length,e.length?f1(med(e)):'-')};
+function text(){
+  const t=T[lang];document.documentElement.lang=lang;$('live').textContent=t.live;$('sim').textContent=t.sim;$('lang').textContent=lang==='tr'?'EN':'TR';$('lbl').textContent=t.to;
+  $('live').hidden=$('sim').hidden=!app;$('live').setAttribute('aria-pressed',live);$('sim').setAttribute('aria-pressed',!live);$('view').textContent=follow?t.all:t.follow;$('flr').textContent=t.floor[seen()];
+  $('fixme').hidden=!live;$('fixme').textContent=t.fixme;$('fixme').setAttribute('aria-pressed',fixing);$('go').hidden=live;$('go').textContent=walking?t.stop:t.walk;$('share').hidden=$('undo').hidden=!live||!checks.length;$('share').textContent=t.share;$('undo').textContent=t.undo;
+  const sel=$('dest'),v=dest===null?'':String(dest);if(sel.dataset.l!==lang){sel.dataset.l=lang;sel.replaceChildren(new Option(t.none,''),...D.rooms.map((r,i)=>new Option(r[lang],i)))}sel.value=v;
+  let say,sub='',msg=live?t.liveMsg:t.simMsg+(app?'':t.only),bad=false;
+  if(!est){say=status==='lost'?t.lost:t.wait;if(status==='lost')sub=t.lostSub}
+  else if(live&&scans<3){say=t.settle(scans);sub=t.settleSub}
+  else if(rt&&rt.via){const a=advice(rt.line),up=t.via(t,rt.via,rt.to,LEV[rt.to]>LEV[lvl(est)]);let d=0;rt.line.forEach((p,i)=>{if(i)d+=hyp(p,rt.line[i-1])});say=d<4||!a?up[0].toLocaleUpperCase(lang)+up.slice(1):t.go(Math.round(a.m))+t.then+(a.turn?t[a.turn]:up);sub=t.left(Math.round(rt.m))}
+  else if(rt){const a=advice(rt.line);if(rt.m<5||!a){say=t.near;sub=t.nearSub}else{say=t.go(Math.round(a.m))+(a.turn?t.then+t[a.turn]:'');sub=t.left(Math.round(rt.m))}}
+  else say=t.here;
+  if(live){if(fixing){msg=t.fixing;bad=true}else if(Date.now()-savedAt<5000)msg=t.saved(checks.length);else if(['permission','wifi','location','throttled'].includes(status)){msg=t[status];bad=true}else if(fix&&fix.rms>D.far){msg=t.weak;bad=true}
+    if(checks.length&&scans>2)sub=(checks.at(-1).e<99?t.err(f1(checks.at(-1).e)):t.wrong)+'. '+summary(t);else if(fix&&est&&!rt&&scans>2)sub=t.aps(fix.known,Math.round((Date.now()-fixAt)/1000))}
+  else if(est&&!rt)sub=lvl(est)===lvl(me)?t.err(f1(hyp(est,me))):t.wrong;
+  $('say').textContent=say;$('sub').textContent=sub;$('msg').textContent=msg;$('msg').className=bad?'bad':'';
+}
+function draw(t){
+  const dt=Math.min(.1,(t-last)/1000);last=t;
+  if(!live&&walking&&walkLine){let go=2.4*dt;while(go>0&&walkLine.length){const q=walkLine[0],d=hyp(me,q);if(lvl(q)!==lvl(me)){hold??=t;if(t-hold<3000)break;hold=null;me=walkLine.shift();scanAt=[];continue}const l=Math.min(d,go),a=Math.atan2(q[1]-me[1],q[0]-me[0]);if(d<=go)me=walkLine.shift();else me=[me[0]+(q[0]-me[0])*go/d,me[1]+(q[1]-me[1])*go/d];go-=l||1e-6;stepLeft+=l;if(stepLeft>.68){stepLeft-=.68;trk.step(a+bias+rnd()*.15,t);if(trk.q)move()}}if(!walkLine.length){walking=false;text()}}
+  if(!live&&(walking||!est)){scanAt.push([t,me]);while(scanAt.length&&t-scanAt[0][0]>1250)scanAt.shift();if(t-lastScan>2500||!est){lastScan=t;simScan(scanAt[0][1],t-1250)}}
+  if(est){shown=shown&&lvl(shown)===lvl(est)?[shown[0]+(est[0]-shown[0])*Math.min(1,dt*8),shown[1]+(est[1]-shown[1])*Math.min(1,dt*8)]:[...est]}else shown=null;
+  $('halo').setAttribute('r',Math.max(2,Math.min(12,spread*1.3))*D.M[0]);at('est',shown);at('halo',shown);at('tru',live?truth:me);at('goal',rt?rt.line.at(-1):null);$('ln').setAttribute('points',rt?rt.line.map(p=>px(p).join()).join(' '):'');
+  const r=$('map').getBoundingClientRect(),B=D.boxes[seen()],c=shown?px(shown):[B.x+B.w/2,B.y+B.h/2];let w=follow?Math.min(B.w,Math.max(800,r.width*1.2)):cam?.w??B.w;const h=w*r.height/r.width;
+  let x=c[0]-w/2,y=c[1]-h/2;if(!follow){x=(cam?.x??B.x+B.w/2)-w/2;y=(cam?.y??B.y+B.h/2)-h/2}
+  $('map').setAttribute('viewBox',`${x} ${y} ${w} ${h}`);requestAnimationFrame(draw);
+}
+function newWalk(){walkLine=dest===null?null:route(me,D.rooms[dest].door)?.all??null;hold=null;walking=!!walkLine&&!live;bias=rnd()*.17}
+function mode(v){live=v;est=fix=shown=truth=rt=null;status='wait';walking=fixing=false;scans=0;trk=new Tracker();app?.setLive(v);if(!v)newWalk();text()}
+$('dest').onchange=e=>{dest=e.target.value===''?null:+e.target.value;if(!live)newWalk();plan()};
+$('live').onclick=()=>mode(true);$('sim').onclick=()=>{dest??=START;mode(false)};$('lang').onclick=()=>{lang=lang==='tr'?'en':'tr';text()};
+$('view').onclick=()=>{follow=!follow;cam=null;text()};
+$('flr').onclick=()=>{const f=[2,0,1][seen()],B=D.boxes[f];follow=false;cam={f,w:B.w,x:B.x+B.w/2,y:B.y+B.h/2};text()};
+$('go').onclick=()=>{if(walking)walking=false;else{if(dest===null)dest=START;if(!walkLine?.length){if(hyp(me,G[D.rooms[dest].door])<2)me=[...P[me[0]>50?'0:C10':'0:C21']],est=shown=null,trk=new Tracker();newWalk()}walking=!!walkLine}plan()};
+$('fixme').onclick=()=>{fixing=!fixing;text()};
+$('undo').onclick=()=>{checks.pop();keep();savedAt=0;truth=null;text()};
+$('share').onclick=()=>{const o=p=>{if(!p)return',,';const f=lvl(p);return[LEV[f],p[0].toFixed(1),(p[1]-LEV[f]*D.off).toFixed(1)].join()},hm=x=>new Date(x).toTimeString().slice(0,8);
+  app.share('TEDU Guide D WiFi test v7, '+new Date().toLocaleString(lang)+'\n'+summary(T[lang])+'\ntime,kind,true_floor,true_x,true_y,est_floor,est_x,est_y,error_m,steps\n'+checks.map(c=>[hm(c.at),c.kind,o(c.t),o(c.p),c.e<99?c.e.toFixed(1):'-',c.steps].join()).join('\n')
+  +'\nSCANS3\n'+checks.map(c=>[...(c.v||[])].filter(x=>x[1]>-90).sort((a,b)=>b[1]-a[1]).slice(0,40).map(([a,r])=>(a*69+Math.max(0,Math.min(68,-r-20))).toString(36).padStart(3,'0')).join('')).join('\n'))};
+let drag=null;const map=$('map'),un=e=>{const m=map.getScreenCTM().inverse(),q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m);return[q.x,q.y]};
+map.onpointerdown=e=>{const v=map.viewBox.baseVal;drag={f:seen(),x:e.clientX,y:e.clientY,cx:v.x+v.width/2,cy:v.y+v.height/2,w:v.width,k:v.width/map.getBoundingClientRect().width,moved:false};map.setPointerCapture(e.pointerId)};
+map.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<10)return;drag.moved=true;if(follow){follow=false;text()}{const f=drag.f,B=D.boxes[f];cam={f,w:drag.w,x:Math.max(B.x,Math.min(B.x+B.w,drag.cx-dx*drag.k)),y:Math.max(B.y,Math.min(B.y+B.h,drag.cy-dy*drag.k))}}};
+map.onpointercancel=()=>drag=null;
+map.onpointerup=e=>{const tap=drag&&!drag.moved;drag=null;if(!tap||!live)return;const t=inv(un(e));if(fixing){save(t,'fix');fixing=false;trk.place(trk.near(t));scans=3;truth=null;status='ok';move();return}if(!est)return;truth=t;save(t,'tap');text()};
+window.tgTest={lvl,fit,Tracker,rnd,mk,cellOf,FULL,HALF,S,P,L,route,snap,advice,hyp,med,D,IX,get:()=>({est,me,rt,simErr,checks,status,walking,dest})};
+if(!app)dest=START;mode(live);setInterval(()=>{if(live)text()},1000);requestAnimationFrame(draw);
+}
+</script></body></html>
