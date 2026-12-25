@@ -86,6 +86,8 @@ export interface QueryResponse {
   clarification: { question: string; options: string[] } | null;
   route: Route | null;
   latencyMs: number;
+  /** The backend's answer sentence in both languages (S-11). The mock has none. */
+  answer?: { text: string; textTr: string };
 }
 
 export type StepType = 'walk' | 'stairs' | 'elevator' | 'turn' | 'arrive';
