@@ -28,7 +28,7 @@ function ConsentGate({ children }: { children: ReactNode }) {
 }
 
 /**
- * QR stickers can also be plain links: https://tedu-guide.vercel.app/?at=D-0-D032 (Project.md §8).
+ * QR stickers can also be plain links: https://teduguide-app.vercel.app/?at=D-0-D032 (Project.md §8).
  * A shared route adds the destination: /?to=D232&at=D-0-D032 (Share on the navigation screen).
  */
 function QrLinkHandler() {

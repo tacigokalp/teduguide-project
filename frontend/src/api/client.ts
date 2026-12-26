@@ -178,7 +178,9 @@ export const api = {
   buildings: () => request<Building[]>('GET', '/buildings'),
   floors: (code: string) => request<Floor[]>('GET', `/buildings/${code}/floors`),
   floorFeatures: (code: string, floor: number) => request<Location[]>('GET', `/buildings/${code}/floors/${floor}/features`),
-  navGraph: (code: string) => request<NavGraph>('GET', `/buildings/${code}/graph`),
+  // A-15: same shape as NavGraph (the backend serves data/nav/D.json, with an ETag). Its refCode is still null,
+  // so the QR lookup keeps using the built-in map (localQrPosition).
+  navGraph: (code: string) => request<NavGraph>('GET', `/buildings/${code}/nav-graph`, undefined, false, LIVE.has('nav-graph')),
   route: async (body: RouteRequest) =>
     LIVE.has('route')
       ? request<Route>('POST', '/route', await toBackendRoute(body), false, true)

@@ -2,7 +2,7 @@
  * Mock API (B-05): answers exactly like the contract in Project.md §10.4, using MSW.
  * Used by `pnpm dev` (until Area A's backend is live) and by the tests.
  * Extra endpoints this frontend needs, to propose at the API-contract meeting (S-02):
- *   GET /buildings/{code}/graph             walking graph for the phone (NavGraphCache, B-13)
+ *   GET /buildings/{code}/nav-graph         walking graph for the phone (NavGraphCache, B-13)
  *   GET /buildings/{code}/floors/{f}/features rooms of one floor (contract says /floors/{id}/features)
  *   GET /admin/people                        list for the admin screen
  */
@@ -67,7 +67,7 @@ export const handlers = [
       [...db.locations.values()].filter((l) => l.building === params.code && l.floor === Number(params.floor)),
     ),
   ),
-  http.get(`${B}/buildings/:code/graph`, ({ params }) =>
+  http.get(`${B}/buildings/:code/nav-graph`, ({ params }) =>
     params.code === 'D' ? HttpResponse.json(db.graph) : err(404, 'GRAPH_NOT_FOUND', 'No graph for this building'),
   ),
 
