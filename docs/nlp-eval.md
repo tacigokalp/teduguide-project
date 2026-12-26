@@ -1,6 +1,6 @@
 # Language chain evaluation (EVAL-NLP-001)
 
-Run on 2026-12-25. Parser: fast path + rules (no OpenAI yet, C-07 is on hold).
+Run on 2026-12-25. Parser: fast path + rules (without the optional local model, C-07).
 Set: `data/eval/nlp_queries.csv` (200 questions) on `data/eval/eval_campus.json`.
 
 ## How to read this score
@@ -13,7 +13,7 @@ Set: `data/eval/nlp_queries.csv` (200 questions) on `data/eval/eval_campus.json`
 - Two mistakes are left on purpose, not hidden: the dean's office asked by a Turkish
   word form ("dekanlık" vs "dekanlığı": suffix change) and a menu question
   ("yemekhanede bugün ne var") that needs information we do not have.
-- The scores are for fast path + rules only. The OpenAI parser (C-07) is not built yet;
+- The scores are for fast path + rules only. The local model (C-07, optional) is not measured here;
   the same set must be run on it for a comparison.
 
 ## Result

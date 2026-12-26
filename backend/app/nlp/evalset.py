@@ -269,7 +269,7 @@ def render_markdown(s: Score, results: list[RowResult], when: str) -> str:
     out = [
         "# Language chain evaluation (EVAL-NLP-001)",
         "",
-        f"Run on {when}. Parser: fast path + rules (no OpenAI yet, C-07 is on hold).",
+        f"Run on {when}. Parser: fast path + rules (without the optional local model, C-07).",
         f"Set: `data/eval/nlp_queries.csv` ({s.total} questions) on `data/eval/eval_campus.json`.",
         "",
         "## How to read this score",
@@ -282,7 +282,7 @@ def render_markdown(s: Score, results: list[RowResult], when: str) -> str:
         "- Two mistakes are left on purpose, not hidden: the dean's office asked by a Turkish",
         '  word form ("dekanl\u0131k" vs "dekanl\u0131\u011f\u0131": suffix change) and a menu question',
         '  ("yemekhanede bug\u00fcn ne var") that needs information we do not have.',
-        "- The scores are for fast path + rules only. The OpenAI parser (C-07) is not built yet;",
+        "- The scores are for fast path + rules only. The local model (C-07, optional) is not measured here;",
         "  the same set must be run on it for a comparison.",
         "",
         "## Result",

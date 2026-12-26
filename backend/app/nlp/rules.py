@@ -2,7 +2,7 @@
 
 Simple keywords decide the intent; the campus index finds the place or
 person. It never fails: the worst answer is Intent.UNKNOWN. It is the last
-link of the chain, so the app still works when OpenAI is down.
+link of the chain, so the app still works without the language model.
 
 Order of the decision (first match wins):
   1. hours words (kaçta, açılır, open, closes)       -> QUERY_HOURS (+ person if named)

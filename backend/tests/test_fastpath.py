@@ -7,7 +7,7 @@ from tests.nlp_data import build_index
 fast = FastPathParser(build_index())
 
 
-# UT-NLP-002: the fast path answers without network, database or OpenAI.
+# UT-NLP-002: the fast path answers without network, database or language model.
 @pytest.mark.parametrize(
     "text, intent, room",
     [

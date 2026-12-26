@@ -18,7 +18,11 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+asyncpg://tedu:tedu@localhost:5432/tedu"
     jwt_secret: str = "change-me"
     cors_origins: str = "http://localhost:5173"  # comma separated list
-    openai_api_key: str = ""
+    # C-07: a local language model. Empty = no model, the rules answer (the live site).
+    # Must be a machine the team runs: the privacy notice says questions stay with us.
+    ollama_url: str = ""  # e.g. http://localhost:11434
+    ollama_model: str = "qwen2.5:3b"
+    ollama_timeout_s: float = 1.5
 
     @property
     def cors_origin_list(self) -> list[str]:

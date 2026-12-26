@@ -8,8 +8,10 @@ from typing import Annotated
 
 from fastapi import Depends
 
+from app.core.config import get_settings
 from app.db.repository import CampusRepository, get_repository
 from app.nlp.index import CampusIndex
+from app.nlp.llm import OllamaIntentParser
 from app.nlp.service import NlpService
 
 _service: NlpService | None = None
@@ -20,7 +22,14 @@ async def get_nlp(repo: Annotated[CampusRepository, Depends(get_repository)]) ->
     if _service is None:
         locations = await repo.all_location_records()
         people = await repo.all_person_records()
-        service = NlpService(CampusIndex(locations, people))
+        index = CampusIndex(locations, people)
+        settings = get_settings()
+        llm = None
+        if settings.ollama_url:  # optional: without it the rules do the work (C-07)
+            llm = OllamaIntentParser(
+                index, settings.ollama_url, settings.ollama_model, settings.ollama_timeout_s
+            )
+        service = NlpService(index, llm)
         if not locations:
             return service  # the database is still empty: look again next time
         _service = service
