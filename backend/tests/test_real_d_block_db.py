@@ -117,6 +117,26 @@ async def test_a_dash_makes_a_different_room(real, client, q, first):  # noqa: F
     assert r.json()[0]["code"] == first
 
 
+# IT-API-005 (A-15): the walking map from the server is the same as the one built into the
+# app (data/nav/D.json), so the app can switch to the server without any difference.
+async def test_nav_graph_is_the_app_map(real, client):  # noqa: F811
+    r = await client.get("/api/v1/buildings/D/nav-graph")
+    assert r.status_code == 200, r.text
+    served = r.json()
+    app_map = json.loads(GRAPH_FILE.read_text(encoding="utf-8"))
+
+    def node(n: dict) -> tuple:
+        return (n["id"], n["floor"], n["x"], n["y"], n["kind"], n["accessible"], n["room"])
+
+    def edge(e: dict) -> tuple:
+        return (frozenset((e["from"], e["to"])), e["kind"], e["weightM"], e["accessible"])
+
+    assert sorted(map(node, served["nodes"])) == sorted(map(node, app_map["nodes"]))
+    assert sorted(map(edge, served["edges"]), key=str) == sorted(
+        map(edge, app_map["edges"]), key=str
+    )
+
+
 # IT-API-008
 @pytest.mark.parametrize("text", ["D232 nerede?", "Where is D232?", "d232"])
 async def test_query_d232_from_d032(real, client, text):  # noqa: F811
