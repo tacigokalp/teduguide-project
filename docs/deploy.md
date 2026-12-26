@@ -3,7 +3,7 @@
 | Part | Where | Address |
 |---|---|---|
 | Database (PostgreSQL + PostGIS) | Supabase, region eu-central-1 (Frankfurt) | private |
-| Backend (FastAPI, `backend/Dockerfile`) | Render, region Frankfurt | https://teduguide-project.onrender.com |
+| Backend (FastAPI, `backend/Dockerfile`) | Render, region **Frankfurt** (must be next to the database) | https://teduguide-api.onrender.com |
 | Frontend (React, `frontend/`) | Vercel | https://teduguide-app.vercel.app |
 | Keep-alive and uptime record | UptimeRobot, every 5 minutes | `/api/v1/health` |
 
@@ -20,9 +20,9 @@ The tables (and the PostGIS and pg_trgm extensions) are made by the backend itse
 
 ## 2. Backend on Render
 
-1. *New* → *Web Service* → repo `teduguide-project`, branch `main`.
-2. Language **Docker**. Region **Frankfurt** (next to the database). Root Directory **empty** (the image needs `data/seed`). Dockerfile Path `./backend/Dockerfile`.
-3. Instance type **Free**. Health Check Path `/api/v1/health`.
+1. *New* → *Web Service* → repo `teduguide-project`, branch `main`. Name `teduguide-api` (the name gives the address).
+2. Language **Docker**. Region **Frankfurt**, next to the database. The form starts on Oregon: change it, a service cannot move later. Our first service stayed in Oregon by mistake and every search took about 1 s instead of 0.08 s ([perf/README.md](perf/README.md)). Root Directory **empty** (the image needs `data/seed`). Dockerfile Path `./backend/Dockerfile`.
+3. Instance type **Free** (the form may start on a paid one). Health Check Path `/api/v1/health`.
 4. Environment variables:
 
 | Name | Value |
@@ -56,7 +56,7 @@ If the map data changed later, restart the service on Render afterwards (*Manual
 
 | Name | Value | Why |
 |---|---|---|
-| `VITE_API_URL` | `https://teduguide-project.onrender.com/api/v1` | where the backend is |
+| `VITE_API_URL` | `https://teduguide-api.onrender.com/api/v1` | where the backend is |
 | `VITE_USE_MOCK` | `1` | hybrid mode: what the backend does not have yet comes from the test data |
 | `VITE_LIVE_ENDPOINTS` | `health,search,query,route` | these go to the real backend; add a name when the backend gets that endpoint |
 
@@ -66,19 +66,19 @@ If the map data changed later, restart the service on Render afterwards (*Manual
 ## 5. Keep it awake: UptimeRobot
 
 Render's free service sleeps after about 15 minutes without outside requests; the first request then takes 30-60 s. Render's own health checks do not count.
-UptimeRobot → *New monitor* → type **HTTP(s)**, URL `https://teduguide-project.onrender.com/api/v1/health`, interval **5 minutes**. It also e-mails when the server is down, and its uptime page is our evidence for NFR-03 (test MON-AVL-001).
+UptimeRobot → *New monitor* → type **HTTP(s)**, URL `https://teduguide-api.onrender.com/api/v1/health`, interval **5 minutes**. It also e-mails when the server is down, and its uptime page is our evidence for NFR-03 (test MON-AVL-001).
 
 ## 6. Check (test E2E-DEP-001)
 
 ```
-curl https://teduguide-project.onrender.com/api/v1/health
-curl "https://teduguide-project.onrender.com/api/v1/locations/search?q=D232"
+curl https://teduguide-api.onrender.com/api/v1/health
+curl "https://teduguide-api.onrender.com/api/v1/locations/search?q=D232"
 ```
 
 Then open the site, search "D232" and watch Render → *Logs* → *Live tail*: a line `"POST /api/v1/query HTTP/1.1" 200 OK` must appear (the typed text is never in the log, A-19).
 Note: the Diagnostics screen of the app shows the test data in hybrid mode, because its requests do not carry the live header. Use the log instead.
 
-Result on 26.12.2026: passed. Search and `/query` answer in about 0.25-1 s from outside (a few ms on a laptop), D032 → D232 gives 111.7 m.
+Result on 26.12.2026: passed. From Turkey, one search or `/query` takes about 70-80 ms (a few ms on a laptop); D032 → D232 gives 111.7 m. With 100 users at once: [perf/README.md](perf/README.md).
 
 ## Known limits of the free plans
 
