@@ -3,7 +3,7 @@
 The endpoints never write SQL. Tests can replace this class with a fake one.
 """
 
-from typing import Annotated
+from typing import Annotated, Any
 
 from fastapi import Depends
 from sqlalchemy import func, select, text
@@ -249,6 +249,43 @@ class CampusRepository:
             )
         )
         return [GraphEdge(*row) for row in rows]
+
+    async def public_nav_graph(self, building_code: str) -> tuple[list[Any], list[Any]] | None:
+        """(nodes, edges) of one building WITHOUT restricted areas, ordered so the same map
+        always gives the same answer. None means: there is no such building."""
+        building_id = await self.session.scalar(
+            select(Building.id).where(Building.code == building_code)
+        )
+        if building_id is None:
+            return None
+        params = {"building": building_id}
+        nodes = (await self.session.execute(_PUBLIC_NODES_SQL, params)).all()
+        edges = (await self.session.execute(_PUBLIC_EDGES_SQL, params)).all()
+        return list(nodes), list(edges)
+
+
+# A-15: the public walking map. A restricted node is left out, and so is every line that
+# touches it or is restricted itself. "room" is the room whose door this node is.
+_PUBLIC_NODES_SQL = text("""
+SELECT n.ref_code AS id, f.level AS floor, ST_X(n.geom) AS x, ST_Y(n.geom) AS y, n.kind,
+       n.is_accessible AS accessible,
+       (SELECT min(l.code) FROM locations l WHERE l.door_node_id = n.id AND l.is_active) AS room
+FROM nav_nodes n
+JOIN floors f ON f.id = n.floor_id
+WHERE f.building_id = :building AND NOT n.is_restricted
+ORDER BY n.ref_code
+""")
+_PUBLIC_EDGES_SQL = text("""
+SELECT a.ref_code AS from_ref, b.ref_code AS to_ref, e.kind, e.weight_m,
+       e.is_accessible AS accessible
+FROM nav_edges e
+JOIN nav_nodes a ON a.id = e.from_node
+JOIN nav_nodes b ON b.id = e.to_node
+JOIN floors f ON f.id = a.floor_id
+WHERE f.building_id = :building
+  AND NOT e.is_restricted AND NOT a.is_restricted AND NOT b.is_restricted
+ORDER BY a.ref_code, b.ref_code
+""")
 
 
 def get_repository(session: Annotated[AsyncSession, Depends(get_session)]) -> CampusRepository:
