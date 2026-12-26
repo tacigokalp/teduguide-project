@@ -32,7 +32,7 @@ export function Screen({
   const navigate = useNavigate();
   return (
     <div className="mx-auto min-h-screen max-w-md bg-bg text-text">
-      <main className={`flex flex-col gap-4 px-[18px] pt-3 ${menu ? 'pb-28' : 'pb-10'}`}>
+      <main className={`flex flex-col gap-4 px-[18px] pt-[max(env(safe-area-inset-top),12px)] ${menu ? 'pb-28' : 'pb-10'}`}>
         <header className="flex items-center gap-2.5">
           {back && (
             <button
@@ -62,7 +62,7 @@ const MENU: { to: string; key: string; icon: IconName; end?: boolean }[] = [
   { to: '/', key: 'home', icon: 'home', end: true },
   { to: '/map', key: 'map', icon: 'map' },
   { to: '/navigate', key: 'navigate', icon: 'nav' },
-  { to: '/search', key: 'search', icon: 'search' },
+  { to: '/settings', key: 'settings', icon: 'settings' },
 ];
 
 /** The prototype's tab bar: Home · Map · Navigate · Search. */

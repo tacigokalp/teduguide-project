@@ -63,11 +63,20 @@ export function NavigateScreen({ block = "D" }: { block?: string }) {
     0;
   const current = floors.data?.find((f) => f.floor === shownFloor);
   const spoken = useRef<string>("");
+  const switchedAccess = useRef(false);
   const text = (s: RouteStep) => (tr ? s.textTr : s.text);
   const floorName = useFloorName();
 
   // follow the active step's floor automatically
   useEffect(() => setViewFloor(null), [state.stepIndex, state.status]);
+
+  useEffect(() => {
+    if (switchedAccess.current && destination) {
+      switchedAccess.current = false;
+      void nav.goTo(destination);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [settings.stepFree]);
 
   useEffect(() => {
     if (state.status === "ARRIVED") {
@@ -354,12 +363,12 @@ export function NavigateScreen({ block = "D" }: { block?: string }) {
                 {t("navigate.next")}
                 <Icon name="arrow-r" size={16} />
               </Button>
-              <div className="grid grid-cols-[1fr_1fr_auto] gap-2">
+              <div className="grid grid-cols-[1fr_1fr_1fr_auto] gap-2">
                 <button
                   type="button"
                   aria-pressed={settings.voice}
                   onClick={() => update({ voice: !settings.voice })}
-                  className={`flex min-h-touch items-center justify-center gap-1.5 rounded-[11px] border text-[13px] font-semibold ${focus} ${
+                  className={`flex min-h-touch items-center justify-center gap-1.5 rounded-[11px] border text-[12.5px] font-semibold ${focus} ${
                     settings.voice
                       ? "border-blue bg-blue text-white"
                       : "border-line bg-card text-text"
@@ -372,11 +381,27 @@ export function NavigateScreen({ block = "D" }: { block?: string }) {
                 </button>
                 <button
                   type="button"
+                  aria-pressed={settings.stepFree}
+                  onClick={() => {
+                    switchedAccess.current = true;
+                    update({ stepFree: !settings.stepFree });
+                  }}
+                  className={`flex min-h-touch items-center justify-center gap-1.5 rounded-[11px] border text-[12.5px] font-semibold ${focus} ${
+                    settings.stepFree
+                      ? "border-green bg-green/20 text-green"
+                      : "border-line bg-card text-text"
+                  }`}
+                >
+                  <Icon name="access" size={14} />
+                  {t("navigate.access")}
+                </button>
+                <button
+                  type="button"
                   onClick={() => {
                     nav.reset();
                     navigate("/");
                   }}
-                  className={`flex min-h-touch items-center justify-center gap-1.5 rounded-[11px] border border-red/40 bg-card text-[13px] font-semibold text-red ${focus}`}
+                  className={`flex min-h-touch items-center justify-center gap-1.5 rounded-[11px] border border-red/40 bg-card text-[12.5px] font-semibold text-red ${focus}`}
                 >
                   <Icon name="stop" size={13} />
                   {t("navigate.end")}

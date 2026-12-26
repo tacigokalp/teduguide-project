@@ -33,6 +33,7 @@ const stopMapEvents = (el: HTMLElement | null) => {
 import { useTranslation } from 'react-i18next';
 import { Circle, CircleMarker, ImageOverlay, MapContainer, Marker, Polyline, Popup, useMap, useMapEvents } from 'react-leaflet';
 import type { Floor, Location, Position, Route } from '../api/types';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 import { Icon } from '../components/Icon';
 import { MAP_VIEWS, useOptionalSettings, type MapTheme } from '../state/settings';
 import { SchematicMap } from './SchematicMap';
@@ -209,9 +210,15 @@ export function FloorMap({
       {view === 'simple' ? (
         <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} follow={follow} heading={heading} />
       ) : view === '3d' ? (
-        <Suspense fallback={<p className="flex h-full items-center justify-center font-mono text-xs text-text2">{t('common.loading')}</p>}>
-          <Map3D floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
-        </Suspense>
+        <ErrorBoundary
+          fallback={
+            <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} follow={follow} heading={heading} />
+          }
+        >
+          <Suspense fallback={<p className="flex h-full items-center justify-center font-mono text-xs text-text2">{t('common.loading')}</p>}>
+            <Map3D floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} />
+          </Suspense>
+        </ErrorBoundary>
       ) : (
       <MapContainer
         crs={L.CRS.Simple}
@@ -347,7 +354,7 @@ export function FloorMap({
           aria-pressed={compass}
           aria-label={t('map.compass')}
           onClick={async () => setCompass(!compass && (await requestHeadingPermission()))}
-          className={`absolute bottom-2.5 right-2.5 z-[600] flex h-9 w-9 items-center justify-center rounded-[10px] border backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
+          className={`absolute bottom-14 right-2.5 z-[600] flex h-9 w-9 items-center justify-center rounded-[10px] border backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue ${
             compass ? 'border-green/50 bg-green/20 text-green' : 'border-line bg-bg/90 text-text'
           }`}
         >

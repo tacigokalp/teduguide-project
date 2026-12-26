@@ -24,4 +24,17 @@ describe('MapScreen', () => {
     const list = await screen.findByRole('region', { name: /On floor 2/ });
     expect(within(list).queryByText(/Electrical Panel/)).not.toBeInTheDocument();
   });
+
+  it('switches to the campus overview directory and returns to D Block', async () => {
+    renderApp('/map');
+    const campusBtn = await screen.findByRole('button', { name: 'Campus' });
+    fireEvent.click(campusBtn);
+    expect(await screen.findByRole('heading', { level: 1, name: 'TEDU Campus' })).toBeInTheDocument();
+    expect(screen.getByText('Ayşe Ilıcak Library, Cafeteria, Arts & Sciences')).toBeInTheDocument();
+    const directory = screen.getByRole('region', { name: /All buildings/ });
+    fireEvent.click(within(directory).getByRole('button', { name: /B Block/i }));
+    expect(screen.getByRole('button', { name: 'Open D Block indoor map' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open D Block indoor map' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'D Block map' })).toBeInTheDocument();
+  });
 });

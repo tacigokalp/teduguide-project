@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { OfflineBanner } from './components/ui';
 import { AdminLogin, AdminScreen } from './features/admin/AdminScreens';
 import { ArrivedScreen } from './features/arrived/ArrivedScreen';
@@ -12,6 +13,7 @@ import { PersonScreen, PlaceScreen } from './features/place/PlaceScreen';
 import { PositionScreen } from './features/position/PositionScreen';
 import { SearchScreen } from './features/search/SearchScreen';
 import { SettingsScreen } from './features/settings/SettingsScreen';
+import { DiagnosticsScreen } from './features/diagnostics/DiagnosticsScreen';
 import { byCode } from './lib/places';
 import { NavigationProvider, useNavigation } from './state/NavigationProvider';
 import { SettingsProvider, useSettings, type Settings } from './state/settings';
@@ -71,6 +73,7 @@ export function AppRoutes() {
           <Route path="/arrived" element={<ArrivedScreen />} />
           <Route path="/consent" element={<ConsentScreen />} />
           <Route path="/settings" element={<SettingsScreen />} />
+          <Route path="/diagnostics" element={<DiagnosticsScreen />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin/*" element={<AdminScreen />} />
           <Route path="/author/graph" element={<GraphEditor />} />
@@ -92,10 +95,12 @@ export function AppProviders({ children, settings }: { children: ReactNode; sett
 
 export function App() {
   return (
-    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-      <AppProviders>
-        <AppRoutes />
-      </AppProviders>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+        <AppProviders>
+          <AppRoutes />
+        </AppProviders>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }

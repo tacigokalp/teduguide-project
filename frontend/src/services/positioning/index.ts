@@ -16,6 +16,7 @@ import type { Fix } from '../../state/liveNavigation';
 import { indexGraph, nearestEdgePoint, type Indexed } from '../../nav/graph';
 import campus from '../../data/campus.D.json';
 import navD from '../../data/nav.D.json';
+import { cleanReadings, ensureWifiPermission, wifiScanner } from './WifiScannerBridge';
 
 export type FixListener = (fix: Fix) => void;
 
@@ -168,16 +169,7 @@ export class SimulatedProvider implements PositioningProvider {
   }
 }
 
-/** Shape of Area C's Capacitor plugin (C9/C12). Only available inside the Android app. */
-interface WifiScannerPlugin {
-  scan(): Promise<{ results: { bssid: string; rssi: number }[] }>;
-}
-
-export function wifiPlugin(): WifiScannerPlugin | null {
-  const cap = (globalThis as { Capacitor?: { isNativePlatform?: () => boolean; Plugins?: Record<string, unknown> } }).Capacitor;
-  if (!cap?.isNativePlatform?.()) return null;
-  return (cap.Plugins?.WifiScanner as WifiScannerPlugin | undefined) ?? null;
-}
+export { isAndroidApp, wifiScanner as wifiPlugin } from './WifiScannerBridge';
 
 /** Android app only: scan every ~3 s and ask the server where we are (POST /position, method "wifi"). */
 export class WifiProvider implements PositioningProvider {
@@ -188,15 +180,20 @@ export class WifiProvider implements PositioningProvider {
     private intervalMs = 3000,
   ) {}
   static available() {
-    return wifiPlugin() !== null;
+    return wifiScanner() !== null;
   }
   start(onFix: FixListener) {
-    const plugin = wifiPlugin();
+    const plugin = wifiScanner();
     if (!plugin) return this.onFallback();
+    let allowed: boolean | null = null;
     const tick = async () => {
       try {
+        if (allowed === null) allowed = await ensureWifiPermission(plugin);
+        if (!allowed) return this.onFallback();
         const { results } = await plugin.scan();
-        const res = await api.position({ method: 'wifi', rssi: results, qrPayload: null, manual: null });
+        const rssi = cleanReadings(results);
+        if (rssi.length === 0) return; // empty scan (throttled); wait for the next one
+        const res = await api.position({ method: 'wifi', rssi, qrPayload: null, manual: null });
         if (res.fallbackRequired) return this.onFallback();
         onFix({ position: res.position, accuracyM: res.errorEstimateM, method: 'wifi' });
       } catch {

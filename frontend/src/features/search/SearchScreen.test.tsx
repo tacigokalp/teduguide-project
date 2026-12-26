@@ -12,11 +12,19 @@ describe('SearchScreen with the mock API', () => {
     expect(screen.getByText(/Understood by room code/)).toBeInTheDocument();
   });
 
-  it('finds a person without Turkish letters ("capin" -> Çapın)', async () => {
+  it('finds a person without Turkish letters ("capin" -> Çapın) with office hours and navigate action', async () => {
     renderApp('/search?q=capin');
     const people = await screen.findByRole('region', { name: 'People' });
     expect(within(people).getByText(/Tolga Kurtuluş Çapın/)).toBeInTheDocument();
     expect(within(people).getByText('D207')).toBeInTheDocument();
+    expect(within(people).getByText(/Mon 10:00/)).toBeInTheDocument();
+    expect(within(people).getByRole('button', { name: 'Navigate to the office' })).toBeInTheDocument();
+  });
+
+  it('shows popular places when opened with no query yet', async () => {
+    renderApp('/search');
+    expect(await screen.findByRole('region', { name: 'Popular places' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Classroom D232' })).toBeInTheDocument();
   });
 
   it('does not match "ar" inside "library" (prototype bug 11)', async () => {

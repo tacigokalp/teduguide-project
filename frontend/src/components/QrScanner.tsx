@@ -77,7 +77,7 @@ export function QrScanner({ onResult }: { onResult: (payload: string) => void })
   return (
     <div className="space-y-3">
       {status !== 'no-camera' ? (
-        <video ref={video} muted playsInline aria-label={t('qr.camera')} className="aspect-square w-full rounded-2xl bg-black object-cover" />
+        <video ref={video} autoPlay muted playsInline aria-label={t('qr.camera')} className="aspect-square w-full rounded-2xl bg-black object-cover" />
       ) : (
         <p role="status" className="text-text2">
           {t('qr.noCamera')}

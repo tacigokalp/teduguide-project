@@ -3,6 +3,7 @@
  * Voice input uses the browser's SpeechRecognition. In Chrome the audio goes to Google
  * (said on the Consent screen / privacy notice). Where it is not supported, the mic is hidden.
  */
+import { Capacitor, registerPlugin } from '@capacitor/core';
 
 type Recognition = {
   lang: string;
@@ -20,10 +21,19 @@ function recognitionCtor(): (new () => Recognition) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-export const speechInputSupported = () => recognitionCtor() !== null;
+/** In the Android app the WebView's SpeechRecognition does not work; a native plugin opens Android's speech dialog. */
+type SpeechInputPlugin = { listen(o: { lang: string }): Promise<{ text: string }> };
+const SpeechInput = registerPlugin<SpeechInputPlugin>('SpeechInput');
+const nativeSpeech = () => Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('SpeechInput');
+
+export const speechInputSupported = () => nativeSpeech() || recognitionCtor() !== null;
 
 /** Listen once and resolve with what was said. lang: "tr" | "en". */
 export function listenOnce(lang: string): { result: Promise<string>; cancel: () => void } {
+  if (nativeSpeech()) {
+    const result = SpeechInput.listen({ lang: lang.startsWith('tr') ? 'tr-TR' : 'en-US' }).then((r) => r.text);
+    return { result, cancel: () => undefined };
+  }
   const Ctor = recognitionCtor();
   if (!Ctor) return { result: Promise.reject(new Error('not-supported')), cancel: () => undefined };
   const r = new Ctor();
@@ -48,11 +58,20 @@ export function listenOnce(lang: string): { result: Promise<string>; cancel: () 
   return { result, cancel: () => r.abort() };
 }
 
-export const speechOutputSupported = () => typeof globalThis.speechSynthesis !== 'undefined';
+/** In the Android app the WebView has no speechSynthesis; a native plugin uses Android's text-to-speech. */
+type SpeechOutputPlugin = { speak(o: { text: string; lang: string }): Promise<void> };
+const SpeechOutput = registerPlugin<SpeechOutputPlugin>('SpeechOutput');
+const nativeTts = () => Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('SpeechOutput');
+
+export const speechOutputSupported = () => nativeTts() || typeof globalThis.speechSynthesis !== 'undefined';
 
 /** Speak a text, cancelling whatever is still being spoken. */
 export function speak(text: string, lang: string) {
-  if (!speechOutputSupported()) return;
+  if (nativeTts()) {
+    void SpeechOutput.speak({ text, lang: lang.startsWith('tr') ? 'tr-TR' : 'en-US' }).catch(() => undefined);
+    return;
+  }
+  if (typeof globalThis.speechSynthesis === 'undefined') return;
   const synth = globalThis.speechSynthesis;
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);

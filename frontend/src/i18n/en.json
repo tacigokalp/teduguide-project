@@ -20,7 +20,7 @@
     "noPosition": "Position not set yet",
     "stepFreeOn": "step-free mode on",
     "quickSub": {
-      "map": "D Block · 7 floors",
+      "map": "Campus & D Block · 7 floors",
       "on": "On",
       "off": "Off",
       "settings": "Voice, language, privacy"
@@ -111,11 +111,20 @@
     "filters": {
       "all": "All",
       "rooms": "Rooms",
+      "labs": "Labs",
       "offices": "Offices",
       "people": "People",
       "facilities": "Facilities"
     },
-    "suggestions": "Suggestions"
+    "suggestions": "Suggestions",
+    "clearRecent": "Clear",
+    "popularTitle": "Popular places",
+    "popular": {
+      "d232": "Classroom D232",
+      "d032": "Amphi D032",
+      "capin": "Prof. Çapın",
+      "cafe": "Cafeteria"
+    }
   },
   "voice": {
     "notHeard": "Sorry, I did not hear anything.",
@@ -137,7 +146,10 @@
     "navigateToOffice": "Navigate to the office",
     "roomUnknown": "This office is not on our maps yet.",
     "profile": "Staff profile",
-    "office": "Office"
+    "office": "Office",
+    "officeHours": "Office hours",
+    "email": "Email",
+    "specialization": "Specialization"
   },
   "map": {
     "title": "{{block}} Block map",
@@ -164,7 +176,27 @@
     },
     "startLabel": "{{code}} → START",
     "recentre": "Re-centre",
-    "compass": "Show which way I am facing"
+    "compass": "Show which way I am facing",
+    "campusTitle": "TEDU Campus",
+    "campusTab": "Campus",
+    "scopeLabel": "Map scope",
+    "campusAria": "TED University campus building overview",
+    "northStreet": "KURTULUŞ STREET (NORTH)",
+    "southStreet": "ZİYA GÖKALP STREET (SOUTH)",
+    "aksuEntrance": "Aksu Ent.",
+    "incesuEntrance": "İncesu Ent.",
+    "liveShort": "Live",
+    "campusTapHint": "Tap D Block for live indoor maps, or any building for its directory.",
+    "indoorSoon": "Indoor floor plans for this building are coming soon.",
+    "openDBlock": "Open D Block indoor map",
+    "allBuildings": "All buildings (A–K · Rectorate)",
+    "indoorLive": "Indoor live",
+    "directoryOnly": "Directory",
+    "expandList": "Show more",
+    "floorStrip": "Floor tabs",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view"
   },
   "position": {
     "title": "Where are you?",
@@ -202,6 +234,7 @@
     "next": "Next step",
     "voiceOn": "Voice on",
     "voiceOff": "Voice off",
+    "access": "Step-free",
     "end": "End",
     "simulate": "Demo: simulate the walk",
     "steps": "All steps",
@@ -273,7 +306,14 @@
     "map3dHint": "Show floors in 3D when the device supports it. Drag to turn, pinch to zoom.",
     "mapView": "Map view",
     "clearRecent": "Delete recent searches",
-    "recentCleared": "Recent searches deleted."
+    "recentCleared": "Recent searches deleted.",
+    "mapTheme": "Map theme",
+    "themes": {
+      "blueprint": "Blueprint",
+      "light": "Light",
+      "neon": "Neon",
+      "slate": "Slate"
+    }
   },
   "admin": {
     "title": "Admin",
@@ -313,7 +353,8 @@
     "home": "Home",
     "map": "Map",
     "navigate": "Navigate",
-    "search": "Search"
+    "search": "Search",
+    "settings": "Settings"
   },
   "floors": {
     "ground": "Ground floor",
