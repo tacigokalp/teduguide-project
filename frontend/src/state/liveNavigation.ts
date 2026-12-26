@@ -7,6 +7,9 @@
  *   3. < ADVANCE_M from the end of the step            -> NEXT_STEP
  *      < ARRIVE_M from the destination                   -> ARRIVE
  *      > OFF_ROUTE_M from the route for 2 fixes in a row -> OFF_ROUTE (the app asks /route again)
+ *
+ * Step counting drifts with the compass, so steps alone never start an OFF_ROUTE: one of the two
+ * fixes has to be a measured one (WiFi, QR or manual).
  */
 import type { Position, Route } from '../api/types';
 import { projectOnPolyline } from '../nav/graph';
@@ -19,6 +22,8 @@ export interface Fix {
   position: Position;
   accuracyM: number;
   method: 'wifi' | 'qr' | 'manual' | 'simulated';
+  /** Moved by the step counter since the last measured fix (C-14). */
+  fromSteps?: boolean;
 }
 
 export interface TrackerState {
@@ -59,7 +64,9 @@ export function smooth(t: TrackerState, p: Position): TrackerState {
 
 /** Steps 2-3: decide what the new fix means for the route. */
 export function track(t0: TrackerState, fix: Fix, route: Route, stepIndex: number): { tracker: TrackerState; events: TrackEvent[] } {
-  const t = smooth(t0, fix.position);
+  // a scanned sticker or a picked point is exact: do not average it with older points
+  const exact = !fix.fromSteps && (fix.method === 'qr' || fix.method === 'manual');
+  const t = smooth(exact ? { ...t0, recent: [] } : t0, fix.position);
   const p = t.smoothed;
   const events: TrackEvent[] = [];
   if (!p) return { tracker: t, events };
@@ -74,7 +81,8 @@ export function track(t0: TrackerState, fix: Fix, route: Route, stepIndex: numbe
   const sameFloor = route.steps.filter((s) => s.floor === p.floor && s.polyline.length > 1);
   if (sameFloor.length) {
     const d = Math.min(...sameFloor.map((s) => projectOnPolyline(p, s.polyline).distance));
-    const off = d > OFF_ROUTE_M ? t.offRouteCount + 1 : 0;
+    const counts = !fix.fromSteps || t.offRouteCount > 0;
+    const off = d > OFF_ROUTE_M && counts ? t.offRouteCount + 1 : 0;
     if (off >= 2) return { tracker: { ...t, offRouteCount: 0 }, events: ['OFF_ROUTE'] };
     t.offRouteCount = off;
   }

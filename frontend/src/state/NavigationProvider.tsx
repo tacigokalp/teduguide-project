@@ -82,7 +82,9 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
 
   const show = useCallback(
     (fix: Fix) => {
-      const snapped = fix.method === 'qr' ? { position: fix.position } : snapToGraph(graph.current, fix.position);
+      // a scanned sticker is shown where it is; once the user walks on, keep the dot on the corridors
+      const raw = fix.method === 'qr' && !fix.fromSteps;
+      const snapped = raw ? { position: fix.position } : snapToGraph(graph.current, fix.position);
       latest.current.position = snapped.position; // visible to goTo() right away, before the next render
       setPosition(snapped.position);
       setPositionSource(fix.method);
@@ -118,7 +120,7 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
       const method = lastMethod.current;
       if (!method || method === 'simulated') return;
       const position = filter.predict(heading, steps);
-      if (position) show({ position, accuracyM: filter.accuracyM, method });
+      if (position) show({ position, accuracyM: filter.accuracyM, method, fromSteps: true });
     });
   }, [navigating, filter, show]);
 
