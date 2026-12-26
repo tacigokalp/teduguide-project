@@ -14,6 +14,8 @@ import { api } from '../../api/client';
 import type { NavGraph, Position, Route } from '../../api/types';
 import type { Fix } from '../../state/liveNavigation';
 import { indexGraph, nearestEdgePoint, type Indexed } from '../../nav/graph';
+import campus from '../../data/campus.D.json';
+import navD from '../../data/nav.D.json';
 import { cleanReadings, ensureWifiPermission, wifiScanner } from './WifiScannerBridge';
 
 export type FixListener = (fix: Fix) => void;
@@ -48,6 +50,21 @@ export function parseQrPayload(raw: string): QrTarget | null {
 
 export const qrPayloadFor = (t: QrTarget) => `tg:v1:${t.building}:${t.floor}:${t.code}`;
 
+/**
+ * B-13: a sticker the app knows itself needs no server. Rooms resolve to their door on the
+ * walking map; fixed points (entrances, stairs, lifts) to their node, e.g. "tg:v1:D:0:S-ENTRANCE"
+ * -> node D-0-S-ENTRANCE (the main entrance). Anything else goes to POST /position.
+ */
+export function localQrPosition(t: QrTarget): Position | null {
+  if (t.building !== 'D') return null;
+  const nodes = navD.nodes as { x: number; y: number; floor: number; kind: string; room: string | null; refCode?: string | null }[];
+  const anchor = nodes.find((n) => n.refCode?.toUpperCase() === `D-${t.floor}-${t.code}`);
+  const room = campus.locations.find((l) => l.code.toUpperCase() === t.code && l.floor === t.floor);
+  const door = room ? nodes.find((n) => n.kind === 'door' && n.room === room.code) : undefined;
+  const p = anchor ?? door ?? room;
+  return p ? { buildingCode: 'D', floor: t.floor, x: p.x, y: p.y } : null;
+}
+
 // ---------------- providers ----------------
 export class ManualProvider implements PositioningProvider {
   readonly method = 'manual' as const;
@@ -78,8 +95,13 @@ export class QrAnchorProvider implements PositioningProvider {
   async scan(payload: string): Promise<Fix> {
     const target = parseQrPayload(payload);
     if (!target) throw new Error('Not a TEDU Guide QR code');
-    const res = await api.position({ method: 'qr', qrPayload: qrPayloadFor(target), rssi: null, manual: null });
-    const fix: Fix = { position: res.position, accuracyM: res.errorEstimateM, method: 'qr' };
+    const here = localQrPosition(target);
+    let fix: Fix;
+    if (here) fix = { position: here, accuracyM: 1.5, method: 'qr' };
+    else {
+      const res = await api.position({ method: 'qr', qrPayload: qrPayloadFor(target), rssi: null, manual: null });
+      fix = { position: res.position, accuracyM: res.errorEstimateM, method: 'qr' };
+    }
     this.listener?.(fix);
     return fix;
   }

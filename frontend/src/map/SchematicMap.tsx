@@ -6,7 +6,8 @@
  * tools/extract_room_boxes.py); the corridors come from the walking graph.
  * Drag to move, pinch / wheel to zoom.
  */
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { SettingsContext, type MapTheme } from '../state/settings';
 import { useTranslation } from 'react-i18next';
 import type { Floor, Location, Position, Route } from '../api/types';
 import campus from '../data/campus.D.json';
@@ -21,17 +22,37 @@ interface FloorShapes {
   rooms: Record<string, Box>;
 }
 
-const C = {
-  roomFill: 'rgba(255,255,255,0.045)',
-  roomLine: 'rgba(255,255,255,0.12)',
-  roomCode: '#e2e8f0',
-  corridor: 'rgba(255,255,255,0.045)',
-  outline: 'rgba(255,255,255,0.1)',
-  text3: '#8e97ac',
-  green: '#22c55e',
-  orange: '#f59e0b',
-  blue: '#3b82f6',
-  blueSoft: 'rgba(59,130,246,0.14)',
+type Palette = {
+  bg: string; roomFill: string; roomLine: string; roomCode: string; corridor: string; outline: string; text3: string;
+  green: string; orange: string; blue: string; blueSoft: string; liftFill: string; liftText: string; stairsFill: string; stairsText: string;
+};
+
+/** Map colour themes (Settings -> Map theme). Text colours keep at least 4.5:1 contrast on their background. */
+const THEMES: Record<MapTheme, Palette> = {
+  blueprint: {
+    bg: '#141820', roomFill: 'rgba(255,255,255,0.045)', roomLine: 'rgba(255,255,255,0.12)', roomCode: '#e2e8f0',
+    corridor: 'rgba(255,255,255,0.045)', outline: 'rgba(255,255,255,0.1)', text3: '#8e97ac',
+    green: '#22c55e', orange: '#f59e0b', blue: '#3b82f6', blueSoft: 'rgba(59,130,246,0.14)',
+    liftFill: '#16233a', liftText: '#93c5fd', stairsFill: '#141a26', stairsText: '#8a94a8',
+  },
+  slate: {
+    bg: '#1e2530', roomFill: 'rgba(148,163,184,0.10)', roomLine: 'rgba(148,163,184,0.35)', roomCode: '#f1f5f9',
+    corridor: 'rgba(148,163,184,0.10)', outline: 'rgba(148,163,184,0.3)', text3: '#aab4c3',
+    green: '#4ade80', orange: '#fbbf24', blue: '#60a5fa', blueSoft: 'rgba(96,165,250,0.16)',
+    liftFill: '#243245', liftText: '#bfdbfe', stairsFill: '#262e3a', stairsText: '#cbd5e1',
+  },
+  light: {
+    bg: '#eef1f6', roomFill: '#ffffff', roomLine: '#c3cad6', roomCode: '#1e293b',
+    corridor: 'rgba(15,23,42,0.06)', outline: '#9aa4b5', text3: '#4b5563',
+    green: '#15803d', orange: '#c2410c', blue: '#2563eb', blueSoft: 'rgba(37,99,235,0.12)',
+    liftFill: '#dbeafe', liftText: '#1d4ed8', stairsFill: '#e5e7eb', stairsText: '#374151',
+  },
+  neon: {
+    bg: '#05060a', roomFill: 'rgba(167,139,250,0.08)', roomLine: 'rgba(167,139,250,0.45)', roomCode: '#e9e3ff',
+    corridor: 'rgba(167,139,250,0.08)', outline: 'rgba(167,139,250,0.35)', text3: '#b8a9f5',
+    green: '#39ff88', orange: '#ffd43b', blue: '#ff3d71', blueSoft: 'rgba(255,61,113,0.16)',
+    liftFill: '#2a0d18', liftText: '#ff9ab5', stairsFill: '#14101f', stairsText: '#c4b5fd',
+  },
 };
 
 export interface SchematicMapProps {
@@ -51,6 +72,7 @@ export interface SchematicMapProps {
 
 export function SchematicMap({ floor, route, position, destination, rooms = [], onRoomSelect, onMapClick, follow = false, heading = null }: SchematicMapProps) {
   const { t, i18n } = useTranslation();
+  const C = THEMES[useContext(SettingsContext)?.settings.mapTheme ?? 'blueprint'] ?? THEMES.blueprint;
   const tr = i18n.language.startsWith('tr');
   const box = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 360, h: 260 });
@@ -191,7 +213,8 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
   return (
     <div
       ref={box}
-      className="relative h-full w-full touch-none select-none overflow-hidden bg-card"
+      className="relative h-full w-full touch-none select-none overflow-hidden"
+      style={{ background: C.bg }}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -249,11 +272,11 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
               width={22}
               height={20}
               rx={4}
-              fill={n.kind === 'elevator' ? '#16233a' : '#141a26'}
+              fill={n.kind === 'elevator' ? C.liftFill : C.stairsFill}
               stroke={n.kind === 'elevator' ? C.blue : C.roomLine}
               strokeWidth={1.1}
             />
-            <text x={X(n.x)} y={Y(n.y) + 4} textAnchor="middle" fill={n.kind === 'elevator' ? '#93c5fd' : '#8a94a8'} fontSize={11} fontWeight={700}>
+            <text x={X(n.x)} y={Y(n.y) + 4} textAnchor="middle" fill={n.kind === 'elevator' ? C.liftText : C.stairsText} fontSize={11} fontWeight={700}>
               {n.kind === 'elevator' ? '⇅' : '≡'}
             </text>
           </g>
@@ -266,8 +289,8 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
         )}
         {changes.map((c, i) => (
           <g key={i}>
-            <rect x={X(c.x) - 15} y={Y(c.y) - 13} width={30} height={26} rx={5} fill="#16233a" stroke={C.blue} strokeWidth={1.4} />
-            <text x={X(c.x)} y={Y(c.y) + 5} textAnchor="middle" fill="#93c5fd" fontFamily="JetBrains Mono, monospace" fontSize={14} fontWeight={700}>
+            <rect x={X(c.x) - 15} y={Y(c.y) - 13} width={30} height={26} rx={5} fill={C.liftFill} stroke={C.blue} strokeWidth={1.4} />
+            <text x={X(c.x)} y={Y(c.y) + 5} textAnchor="middle" fill={C.liftText} fontFamily="JetBrains Mono, monospace" fontSize={14} fontWeight={700}>
               {c.kind === 'elevator' ? '⇅' : c.delta > 0 ? '↑' : '↓'}
             </text>
           </g>

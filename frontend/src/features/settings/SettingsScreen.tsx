@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Card, Screen } from '../../components/ui';
+import { clearRecent, recentSearches } from '../../lib/recent';
 import { speechOutputSupported } from '../../services/speech';
 import { MAP_THEMES, MAP_VIEWS, useSettings, type Settings } from '../../state/settings';
 
@@ -100,10 +102,35 @@ export function SettingsScreen() {
         <Link to="/consent" className="mt-2 inline-block text-blue underline">
           {t('settings.changeConsent')}
         </Link>
+        <ClearRecent />
       </Card>
       <Link to="/diagnostics" className="block py-2 text-center text-sm text-text3 underline">
         Diagnostics
       </Link>
     </Screen>
+  );
+}
+
+/** KVKK: the last 4 searches are kept in this browser (lib/recent.ts); the user can delete them. */
+function ClearRecent() {
+  const { t } = useTranslation();
+  const [empty, setEmpty] = useState(() => recentSearches().length === 0);
+  const [done, setDone] = useState(false);
+  return (
+    <div className="mt-3">
+      <button
+        type="button"
+        disabled={empty}
+        onClick={() => {
+          clearRecent();
+          setEmpty(true);
+          setDone(true);
+        }}
+        className="min-h-touch text-blue underline disabled:text-text3 disabled:no-underline"
+      >
+        {t('settings.clearRecent')}
+      </button>
+      {done && <p role="status" className="text-sm text-text2">{t('settings.recentCleared')}</p>}
+    </div>
   );
 }
