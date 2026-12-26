@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.db.models import Building, Floor, Location, NavEdge, NavNode, Person
 from app.db.session import get_session
 from app.nlp.index import LocationRecord, PersonRecord
+from app.nlp.normalizer import code_key
 from app.routing.graph import GraphEdge, GraphNode
 from app.schemas.campus import BuildingOut, FloorOut, LocationOut, PersonOut
 
@@ -37,7 +38,17 @@ EXISTS (SELECT 1 FROM people p
 # "libary" score 0.50 or more, unrelated words 0.43 or less. Check again with real data.
 _SIMILARITY = text("SELECT set_config('pg_trgm.word_similarity_threshold', '0.45', true)")
 
-_CODE_MATCH = "replace(lower(l.code), '-', '') = :compact"
+# Exact code match. The dash counts: "D013" (office) is not "D0-13" (cafeteria) and "D2-7"
+# (floor 2) is not "D-2-7" (floor -2). The rule is code_key() of the language chain (#37),
+# which lives in Python, so search() first finds the ids in Python (_CODE_CANDIDATES_SQL).
+_CODE_MATCH = "l.id = ANY(CAST(:exact AS int[]))"
+
+# Every code that MIGHT be the typed code: dashes, dots and spaces ignored. code_key()
+# then keeps only the real ones.
+_CODE_CANDIDATES_SQL = text("""
+SELECT l.id, l.code FROM locations l
+WHERE l.is_active AND regexp_replace(lower(l.code), '[-. ]', '', 'g') = :loose
+""")
 
 _SEARCH_SQL = text(f"""
 {_LOCATION_COLUMNS}
@@ -92,15 +103,19 @@ class CampusRepository:
         self.session = session
 
     async def search(
-        self, folded: str, type: str | None, building: str | None, limit: int
+        self, folded: str, type: str | None, building: str | None, limit: int, key: str = ""
     ) -> list[LocationOut]:
-        """`folded` is the user's text after fold_tr."""
+        """`folded` is the user's text after fold_tr, `key` is code_key() of the raw text."""
+        candidates = await self.session.execute(
+            _CODE_CANDIDATES_SQL, {"loose": key.replace("_", "")}
+        )
+        exact = [row.id for row in candidates if code_key(row.code) == key]
         await self.session.execute(_SIMILARITY)  # only for this transaction
         rows = await self.session.execute(
             _SEARCH_SQL,
             {
                 "q": folded,
-                "compact": folded.replace(" ", ""),
+                "exact": exact,
                 "type": type,
                 "building": building,
                 "limit": limit,

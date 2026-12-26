@@ -37,7 +37,7 @@ class FakeRepository:
     def __init__(self) -> None:
         self.searched: list[tuple] = []
 
-    async def search(self, folded, type, building, limit):
+    async def search(self, folded, type, building, limit, key=""):
         self.searched.append((folded, type, building, limit))
         return [ROOM]
 
