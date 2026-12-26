@@ -98,6 +98,25 @@ async def test_db014_to_db018(real, client):  # noqa: F811
     ]
 
 
+# A-09: "D013" (an office) and "D0-13" (the cafeteria) are different rooms. The dash must
+# count, as in code_key() (#37); "A-B013" and "AB013" stay the same code.
+@pytest.mark.parametrize(
+    ("q", "first"),
+    [
+        ("D013", "D013"),
+        ("D0-13", "D0-13"),
+        ("d0 13", "D0-13"),
+        ("D2-7", "D2-7"),
+        ("D-2-7", "D-2-7"),
+        ("D3-13.1", "D3-13.1"),
+    ],
+)
+async def test_a_dash_makes_a_different_room(real, client, q, first):  # noqa: F811
+    r = await client.get("/api/v1/locations/search", params={"q": q})
+    assert r.status_code == 200, r.text
+    assert r.json()[0]["code"] == first
+
+
 # IT-API-008
 @pytest.mark.parametrize("text", ["D232 nerede?", "Where is D232?", "d232"])
 async def test_query_d232_from_d032(real, client, text):  # noqa: F811

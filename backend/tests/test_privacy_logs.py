@@ -29,7 +29,7 @@ X, Y = 543.21, 678.98  # a position (metres on the floor plan)
 class FakeRepository:
     """Answers at once: an empty campus."""
 
-    async def search(self, folded, type, building, limit):
+    async def search(self, folded, type, building, limit, key=""):
         return []
 
     async def all_nodes(self):

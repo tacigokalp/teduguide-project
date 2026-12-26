@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query
 
 from app.core.text import fold_tr
 from app.db.repository import CampusRepository, get_repository
+from app.nlp.normalizer import code_key
 from app.schemas.campus import BuildingOut, FloorOut, LocationOut, PersonOut
 
 router = APIRouter()
@@ -27,7 +28,7 @@ async def search_locations(
     folded = fold_tr(q)
     if not folded:  # the user typed only punctuation
         return []
-    return await repo.search(folded, type, building, limit)
+    return await repo.search(folded, type, building, limit, key=code_key(q))
 
 
 @router.get("/locations/{location_id}", response_model=LocationOut)
