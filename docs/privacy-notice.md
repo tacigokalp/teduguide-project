@@ -44,6 +44,7 @@ TEDU Guide is a senior design project (CMPE 492) of TED University Computer Engi
 | Camera image (only while you scan a QR code) | To read the QR code | Stays on your phone | Not saved. |
 | Your choices on this device: consent answer, language, step-free mode, voice mode, last route | So the app remembers your settings and can show your last route for a short time without internet | Stays in your browser on your device | Until you clear the site data in your browser. |
 | Your last 4 searches | To show them as suggestions in the search box | Stays in your browser on your device | Until you delete them in **Settings → Privacy → Delete recent searches**, or clear the site data. |
+| Search answers (website only): the room search you typed and the list that came back | So search still answers when the internet drops | Stays in your browser's offline cache on your device | Until you clear the site data in your browser. |
 | Technical connection data (for example IP address) | Needed to deliver web pages and keep the service secure | Our hosting providers `[TODO: Vercel, Render, Supabase — confirm]` | According to those providers' standard logs. |
 
 **Voice input.** Voice recognition is done by your browser, not by us. In Google Chrome the recorded audio is sent to Google to be turned into text. If you do not want this, type your question instead.
@@ -94,6 +95,7 @@ TEDU Guide, TED Üniversitesi Bilgisayar Mühendisliği öğrencilerinin bitirme
 | Kamera görüntüsü (yalnızca QR kod okuturken) | QR kodu okumak | Telefonunuzda kalır | Kaydedilmez. |
 | Bu cihazdaki tercihleriniz: onay yanıtı, dil, basamaksız rota, sesli mod, son rota | Ayarlarınızı hatırlamak ve internet kısa süre kesildiğinde son rotanızı gösterebilmek | Cihazınızdaki tarayıcıda kalır | Tarayıcınızdan site verilerini silene kadar. |
 | Son 4 aramanız | Arama kutusunda öneri olarak göstermek | Cihazınızdaki tarayıcıda kalır | **Ayarlar → Gizlilik → Son aramaları sil** ile silene ya da site verilerini temizleyene kadar. |
+| Arama yanıtları (yalnızca web sitesi): yazdığınız oda araması ve gelen liste | İnternet kesildiğinde aramanın yine yanıt verebilmesi | Cihazınızdaki tarayıcının çevrimdışı önbelleğinde kalır | Tarayıcınızdan site verilerini silene kadar. |
 | Teknik bağlantı verileri (örneğin IP adresi) | Sayfaları iletmek ve hizmeti güvenli tutmak için gereklidir | Barındırma sağlayıcılarımız `[TODO: Vercel, Render, Supabase — kontrol edin]` | Bu sağlayıcıların standart kayıt süreleri kadar. |
 
 **Sesli giriş.** Ses tanıma bizim tarafımızdan değil, tarayıcınız tarafından yapılır. Google Chrome'da kaydedilen ses, yazıya çevrilmesi için Google'a gönderilir. Bunu istemiyorsanız sorunuzu yazarak sorun.

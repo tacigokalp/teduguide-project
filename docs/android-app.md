@@ -29,26 +29,53 @@ cd android && ./gradlew assembleDebug   # APK: android/app/build/outputs/apk/deb
 # or: npx cap open android   (opens Android Studio; Run ▶ with a phone connected by USB)
 ```
 
-## For Area C: adding the WifiScanner plugin (C9 / C12)
-The web side is ready: `frontend/src/services/positioning/WifiScannerBridge.ts`.
-It turns WiFi positioning on only when **all** of these hold: the app runs on Android, a native plugin named
-**`WifiScanner`** is registered, the user gave consent, and location permission is granted.
-Otherwise the app falls back to QR / manual positioning, so the APK works before the plugin exists.
+## Demo APK with live WiFi positioning (C-13)
+The GitHub Actions APK has **no WiFi map**, so it starts from QR / manual positioning. The map holds
+real access point addresses: build the demo APK on a team laptop, do not commit the map and do not
+share the APK file.
 
-Contract the Kotlin plugin should follow:
+1. Copy the map made by `tools/train_positioning.py` (the **GP** one) to
+   `frontend/android/app/src/main/assets/radio-map.json` (git ignores this file):
+   ```powershell
+   New-Item -ItemType Directory -Force frontend\android\app\src\main\assets
+   Copy-Item data\positioning\out\radio_map_gp.json frontend\android\app\src\main\assets\radio-map.json
+   ```
+2. Build the APK against the live backend (PowerShell, from the repository root; in Git Bash use
+   `export NAME=value` and `./gradlew`):
+   ```powershell
+   cd frontend
+   npm ci
+   $env:VITE_API_URL = "https://teduguide-api.onrender.com/api/v1"
+   $env:VITE_LIVE_ENDPOINTS = "health,search,query,route,nav-graph"
+   $env:VITE_USE_MOCK = "1"
+   npm run build:android:live
+   cd android
+   .\gradlew.bat assembleDebug
+   ```
+   The APK is `frontend/android/app/build/outputs/apk/debug/app-debug.apk`.
+3. The backend's `CORS_ORIGINS` (Render) must contain `https://localhost`, or the app cannot reach it.
+4. On the phone: allow location, turn WiFi and location on, and turn off
+   **Developer options → Wi-Fi scan throttling**.
+
+## The WifiScanner plugin (C-13)
+The plugin is `WifiScannerPlugin.java`; the web side is `frontend/src/services/positioning/`.
+The app turns WiFi positioning on only when **all** of these hold: the app runs on Android, a native plugin named
+**`WifiScanner`** is registered, the user gave consent, and location permission is granted.
+Otherwise the app falls back to QR / manual positioning.
+
+Plugin contract:
 ```
 @CapacitorPlugin(name = "WifiScanner", permissions = [Permission(alias = "location", strings = [ACCESS_FINE_LOCATION])])
 scan()               -> { results: [ { bssid: "aa:bb:cc:dd:ee:ff", rssi: -61, ssid?: "...", frequency?: 2412 } ] }
 checkPermissions()   -> { location: "granted" | "denied" | "prompt" }   (Capacitor provides these from the annotation)
 requestPermissions() -> same
+radioMap()           -> { json: "<contents of assets/radio-map.json>" }
 ```
-- Put the plugin class in `frontend/android/app/src/main/java/edu/tedu/guide/` and register it in
-  `MainActivity.java` with `registerPlugin(WifiScannerPlugin.class);` **before** `super.onCreate(...)`.
 - The permissions (`ACCESS_FINE_LOCATION`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `NEARBY_WIFI_DEVICES`)
-  are already in `AndroidManifest.xml`.
-- The bridge drops SSIDs and malformed BSSIDs before anything is sent to `/position` (KVKK, NFR-06).
+  are in `AndroidManifest.xml`.
+- The position is computed on the phone (`LocalGpEstimator.ts`); the WiFi list is not sent anywhere
+  (KVKK, NFR-06).
 - An empty scan (Android throttles to 4 scans / 2 min) is skipped, not treated as an error.
-  On collection phones, turn off **Developer options → Wi-Fi scan throttling**.
 
 ## Known limits
 - Voice input uses the browser's speech recognition, which Android's WebView does not provide;
