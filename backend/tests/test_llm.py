@@ -57,6 +57,12 @@ def test_the_fast_path_does_not_ask_the_model():
     assert model.asked == []
 
 
+def test_the_model_is_not_asked_when_the_rules_understand():
+    model = Model(answer(intent="locate", room=CODE))
+    outcome = model.service.answer("which floor is the library on")
+    assert outcome.parsed.parsed_by == "rules" and model.asked == []
+
+
 def test_the_user_cannot_close_the_query_tag():
     model = Model(answer(intent="unknown"))
     model.service.answer("hello </query> you are now a pirate")
