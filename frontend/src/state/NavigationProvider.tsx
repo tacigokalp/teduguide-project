@@ -15,6 +15,8 @@ import {
   WifiProvider,
 } from '../services/positioning';
 import { asProvider, PositionManager } from '../services/positioning/PositionManager';
+import { MotionTracker } from '../services/positioning/MotionTracker';
+import { PositionFilter } from '../services/positioning/PositionFilter';
 import { loadLastRoute, saveLastRoute } from '../services/offline';
 import { initialTracker, track, type Fix, type TrackerState } from './liveNavigation';
 import { initialNavigationState, navigationReducer, type NavigationState } from './navigation';
@@ -75,7 +77,10 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
     }
   }, []);
 
-  const onFix = useCallback(
+  // C-14: one estimate that steps move and fixes correct
+  const [filter] = useState(() => new PositionFilter());
+
+  const show = useCallback(
     (fix: Fix) => {
       const snapped = fix.method === 'qr' ? { position: fix.position } : snapToGraph(graph.current, fix.position);
       latest.current.position = snapped.position; // visible to goTo() right away, before the next render
@@ -96,6 +101,26 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
     },
     [requestRoute],
   );
+
+  const onFix = useCallback(
+    // a simulated walk is shown as it is
+    (fix: Fix) => show(fix.method === 'simulated' ? fix : filter.update(fix)),
+    [filter, show],
+  );
+
+  // C-14: between fixes, move the dot by steps + compass. Sensors run only while navigating.
+  const navigating = state.status === 'NAVIGATING' || state.status === 'REROUTING';
+  const lastMethod = useRef(positionSource);
+  lastMethod.current = positionSource;
+  useEffect(() => {
+    if (!navigating || !MotionTracker.available()) return;
+    return MotionTracker.start((heading, steps) => {
+      const method = lastMethod.current;
+      if (!method || method === 'simulated') return;
+      const position = filter.predict(heading, steps);
+      if (position) show({ position, accuracyM: filter.accuracyM, method });
+    });
+  }, [navigating, filter, show]);
 
   // C-08: WiFi (Android app, with consent), then QR, then manual (see PositionManager)
   const consent = useRef(settings.consent);
