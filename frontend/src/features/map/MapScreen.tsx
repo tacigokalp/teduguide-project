@@ -128,7 +128,7 @@ export function MapScreen() {
                         }`}
                       >
                         <span className="text-[12px] font-bold leading-tight">{tag}</span>
-                        <span className="text-[10px] leading-tight opacity-80">{cnt}</span>
+                        <span className="text-[10px] leading-tight">{cnt}</span>
                       </button>
                     );
                   })}

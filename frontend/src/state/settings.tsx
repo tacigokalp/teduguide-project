@@ -45,7 +45,7 @@ interface Ctx {
   update: (patch: Partial<Settings>) => void;
 }
 
-const SettingsContext = createContext<Ctx | null>(null);
+export const SettingsContext = createContext<Ctx | null>(null);
 
 export function SettingsProvider({ children, initial }: { children: ReactNode; initial?: Partial<Settings> }) {
   const [settings, setSettings] = useState<Settings>(() => ({ ...load(), ...initial }));
