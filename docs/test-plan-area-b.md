@@ -135,10 +135,10 @@ Status as of 10.11.2026. "Pass" = automated test exists and passes; the file is 
 - **What:** ask by voice, hear the next step.
 - **Steps:** Android phone, Chrome → Settings: Spoken instructions on → Home: mic → say "D232 nerede" → Navigate → Start.
 - **Expected:** the question is understood (search shows D232); each new step is spoken in the chosen language; the phone vibrates once for left, twice for right.
-- **Status:** Not run (manual). Speech and vibration logic is unit-tested (`src/services/speech.test.ts`).
+- **Status:** Pass on 26.12 in the Android app (native speech plugins SpeechInput/SpeechOutput): voice question and spoken steps work. Vibration at turns not checked yet. Logic also unit-tested (`src/services/speech.test.ts`).
 
 ### FLD-APK-001 — Install the APK on an Android phone (S-14; shared with Elif)
-- **Expected:** the APK installs; the app opens and works like the website. **Status:** Not run.
+- **Expected:** the APK installs; the app opens and works like the website. **Status:** Pass (26.12). Found and fixed on the way: empty VITE_API_URL in CI (map/search empty), no service worker in the app (fetch mock), mic and spoken steps (native plugins).
 
 ### FLD-NAV-001 — Walk off route on campus with the APK (S-15; shared)
 - **Expected:** a new route is requested after 2 off-route fixes (> 6 m). **Status:** Not run. (The rule is unit-tested in `liveNavigation.test.ts`.)
@@ -189,8 +189,8 @@ NLP, route planner, schemas and CORS are the real code), started locally on port
 | E2E-OFF-001 | Offline during a route | Playwright + Vitest | **Pass** |
 | E2E-NLP-001 | Typed TR and EN questions in the app ("d232 nerede", "bro gimme d232", "where is D207", "kafeterya nerede") | Vitest flow against the **live** `/query` | **Pass** (4/4) |
 | ACC-UI-001 | axe on the main screens (EN and TR) + Lighthouse | Playwright + axe; Lighthouse 11.12 | **Pass** (axe 0 serious/critical; Lighthouse accessibility 100 on 9 pages) |
-| FLD-APK-001 | Install the APK on an Android phone | manual | APK builds in CI (PR #24); **install on a phone: pending** |
-| UAT-VOI-001 | Voice query + spoken step on Android Chrome | manual | **Not run** (needs the live website; logic unit-tested in speech.test.ts) |
+| FLD-APK-001 | Install the APK on an Android phone | manual | **Pass** (26.12, Samsung phone, CI APK): installs, map, room list, search, QR code all work |
+| UAT-VOI-001 | Voice query + spoken step (run in the Android app) | manual | **Pass** (26.12): mic finds the room, steps are read aloud. Vibration at turns not checked yet (needs a walk in D block) |
 | FLD-NAV-001, FLD-POS-003, UAT-USR-001 | Field tests and usability test | manual, team | **Not run** (team field day) |
 
 Totals: Vitest 225 passed (24 files) + 6 live flow tests passed; Playwright 7 passed; pytest 16 passed;

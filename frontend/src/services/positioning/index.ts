@@ -33,7 +33,7 @@ export interface QrTarget {
   code: string;
 }
 
-/** Accepts "tg:v1:D:0:D032", "D-0-D032" and URLs like "https://tedu-guide.vercel.app/?at=D-0-D032". */
+/** Accepts "tg:v1:D:0:D032", "D-0-D032" and URLs like "https://teduguide-app.vercel.app/?at=D-0-D032". */
 export function parseQrPayload(raw: string): QrTarget | null {
   let s = raw.trim();
   try {

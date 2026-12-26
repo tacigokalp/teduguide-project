@@ -1,6 +1,6 @@
 """B-13: printable QR stickers for fixed points of the D block (entrances, lifts, stairs).
 
-Each sticker holds a link like https://tedu-guide.vercel.app/?at=D-0-S-ENTRANCE.
+Each sticker holds a link like https://teduguide-app.vercel.app/?at=D-0-S-ENTRANCE.
 Opened with the phone camera it starts the app at that point; scanned inside the app it sets
 the position. The app resolves these points itself (services/positioning localQrPosition), so
 no server is needed. Run:  python tools/make_qr_stickers.py   ->  docs/qr-stickers-D.pdf
@@ -32,7 +32,7 @@ def fonts() -> tuple[str, str]:
 
 
 REG, BOLD = "Helvetica", "Helvetica-Bold"
-SITE = "https://tedu-guide.vercel.app"
+SITE = "https://teduguide-app.vercel.app"
 FLOOR_TR = {-2: "-2. kat", -1: "-1. kat (bodrum)", 0: "Zemin kat", 1: "1. kat", 2: "2. kat", 3: "3. kat", 4: "4. kat"}
 FLOOR_EN = {-2: "Floor -2", -1: "Floor -1 (basement)", 0: "Ground floor", 1: "Floor 1", 2: "Floor 2", 3: "Floor 3", 4: "Floor 4"}
 WHAT = {  # refCode suffix -> (Turkish, English)

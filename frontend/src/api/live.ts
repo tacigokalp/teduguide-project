@@ -13,7 +13,7 @@ import campus from '../data/campus.D.json';
 import type { Health, Location, LocationType, QueryRequest, QueryResponse } from './types';
 
 /** 'query' = the backend's POST /query (S-11), 'route' = POST /route (A-13, S-10). */
-export type LiveEndpoint = 'health' | 'search' | 'query' | 'route';
+export type LiveEndpoint = 'health' | 'search' | 'query' | 'route' | 'nav-graph';
 export const LIVE_HEADER = 'X-TG-Live';
 
 export function parseLive(value: string | undefined): Set<LiveEndpoint> {
