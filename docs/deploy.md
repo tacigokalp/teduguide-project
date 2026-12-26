@@ -29,7 +29,9 @@ The tables (and the PostGIS and pg_trgm extensions) are made by the backend itse
 |---|---|
 | `DATABASE_URL` | the Supabase string from step 1 |
 | `JWT_SECRET` | a long random text: `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` |
-| `CORS_ORIGINS` | `https://teduguide-app.vercel.app,http://localhost:5173` (no `/` at the end) |
+| `CORS_ORIGINS` | `https://teduguide-app.vercel.app,http://localhost:5173,https://localhost` (no `/` at the end) |
+
+The three addresses are: the website, `npm run dev` on a laptop, and the Android app (Capacitor serves the app from `https://localhost`; without it the APK cannot reach the backend).
 
 The log should end with `Uvicorn running on http://0.0.0.0:10000`. `GET / 404` lines in the log are normal: there is no page at `/`.
 Every push to `main` builds and deploys again by itself.
@@ -52,16 +54,20 @@ If the map data changed later, restart the service on Render afterwards (*Manual
 
 1. *Add New* → *Project* → import `teduguide-project`. This is a new project; the course website (`tedu-guide`) is a different one.
 2. Vercel offers a "multi-service project" because the repo has several apps. Do not use it: choose Root Directory **`frontend`**; the preset becomes **Vite**.
-3. Environment variables:
+3. Environment variables, each with Type **Config** (not Secret) and Environments **Production and Preview**:
 
 | Name | Value | Why |
 |---|---|---|
 | `VITE_API_URL` | `https://teduguide-api.onrender.com/api/v1` | where the backend is |
 | `VITE_USE_MOCK` | `1` | hybrid mode: what the backend does not have yet comes from the test data |
-| `VITE_LIVE_ENDPOINTS` | `health,search,query,route` | these go to the real backend; add a name when the backend gets that endpoint |
+| `VITE_LIVE_ENDPOINTS` | `health,search,query,route,nav-graph` | these go to the real backend; add a name when the backend gets that endpoint |
+
+Why Config: `VITE_*` values are built into the site, so every visitor can read them anyway. Vercel refuses to save them as Secret; a Secret one cannot be edited into Config, so remove it and add it again.
+None of them is secret: no password ever goes into a `VITE_*` variable.
 
 `frontend/vercel.json` sends every path to `index.html`, so reloading `/search` or `/map` does not give a 404.
-`VITE_*` values are built into the site: after changing one, redeploy (*Deployments* → *Redeploy*).
+After changing a value, redeploy: *Deployments* → *...* → *Redeploy*, with "Use existing Build Cache" **off**. Changing a value needs the second login step (authenticator code) if it is turned on.
+Check that the new value is in the site: open the site, then in Render → *Logs* → *Live tail* the endpoint you added must appear (e.g. `GET /api/v1/buildings/D/nav-graph 200`).
 
 ## 5. Keep it awake: UptimeRobot
 
