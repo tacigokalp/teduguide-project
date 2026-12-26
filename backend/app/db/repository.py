@@ -9,7 +9,7 @@ from fastapi import Depends
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.db.models import Building, Floor, Location, NavEdge, NavNode, Person
+from app.db.models import Building, Floor, Location, NavEdge, NavNode, Person, RadioMapVersion
 from app.db.session import get_session
 from app.nlp.index import LocationRecord, PersonRecord
 from app.nlp.normalizer import code_key
@@ -249,6 +249,21 @@ class CampusRepository:
             )
         )
         return [GraphEdge(*row) for row in rows]
+
+    async def active_radio_map(self, building_code: str) -> tuple[bool, dict[str, Any] | None]:
+        """(does the building exist, its active WiFi map or None)."""
+        building_id = await self.session.scalar(
+            select(Building.id).where(Building.code == building_code)
+        )
+        if building_id is None:
+            return False, None
+        payload = await self.session.scalar(
+            select(RadioMapVersion.payload)
+            .where(RadioMapVersion.building_id == building_id, RadioMapVersion.is_active)
+            .order_by(RadioMapVersion.created_at.desc())
+            .limit(1)
+        )
+        return True, payload
 
     async def public_nav_graph(self, building_code: str) -> tuple[list[Any], list[Any]] | None:
         """(nodes, edges) of one building WITHOUT restricted areas, ordered so the same map
