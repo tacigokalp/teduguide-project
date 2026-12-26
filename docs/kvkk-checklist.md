@@ -11,8 +11,8 @@ describes things that do not exist and leaves one out.
 |---|---|---|---|
 | 1 | No position, WiFi values or typed text in server logs | PASS (fixed by A-19, PR #34) | The access log drops everything after `?` (`backend/app/core/logs.py`, tested in `backend/tests/test_privacy_logs.py`). Seen when running the server: a search is logged as `"GET /api/v1/locations/search HTTP/1.1"`. Position and WiFi values travel in POST bodies, which are not logged. |
 | 2 | No database table stores users' positions | PASS | `backend/app/db/models.py`: campus, navigation, admin and survey tables only. The `fingerprint_*` tables are for survey data, not for users. |
-| 3 | Only the question text goes to OpenAI | NOT BUILT | No code calls OpenAI (C-07). The consent screen already says the text is sent there. |
-| 4 | Parsed questions are cached for at most 1 hour | NOT BUILT | No cache exists. The privacy notice says the server keeps one. |
+| 3 | Question text is not sent to another company | PASS | No external AI provider. The optional model (C-07) runs on a machine of the team (`OLLAMA_URL`). Checked 26.12. |
+| 4 | Questions are not cached | PASS | `backend/app/nlp/llm.py` keeps nothing after the answer. Checked 26.12. |
 | 5 | "Manual position only" turns off WiFi scanning and the camera | PASS | WiFi is started only when consent is `granted` (`state/NavigationProvider.tsx`); the QR camera is offered only then (`features/position/PositionScreen.tsx`). |
 | 6 | The last route stays in the browser; `/admin` is never cached | PASS | IndexedDB (`services/offline.ts`); `/api/v1/admin` is `NetworkOnly` (`vite.config.ts`). |
 | 7 | Voice: the text says where the audio goes | PASS | Consent screen and `services/speech.ts`: in Chrome the audio goes to Google. |
@@ -24,8 +24,8 @@ describes things that do not exist and leaves one out.
 
 ## Where the text and the code differ (item 9)
 
-1. "Only the text is sent to OpenAI": today nothing is sent (C-07 is not built).
-2. "Our server keeps a short-lived copy of how a question was understood": there is no cache.
+1. ~~"Only the text is sent to OpenAI"~~: fixed, the texts now say the question stays on our server (C-07).
+2. ~~"Our server keeps a short-lived copy"~~: fixed, the texts no longer say so and there is no cache.
 3. Not mentioned: the last 4 searches are kept in the browser (`tg.recent`, `lib/recent.ts`), and
    search answers are cached there by the service worker.
 4. "WiFi signal list ... goes to our server": this matches `main` (`POST /position`, which the

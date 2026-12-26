@@ -3,9 +3,8 @@
     service = NlpService(index)
     outcome = service.answer(text, origin=..., accessible=...)
 
-Order (LLD 3.3.1): fast path (an exact room code, no rules) -> rule parser -> resolver ->
-validation -> composer. The OpenAI parser (C-07) will slot in before the rules; nothing
-else changes. S-11 builds the CampusIndex from the database and puts /query around this.
+Order (LLD 3.3.1): fast path (an exact room code, no rules) -> local model (C-07, only if
+OLLAMA_URL is set) -> rule parser -> resolver -> validation -> composer. S-11 builds the CampusIndex from the database and puts /query around this.
 """
 
 from dataclasses import dataclass
@@ -17,6 +16,7 @@ from app.nlp.cues import has_hours_cue, has_info_cue
 from app.nlp.fastpath import FastPathParser
 from app.nlp.hours import TURKEY
 from app.nlp.index import CampusIndex
+from app.nlp.llm import OllamaIntentParser
 from app.nlp.parsed import Entities, Intent, ParsedQuery
 from app.nlp.resolver import EntityResolver, Origin
 from app.nlp.rules import RuleIntentParser
@@ -31,8 +31,9 @@ class Outcome:
 
 
 class NlpService:
-    def __init__(self, index: CampusIndex) -> None:
+    def __init__(self, index: CampusIndex, llm: OllamaIntentParser | None = None) -> None:
         self.index = index
+        self._llm = llm
         self._fast = FastPathParser(index)
         self._rules = RuleIntentParser(index)
         self._resolver = EntityResolver(index)
@@ -47,7 +48,11 @@ class NlpService:
         now: datetime | None = None,
     ) -> Outcome:
         text = self.index.keep_codes_whole(text)
-        parsed = self._fast.parse_sync(text) or self._rules.parse_sync(text)
+        parsed = (
+            self._fast.parse_sync(text)
+            or (self._llm.parse_sync(text) if self._llm else None)
+            or self._rules.parse_sync(text)
+        )
         if parsed.intent is Intent.UNKNOWN:
             parsed = self._rescue(parsed)
         result = self._validation.validate(

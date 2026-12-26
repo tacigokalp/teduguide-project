@@ -9,6 +9,7 @@ POST and not GET, so the question never shows up in a web address or a log (A-19
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from app.api.v1.routes import find_door, find_start
@@ -73,7 +74,9 @@ async def query(body: QueryIn, repo: Repo, graph: Graph, nlp: Nlp) -> QueryRespo
         origin = Origin(here.floor, here.x, here.y)  # lets "nearest toilet" pick the nearest
 
     # 2. Understand and answer (Elif's chain: parser -> resolver -> validation -> templates).
-    response = nlp.answer(body.text, origin, body.accessible).response
+    # In a thread: asking the local model may take a second, other requests go on meanwhile.
+    outcome = await run_in_threadpool(nlp.answer, body.text, origin, body.accessible)
+    response = outcome.response
 
     # 3. The user wants to go to exactly one known place and we know where they are: add the way.
     goes_somewhere = response.intent is Intent.NAVIGATE and response.clarification is None

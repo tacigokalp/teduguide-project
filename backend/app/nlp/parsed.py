@@ -1,6 +1,6 @@
 """Shared result types of the language chain (step C-06).
 
-Every parser (fast path, rules, later the OpenAI parser) returns the same
+Every parser (fast path, rules, the local model) returns the same
 ParsedQuery, so they can be chained and compared. Field names follow
 LLD section 3.3.2; the intent names are the ones in docs/api-contract.md 2.3.
 """

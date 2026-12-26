@@ -3,7 +3,7 @@ name = "teduguide-backend"
 version = "0.1.0"
 description = "TEDU Guide backend (FastAPI)"
 requires-python = ">=3.11"
-# Only what we need now. More libraries are added when a step needs them (e.g. openai in C-07).
+# Only what we need now. More libraries are added when a step needs them (e.g. httpx in C-07).
 dependencies = [
     "fastapi",
     "uvicorn[standard]",
@@ -14,10 +14,11 @@ dependencies = [
     "pydantic>=2",
     "pydantic-settings",
     "rapidfuzz",  # fuzzy matching of room codes and names (C-09)
+    "httpx",  # calls the local language model (C-07)
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-asyncio", "httpx", "ruff", "mypy", "networkx", "numpy"]  # numpy: C-10 training
+dev = ["pytest", "pytest-asyncio", "ruff", "mypy", "networkx", "numpy"]  # numpy: C-10 training
 
 [build-system]
 requires = ["setuptools>=68"]

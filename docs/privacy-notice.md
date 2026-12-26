@@ -38,7 +38,7 @@ TEDU Guide is a senior design project (CMPE 492) of TED University Computer Engi
 
 | Data | Why | Where it goes | How long |
 |---|---|---|---|
-| The text of your question (typed, or turned into text from your voice) | To understand what you are looking for | Our server only. It is understood there (rules and templates) and **not sent to any other company**. | **Not stored.** Typed text is kept out of our logs (A-19). |
+| The text of your question (typed, or turned into text from your voice) | To understand what you are looking for | Our server only. It is understood there (rules, templates and, where we have set it up, a language model running on our own machine) and **not sent to any other company**. | **Not stored.** Typed text is kept out of our logs (A-19). |
 | Your position (map point, QR code, or WiFi signal list) | To draw your route and guide you step by step | Our server, inside the route or position request | **Not stored.** Used for that one request only and then discarded. Not written to our logs. |
 | WiFi signal list (Android app only): names/IDs of nearby access points and their signal strengths | To estimate where you are in the building | Our server | Not stored (see above). |
 | Camera image (only while you scan a QR code) | To read the QR code | Stays on your phone | Not saved. |
@@ -54,7 +54,7 @@ TEDU Guide is a senior design project (CMPE 492) of TED University Computer Engi
 
 **Changing your mind.** You can change your choice at any time in **Settings → Privacy**.
 
-`[TODO: The team must check with the advisor whether using hosting/AI providers outside Turkey (Vercel, Render, Supabase; OpenAI only if C-07 is added) needs extra wording under KVKK Article 9 (transfer abroad).]`
+`[TODO: The team must check with the advisor whether using hosting/AI providers outside Turkey (Vercel, Render, Supabase) needs extra wording under KVKK Article 9 (transfer abroad).]`
 
 ---
 
@@ -88,7 +88,7 @@ TEDU Guide, TED Üniversitesi Bilgisayar Mühendisliği öğrencilerinin bitirme
 
 | Veri | Amaç | Nereye gider | Ne kadar süre |
 |---|---|---|---|
-| Sorunuzun metni (yazılı ya da sesinizden yazıya çevrilmiş) | Ne aradığınızı anlamak | Yalnızca sunucumuz. Soru orada (kurallar ve şablonlarla) anlaşılır ve **başka bir şirkete gönderilmez**. | **Saklanmaz.** Yazılan metin kayıtlarımıza (log) yazılmaz (A-19). |
+| Sorunuzun metni (yazılı ya da sesinizden yazıya çevrilmiş) | Ne aradığınızı anlamak | Yalnızca sunucumuz. Soru orada (kurallar, şablonlar ve kurulu olduğu yerde kendi makinemizde çalışan bir dil modeliyle) anlaşılır ve **başka bir şirkete gönderilmez**. | **Saklanmaz.** Yazılan metin kayıtlarımıza (log) yazılmaz (A-19). |
 | Konumunuz (harita noktası, QR kod veya WiFi sinyal listesi) | Rotanızı çizmek ve sizi adım adım yönlendirmek | Sunucumuz, rota veya konum isteğinin içinde | **Saklanmaz.** Yalnızca o istek için kullanılır, sonra silinir. Kayıt dosyalarımıza (log) yazılmaz. |
 | WiFi sinyal listesi (yalnızca Android uygulaması): yakındaki erişim noktalarının adları/kimlikleri ve sinyal güçleri | Bina içinde nerede olduğunuzu tahmin etmek | Sunucumuz | Saklanmaz (yukarıya bakınız). |
 | Kamera görüntüsü (yalnızca QR kod okuturken) | QR kodu okumak | Telefonunuzda kalır | Kaydedilmez. |
@@ -112,7 +112,7 @@ Tick each line only if the code really does it. If a line is false, change the *
 
 - [ ] Position / RSSI / query text are removed from server logs (Area A, A12 log test).
 - [ ] No database table or cache stores positions (Area A).
-- [x] No question text is sent to OpenAI or any other company: the backend has no OpenAI parser yet (checked 26.12, backend/app/nlp/service.py). **If C-07 (OpenAI parser) is added, this notice and the consent screen must be updated in the same PR.**
+- [x] No question text is sent to any other company: there is no external AI provider. The optional model (C-07, `OLLAMA_URL`) runs on a machine of the team, and questions are not cached (checked 26.12, backend/app/nlp/llm.py).
 - [x] No NLP cache exists, so nothing is kept for 1 hour (checked 26.12).
 - [x] The last 4 searches are stored only in the browser (`tg.recent`, lib/recent.ts) and can be deleted in Settings → Privacy (Area B).
 - [ ] "Manual position only" really disables WiFi scanning and the camera (Area B, B-12 / C12).
