@@ -1,7 +1,7 @@
 /** C-08 wiring: WiFi fails -> QR takes over, and one scanned sticker is one fix. */
 import { act, render, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { WifiProvider } from '../services/positioning';
+import { ManualProvider, QrAnchorProvider, WifiProvider } from '../services/positioning';
 import { PositionManager } from '../services/positioning/PositionManager';
 import { NavigationProvider, useNavigation } from './NavigationProvider';
 import { SettingsProvider } from './settings';
@@ -34,5 +34,21 @@ describe('NavigationProvider positioning', () => {
 
     expect(accept).toHaveBeenCalledTimes(1);
     await waitFor(() => expect(nav.positionSource).toBe('qr'));
+  });
+
+  it('starts on manual where there is no WiFi scanning (the website)', () => {
+    localStorage.setItem('tg.settings', JSON.stringify({ consent: 'granted' }));
+    vi.spyOn(WifiProvider, 'available').mockReturnValue(false);
+    const qr = vi.spyOn(QrAnchorProvider.prototype, 'start');
+    const manual = vi.spyOn(ManualProvider.prototype, 'start');
+    render(
+      <SettingsProvider>
+        <NavigationProvider>
+          <div />
+        </NavigationProvider>
+      </SettingsProvider>,
+    );
+    expect(manual).toHaveBeenCalled();
+    expect(qr).not.toHaveBeenCalled();
   });
 });
