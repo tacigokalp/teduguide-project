@@ -28,15 +28,13 @@ describes things that do not exist and leaves one out.
 2. ~~"Our server keeps a short-lived copy"~~: fixed, the texts no longer say so and there is no cache.
 3. Not mentioned: the last 4 searches are kept in the browser (`tg.recent`, `lib/recent.ts`), and
    search answers are cached there by the service worker.
-4. "WiFi signal list ... goes to our server": this matches `main` (`POST /position`, which the
-   backend does not offer yet). The design, and the estimator of C-12, compute the position **on
-   the phone**. When C-13 is wired in, the text must say that the WiFi list never leaves the phone.
+4. ~~"WiFi signal list ... goes to our server"~~: fixed with C-13. The position is computed on the phone and the privacy notice says the list stays there.
 
 ## To do before signing
 
 - [x] Stop logging the search text (A-19, merged).
 - [ ] Correct points 1-3 above in `docs/privacy-notice.md` and the consent screen (Area B / C).
-- [ ] Point 4 together with C-13.
+- [x] Point 4 together with C-13.
 - [ ] Fill in the `[TODO]` items; ask the advisor about KVKK Art. 9.
 
 ## For later: the Android app (PR #24, not merged)

@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SpeechInputPlugin.class);
         registerPlugin(SpeechOutputPlugin.class);
         registerPlugin(MotionPlugin.class);
+        registerPlugin(WifiScannerPlugin.class);
         super.onCreate(savedInstanceState);
     }
 }

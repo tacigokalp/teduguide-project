@@ -39,8 +39,8 @@ TEDU Guide is a senior design project (CMPE 492) of TED University Computer Engi
 | Data | Why | Where it goes | How long |
 |---|---|---|---|
 | The text of your question (typed, or turned into text from your voice) | To understand what you are looking for | Our server only. It is understood there (rules, templates and, where we have set it up, a language model running on our own machine) and **not sent to any other company**. | **Not stored.** Typed text is kept out of our logs (A-19). |
-| Your position (map point, QR code, or WiFi signal list) | To draw your route and guide you step by step | Our server, inside the route or position request | **Not stored.** Used for that one request only and then discarded. Not written to our logs. |
-| WiFi signal list (Android app only): names/IDs of nearby access points and their signal strengths | To estimate where you are in the building | Our server | Not stored (see above). |
+| Your position (map point, QR code, or the point computed from WiFi) | To draw your route and guide you step by step | Our server, inside the route request | **Not stored.** Used for that one request only and then discarded. Not written to our logs. |
+| WiFi signal list (Android app only): IDs of nearby access points and their signal strengths | To estimate where you are in the building | **Stays on your phone.** The position is computed there; the list is not sent anywhere. | Not saved. |
 | Camera image (only while you scan a QR code) | To read the QR code | Stays on your phone | Not saved. |
 | Your choices on this device: consent answer, language, step-free mode, voice mode, last route | So the app remembers your settings and can show your last route for a short time without internet | Stays in your browser on your device | Until you clear the site data in your browser. |
 | Your last 4 searches | To show them as suggestions in the search box | Stays in your browser on your device | Until you delete them in **Settings → Privacy → Delete recent searches**, or clear the site data. |
@@ -89,8 +89,8 @@ TEDU Guide, TED Üniversitesi Bilgisayar Mühendisliği öğrencilerinin bitirme
 | Veri | Amaç | Nereye gider | Ne kadar süre |
 |---|---|---|---|
 | Sorunuzun metni (yazılı ya da sesinizden yazıya çevrilmiş) | Ne aradığınızı anlamak | Yalnızca sunucumuz. Soru orada (kurallar, şablonlar ve kurulu olduğu yerde kendi makinemizde çalışan bir dil modeliyle) anlaşılır ve **başka bir şirkete gönderilmez**. | **Saklanmaz.** Yazılan metin kayıtlarımıza (log) yazılmaz (A-19). |
-| Konumunuz (harita noktası, QR kod veya WiFi sinyal listesi) | Rotanızı çizmek ve sizi adım adım yönlendirmek | Sunucumuz, rota veya konum isteğinin içinde | **Saklanmaz.** Yalnızca o istek için kullanılır, sonra silinir. Kayıt dosyalarımıza (log) yazılmaz. |
-| WiFi sinyal listesi (yalnızca Android uygulaması): yakındaki erişim noktalarının adları/kimlikleri ve sinyal güçleri | Bina içinde nerede olduğunuzu tahmin etmek | Sunucumuz | Saklanmaz (yukarıya bakınız). |
+| Konumunuz (harita noktası, QR kod veya WiFi ile hesaplanan nokta) | Rotanızı çizmek ve sizi adım adım yönlendirmek | Sunucumuz, rota isteğinin içinde | **Saklanmaz.** Yalnızca o istek için kullanılır, sonra silinir. Kayıt dosyalarımıza (log) yazılmaz. |
+| WiFi sinyal listesi (yalnızca Android uygulaması): yakındaki erişim noktalarının kimlikleri ve sinyal güçleri | Bina içinde nerede olduğunuzu tahmin etmek | **Telefonunuzda kalır.** Konum orada hesaplanır; liste hiçbir yere gönderilmez. | Saklanmaz. |
 | Kamera görüntüsü (yalnızca QR kod okuturken) | QR kodu okumak | Telefonunuzda kalır | Kaydedilmez. |
 | Bu cihazdaki tercihleriniz: onay yanıtı, dil, basamaksız rota, sesli mod, son rota | Ayarlarınızı hatırlamak ve internet kısa süre kesildiğinde son rotanızı gösterebilmek | Cihazınızdaki tarayıcıda kalır | Tarayıcınızdan site verilerini silene kadar. |
 | Son 4 aramanız | Arama kutusunda öneri olarak göstermek | Cihazınızdaki tarayıcıda kalır | **Ayarlar → Gizlilik → Son aramaları sil** ile silene ya da site verilerini temizleyene kadar. |

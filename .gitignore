@@ -239,3 +239,5 @@ collector/build/
 
 # Built from real survey data by tools/train_positioning.py (C-10)
 data/positioning/out/
+# C-13: the radio map packed into the demo APK holds real access-point ids
+frontend/android/app/src/main/assets/radio-map.json

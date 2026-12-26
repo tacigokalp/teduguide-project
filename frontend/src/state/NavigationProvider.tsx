@@ -127,6 +127,8 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
   consent.current = settings.consent;
   const onFixRef = useRef(onFix);
   onFixRef.current = onFix;
+  const isNavigating = useRef(false);
+  isNavigating.current = state.status === 'NAVIGATING' || state.status === 'REROUTING';
   const [positioning] = useState(() => {
     const manual = new ManualProvider();
     const canUseWifi = () => consent.current === 'granted' && WifiProvider.available();
@@ -134,7 +136,7 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
       [
         asProvider(
           'wifi',
-          (onError) => new WifiProvider(onError),
+          (onError) => new WifiProvider(onError, () => isNavigating.current),
           canUseWifi,
         ),
         // never scanned itself: scanQr() below hands the fix over, so it arrives once

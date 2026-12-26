@@ -6,7 +6,7 @@
  * on the web `isAndroidApp()` is false and `wifiScanner()` returns null, so the app falls back
  * to QR / manual positioning.
  *
- * Contract with the native side (Kotlin, Area C, C9):
+ * Contract with the native side (WifiScannerPlugin.java, C-13):
  *   plugin name  "WifiScanner"
  *   scan()                 -> { results: [{ bssid, rssi, ssid?, frequency? }] }
  *   checkPermissions()     -> { location: 'granted' | 'denied' | 'prompt' | ... }
@@ -26,6 +26,8 @@ export interface WifiScannerPlugin {
   scan(): Promise<{ results: WifiReading[] }>;
   checkPermissions?(): Promise<{ location: PermissionState }>;
   requestPermissions?(): Promise<{ location: PermissionState }>;
+  /** The radio map packed into this APK, if any (C-13). */
+  radioMap?(): Promise<{ json?: string }>;
 }
 
 /** Registered lazily by Capacitor; calling it on the web throws "not implemented", which we never do. */
