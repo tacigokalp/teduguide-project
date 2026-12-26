@@ -10,10 +10,10 @@
  * the app's types, so live answers go through the small adapters below.
  */
 import campus from '../data/campus.D.json';
-import type { Health, Location, LocationType } from './types';
+import type { Health, Location, LocationType, QueryRequest, QueryResponse } from './types';
 
-/** 'query' = the backend's POST /query (S-11); not on main yet. */
-export type LiveEndpoint = 'health' | 'search' | 'query';
+/** 'query' = the backend's POST /query (S-11), 'route' = POST /route (A-13, S-10). */
+export type LiveEndpoint = 'health' | 'search' | 'query' | 'route';
 export const LIVE_HEADER = 'X-TG-Live';
 
 export function parseLive(value: string | undefined): Set<LiveEndpoint> {
@@ -44,6 +44,12 @@ export interface LiveLocation {
 const LIVE_TYPE: Record<string, LocationType> = { amphi: 'amphitheatre', facility: 'other' };
 
 const localByCode = new Map(campus.locations.map((l) => [l.code.toUpperCase(), l]));
+const localById = new Map(campus.locations.map((l) => [l.locationId, l]));
+
+/** The room code for one of the app's location ids (local ids are positive), or null. */
+export function localCode(locationId: number): string | null {
+  return localById.get(locationId)?.code ?? null;
+}
 
 /**
  * A room from the backend -> the app's Location.
@@ -80,6 +86,56 @@ export function fromLiveLocation(raw: LiveLocation): Location {
     y: raw.y ?? 0,
     accessible: raw.accessible,
     openingHours: null,
+  };
+}
+
+/** backend/app/nlp/validation.py ResultItem: one place in a /query answer. */
+export interface LiveResult {
+  locationId: number;
+  code: string;
+  name: string;
+  floor: number;
+}
+
+/** backend/app/nlp/composer.py QueryResponse (S-11). */
+export interface LiveQueryResponse {
+  intent: QueryResponse['intent'];
+  parsedBy: string;
+  verified: boolean;
+  answer: { text: string; textTr: string };
+  results: LiveResult[];
+  clarification: { question: string; questionTr: string; options: LiveResult[] } | null;
+  route: QueryResponse['route'];
+}
+
+/** POST /query on the backend takes `origin` (where the user is) instead of `position`, and no rssi. */
+export function toLiveQuery(body: QueryRequest) {
+  const p = body.position;
+  return {
+    text: body.text,
+    lang: body.lang,
+    accessible: body.accessible,
+    origin: p ? { buildingCode: p.buildingCode, floor: p.floor, x: p.x, y: p.y } : null,
+  };
+}
+
+const fromLiveResult = (r: LiveResult): Location =>
+  fromLiveLocation({ ...r, type: 'other', building: 'D', x: null, y: null, accessible: true });
+
+/** The backend's /query answer -> the app's QueryResponse (S-12). */
+export function fromLiveQuery(raw: LiveQueryResponse, latencyMs: number): QueryResponse {
+  const results = raw.results.map(fromLiveResult);
+  const parsedBy: QueryResponse['parsedBy'] = raw.parsedBy === 'fastpath' || raw.parsedBy === 'rules' ? raw.parsedBy : 'llm';
+  return {
+    intent: raw.intent,
+    entities: { room: results.length === 1 ? results[0].code : null, person: null, facilityType: null, floor: null },
+    parsedBy,
+    verified: raw.verified,
+    answer: raw.answer,
+    results,
+    clarification: raw.clarification ? { question: raw.clarification.question, options: raw.clarification.options.map((o) => o.code) } : null,
+    route: raw.route,
+    latencyMs,
   };
 }
 

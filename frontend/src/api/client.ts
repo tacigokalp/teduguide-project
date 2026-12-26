@@ -23,7 +23,7 @@ import type {
   RouteRequest,
 } from './types';
 import { findRoomCode } from '../lib/text';
-import { fromLiveHealth, fromLiveLocation, LIVE, LIVE_HEADER, type LiveLocation } from './live';
+import { fromLiveHealth, fromLiveLocation, fromLiveQuery, LIVE, LIVE_HEADER, localCode, toLiveQuery, type LiveLocation, type LiveQueryResponse } from './live';
 
 // `||`, not `??`: CI passes VITE_API_URL as an empty string when the variable is not set (Android APK build)
 export const API_BASE = (import.meta.env.VITE_API_URL as string | undefined)?.trim().replace(/\/$/, '') || '/api/v1';
@@ -119,16 +119,49 @@ function liveSearch(text: string, opts: { type?: string; building?: string; limi
   );
 }
 
+// ---- S-10: POST /route on the real backend ----
+// The app's location ids are its own (campus data); the backend has database ids. Rooms are
+// matched by their code (D232), looked up once with the backend's search and then remembered.
+const backendIds = new Map<string, number>();
+
+export async function backendLocationId(locationId: number): Promise<number> {
+  if (locationId < 0) return -locationId; // a room only the backend knows (see fromLiveLocation)
+  const code = localCode(locationId);
+  if (!code) throw new ApiError(404, 'LOCATION_NOT_FOUND', 'This room is not on the map.');
+  const key = code.toUpperCase();
+  const known = backendIds.get(key);
+  if (known !== undefined) return known;
+  const rows = await request<LiveLocation[]>('GET', `/locations/search${q({ q: code, limit: 10 })}`, undefined, false, true);
+  const hit = rows.find((r) => r.code.toUpperCase() === key);
+  if (!hit) throw new ApiError(404, 'LOCATION_NOT_FOUND', `${code} is not in the database yet.`);
+  backendIds.set(key, hit.locationId);
+  return hit.locationId;
+}
+
+/** RouteRequest in the backend's exact shape: it refuses unknown fields (extra="forbid"). */
+export async function toBackendRoute(body: RouteRequest): Promise<RouteRequest> {
+  const from =
+    'locationId' in body.from
+      ? { locationId: await backendLocationId(body.from.locationId) }
+      : { buildingCode: body.from.buildingCode, floor: body.from.floor, x: body.from.x, y: body.from.y };
+  return { from, to: { locationId: await backendLocationId(body.to.locationId) }, accessible: body.accessible };
+}
+
 export const api = {
   health: () =>
     LIVE.has('health')
       ? request<Parameters<typeof fromLiveHealth>[0]>('GET', '/health', undefined, false, true).then(fromLiveHealth)
       : request<Health>('GET', '/health'),
   query: async (body: QueryRequest) => {
-    const res = await request<QueryResponse>('POST', '/query', body, false, LIVE.has('query'));
+    if (LIVE.has('query')) {
+      const t0 = performance.now();
+      const raw = await request<LiveQueryResponse>('POST', '/query', toLiveQuery(body), false, true);
+      return fromLiveQuery(raw, Math.round(performance.now() - t0));
+    }
+    const res = await request<QueryResponse>('POST', '/query', body);
     // Until the backend has POST /query (S-11): understand the sentence locally, but take the
     // rooms from the backend's real search (S-07).
-    if (LIVE.has('search') && !LIVE.has('query')) {
+    if (LIVE.has('search')) {
       const text = findRoomCode(body.text) ?? body.text; // a code in the sentence, else the student's own words
       const live = await liveSearch(text, { limit: 10 }).catch(() => null);
       if (live) return { ...res, results: live, verified: live.length > 0 || (res.people?.length ?? 0) > 0 };
@@ -146,7 +179,10 @@ export const api = {
   floors: (code: string) => request<Floor[]>('GET', `/buildings/${code}/floors`),
   floorFeatures: (code: string, floor: number) => request<Location[]>('GET', `/buildings/${code}/floors/${floor}/features`),
   navGraph: (code: string) => request<NavGraph>('GET', `/buildings/${code}/graph`),
-  route: (body: RouteRequest) => request<Route>('POST', '/route', body),
+  route: async (body: RouteRequest) =>
+    LIVE.has('route')
+      ? request<Route>('POST', '/route', await toBackendRoute(body), false, true)
+      : request<Route>('POST', '/route', body),
   position: (body: PositionRequest) => request<PositionResponse>('POST', '/position', body),
 
   admin: {

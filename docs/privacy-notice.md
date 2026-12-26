@@ -38,11 +38,12 @@ TEDU Guide is a senior design project (CMPE 492) of TED University Computer Engi
 
 | Data | Why | Where it goes | How long |
 |---|---|---|---|
-| The text of your question (typed, or turned into text from your voice) | To understand what you are looking for | Our server. If the question is not a simple room code, **only the text** is sent to OpenAI to be understood; no position, name or device data is sent with it. | Not stored with any information about you. Our server keeps a short-lived copy of *how a question was understood* (to answer the same question faster) for at most 1 hour. |
+| The text of your question (typed, or turned into text from your voice) | To understand what you are looking for | Our server only. It is understood there (rules and templates) and **not sent to any other company**. | **Not stored.** Typed text is kept out of our logs (A-19). |
 | Your position (map point, QR code, or WiFi signal list) | To draw your route and guide you step by step | Our server, inside the route or position request | **Not stored.** Used for that one request only and then discarded. Not written to our logs. |
 | WiFi signal list (Android app only): names/IDs of nearby access points and their signal strengths | To estimate where you are in the building | Our server | Not stored (see above). |
 | Camera image (only while you scan a QR code) | To read the QR code | Stays on your phone | Not saved. |
 | Your choices on this device: consent answer, language, step-free mode, voice mode, last route | So the app remembers your settings and can show your last route for a short time without internet | Stays in your browser on your device | Until you clear the site data in your browser. |
+| Your last 4 searches | To show them as suggestions in the search box | Stays in your browser on your device | Until you delete them in **Settings → Privacy → Delete recent searches**, or clear the site data. |
 | Technical connection data (for example IP address) | Needed to deliver web pages and keep the service secure | Our hosting providers `[TODO: Vercel, Render, Supabase — confirm]` | According to those providers' standard logs. |
 
 **Voice input.** Voice recognition is done by your browser, not by us. In Google Chrome the recorded audio is sent to Google to be turned into text. If you do not want this, type your question instead.
@@ -53,7 +54,7 @@ TEDU Guide is a senior design project (CMPE 492) of TED University Computer Engi
 
 **Changing your mind.** You can change your choice at any time in **Settings → Privacy**.
 
-`[TODO: The team must check with the advisor whether using hosting/AI providers outside Turkey (OpenAI, Vercel, Render, Supabase) needs extra wording under KVKK Article 9 (transfer abroad).]`
+`[TODO: The team must check with the advisor whether using hosting/AI providers outside Turkey (Vercel, Render, Supabase; OpenAI only if C-07 is added) needs extra wording under KVKK Article 9 (transfer abroad).]`
 
 ---
 
@@ -87,11 +88,12 @@ TEDU Guide, TED Üniversitesi Bilgisayar Mühendisliği öğrencilerinin bitirme
 
 | Veri | Amaç | Nereye gider | Ne kadar süre |
 |---|---|---|---|
-| Sorunuzun metni (yazılı ya da sesinizden yazıya çevrilmiş) | Ne aradığınızı anlamak | Sunucumuz. Soru basit bir oda kodu değilse anlaşılması için **yalnızca metin** OpenAI'a gönderilir; konum, ad veya cihaz bilgisi gönderilmez. | Sizinle ilişkilendirilerek saklanmaz. Sunucumuz, aynı soruyu daha hızlı yanıtlamak için *sorunun nasıl anlaşıldığını* en fazla 1 saat tutar. |
+| Sorunuzun metni (yazılı ya da sesinizden yazıya çevrilmiş) | Ne aradığınızı anlamak | Yalnızca sunucumuz. Soru orada (kurallar ve şablonlarla) anlaşılır ve **başka bir şirkete gönderilmez**. | **Saklanmaz.** Yazılan metin kayıtlarımıza (log) yazılmaz (A-19). |
 | Konumunuz (harita noktası, QR kod veya WiFi sinyal listesi) | Rotanızı çizmek ve sizi adım adım yönlendirmek | Sunucumuz, rota veya konum isteğinin içinde | **Saklanmaz.** Yalnızca o istek için kullanılır, sonra silinir. Kayıt dosyalarımıza (log) yazılmaz. |
 | WiFi sinyal listesi (yalnızca Android uygulaması): yakındaki erişim noktalarının adları/kimlikleri ve sinyal güçleri | Bina içinde nerede olduğunuzu tahmin etmek | Sunucumuz | Saklanmaz (yukarıya bakınız). |
 | Kamera görüntüsü (yalnızca QR kod okuturken) | QR kodu okumak | Telefonunuzda kalır | Kaydedilmez. |
 | Bu cihazdaki tercihleriniz: onay yanıtı, dil, basamaksız rota, sesli mod, son rota | Ayarlarınızı hatırlamak ve internet kısa süre kesildiğinde son rotanızı gösterebilmek | Cihazınızdaki tarayıcıda kalır | Tarayıcınızdan site verilerini silene kadar. |
+| Son 4 aramanız | Arama kutusunda öneri olarak göstermek | Cihazınızdaki tarayıcıda kalır | **Ayarlar → Gizlilik → Son aramaları sil** ile silene ya da site verilerini temizleyene kadar. |
 | Teknik bağlantı verileri (örneğin IP adresi) | Sayfaları iletmek ve hizmeti güvenli tutmak için gereklidir | Barındırma sağlayıcılarımız `[TODO: Vercel, Render, Supabase — kontrol edin]` | Bu sağlayıcıların standart kayıt süreleri kadar. |
 
 **Sesli giriş.** Ses tanıma bizim tarafımızdan değil, tarayıcınız tarafından yapılır. Google Chrome'da kaydedilen ses, yazıya çevrilmesi için Google'a gönderilir. Bunu istemiyorsanız sorunuzu yazarak sorun.
@@ -110,8 +112,9 @@ Tick each line only if the code really does it. If a line is false, change the *
 
 - [ ] Position / RSSI / query text are removed from server logs (Area A, A12 log test).
 - [ ] No database table or cache stores positions (Area A).
-- [ ] Only the query text is sent to OpenAI; no position or IDs (Area C, C5).
-- [ ] The NLP cache keeps parsed queries for at most 1 hour (Area C, C5).
+- [x] No question text is sent to OpenAI or any other company: the backend has no OpenAI parser yet (checked 26.12, backend/app/nlp/service.py). **If C-07 (OpenAI parser) is added, this notice and the consent screen must be updated in the same PR.**
+- [x] No NLP cache exists, so nothing is kept for 1 hour (checked 26.12).
+- [x] The last 4 searches are stored only in the browser (`tg.recent`, lib/recent.ts) and can be deleted in Settings → Privacy (Area B).
 - [ ] "Manual position only" really disables WiFi scanning and the camera (Area B, B-12 / C12).
 - [ ] The last route is kept only in the browser (IndexedDB) and `/admin` is never cached (Area B, B-17).
 - [ ] Hosting providers listed correctly; KVKK Art. 9 question answered with the advisor.

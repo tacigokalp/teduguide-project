@@ -340,7 +340,7 @@ export function FloorMap({
       )}
 
       <div
-        className={`pointer-events-none absolute z-[600] ${view === 'simple' ? 'left-3.5 top-3' : 'left-2.5 top-2.5 rounded-[10px] border border-line bg-bg/90 px-2.5 py-1.5 backdrop-blur'}`}
+        className={`pointer-events-none absolute z-[600] ${view === 'simple' ? 'left-3 top-2.5 rounded-[10px] bg-bg/85 px-2.5 py-1.5 backdrop-blur' : 'left-2.5 top-2.5 rounded-[10px] border border-line bg-bg/90 px-2.5 py-1.5 backdrop-blur'}`}
       >
         <p className={`font-bold uppercase tracking-[0.08em] text-text3 ${view === 'simple' ? 'text-[10px]' : 'text-[8.5px]'}`}>{t('map.viewing')}</p>
         <p className={`font-semibold text-text ${view === 'simple' ? 'text-[13px]' : 'text-[11.5px]'}`}>

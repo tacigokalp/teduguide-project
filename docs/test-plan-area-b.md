@@ -164,3 +164,35 @@ Area B's part: the screens that show the results (search results, map, steps) an
 - The walking graph is a **draft** made from the plans; its doors and step-free flags must be checked on campus (S-09) before the field tests.
 - The scale (0.065 m per PDF point) and the alignment of floors −2, −1 and 4 are estimates until the S-04 measurement; distances shown in routes may change by a few metres.
 - jsdom does no real layout; visual problems are caught by the Playwright tests and by looking at screenshots.
+
+## 5. Results on 26.12.2026 (final run for the Final Report)
+
+Run on branch `feat/area-b-s10-kvkk` (PR #40) and `feat/area-b-android` (PR #24), both up to date with main.
+"Live" = against Area A's real FastAPI code with `data/seed/d_block.json` (in-memory repository; routes,
+NLP, route planner, schemas and CORS are the real code), started locally on port 8000.
+
+| Test ID | What | How | Result |
+|---|---|---|---|
+| UT-UI-001 | Home screen, design tokens, EN/TR switch | Vitest | **Pass** (4) |
+| UT-UI-002 | i18n keys in both languages | Vitest | **Pass** (2) |
+| UT-UI-003 | Search screen with the mock API | Vitest | **Pass** (4) |
+| UT-UI-004 | Route layer on the map | Vitest | **Pass** (7) |
+| UT-UI-005 | Navigation reducer table | Vitest | **Pass** (70) |
+| UT-DATA-001 | graph_check on the D-block graph (all 7 floors, 356 nodes, 367 edges; D032 -> D232 exists) | `tools/graph_check.py` | **Pass** |
+| UT-DATA-002 | Room extraction from the PDFs | pytest | **Pass** (16) |
+| UT-POS-004 | Map matching (snap to corridor) | Vitest | **Pass** (16 in the file, incl. QR payloads and entrance stickers) |
+| E2E-NAV-001 | Search -> choose result -> its page | Vitest flow, mock **and live** | **Pass** (mock + live) |
+| E2E-NAV-002 | Search -> route preview -> start -> arrived | Playwright + Vitest, mock **and live** `/route` | **Pass** (mock + live) |
+| E2E-NAV-003 | Simulated walk reaches ARRIVED by itself | Vitest flow | **Pass** |
+| E2E-POS-001 | QR sticker link / typed code sets the position | Playwright + Vitest | **Pass** |
+| E2E-ADM-001 | Rename a room in the admin UI | Vitest flow (mock; live admin API not built, A-18) | **Pass** (mock) |
+| E2E-OFF-001 | Offline during a route | Playwright + Vitest | **Pass** |
+| E2E-NLP-001 | Typed TR and EN questions in the app ("d232 nerede", "bro gimme d232", "where is D207", "kafeterya nerede") | Vitest flow against the **live** `/query` | **Pass** (4/4) |
+| ACC-UI-001 | axe on the main screens (EN and TR) + Lighthouse | Playwright + axe; Lighthouse 11.12 | **Pass** (axe 0 serious/critical; Lighthouse accessibility 100 on 9 pages) |
+| FLD-APK-001 | Install the APK on an Android phone | manual | APK builds in CI (PR #24); **install on a phone: pending** |
+| UAT-VOI-001 | Voice query + spoken step on Android Chrome | manual | **Not run** (needs the live website; logic unit-tested in speech.test.ts) |
+| FLD-NAV-001, FLD-POS-003, UAT-USR-001 | Field tests and usability test | manual, team | **Not run** (team field day) |
+
+Totals: Vitest 225 passed (24 files) + 6 live flow tests passed; Playwright 7 passed; pytest 16 passed;
+Android branch (PR #24) Vitest 223 passed; frontend coverage **lines 81 %, branches 82 %, functions 73 %**
+(target lines >= 70 %). CI (GitHub Actions "Frontend", "Android APK") green on both PRs.

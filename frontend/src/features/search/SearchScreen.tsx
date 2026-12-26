@@ -200,6 +200,7 @@ export function SearchScreen() {
                   </span>
                 )}
               </div>
+              {res.answer && <p className="mt-2.5 text-[14px] leading-snug">{i18n.language.startsWith('tr') ? res.answer.textTr : res.answer.text}</p>}
             </Card>
 
             {res.clarification && (

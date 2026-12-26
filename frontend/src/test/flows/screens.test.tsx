@@ -35,6 +35,15 @@ describe('screens', () => {
     expect(saved.stepFree).toBe(true);
   });
 
+  it('Settings: the recent searches (KVKK) can be deleted', () => {
+    localStorage.setItem('tg.recent', JSON.stringify(['D232', 'kafeterya']));
+    renderApp('/settings');
+    fireEvent.click(screen.getByRole('button', { name: 'Delete recent searches' }));
+    expect(localStorage.getItem('tg.recent') ?? '[]').toBe('[]');
+    expect(screen.getByRole('status')).toHaveTextContent('Recent searches deleted.');
+    expect(screen.getByRole('button', { name: 'Delete recent searches' })).toBeDisabled();
+  });
+
   it('Navigate without a destination explains what to do', () => {
     renderApp('/navigate');
     expect(screen.getByText('No destination chosen yet.')).toBeInTheDocument();
