@@ -17,6 +17,7 @@ import { indexGraph, nearestEdgePoint, type Indexed } from '../../nav/graph';
 import campus from '../../data/campus.D.json';
 import navD from '../../data/nav.D.json';
 import { cleanReadings, ensureWifiPermission, wifiScanner } from './WifiScannerBridge';
+import { LocalGpEstimator, type GpRadioMap } from './LocalGpEstimator';
 
 export type FixListener = (fix: Fix) => void;
 
@@ -171,13 +172,26 @@ export class SimulatedProvider implements PositioningProvider {
 
 export { isAndroidApp, wifiScanner as wifiPlugin } from './WifiScannerBridge';
 
-/** Android app only: scan every ~3 s and ask the server where we are (POST /position, method "wifi"). */
+/** Android allows about 4 scans in 2 minutes (Project.md §8). */
+export const SCAN_EVERY_MS = 30_000;
+/** This many scans in a row without a position -> QR / manual take over. */
+export const MAX_MISSES = 3;
+
+/**
+ * Android app only (C-13): scan, then compute the position ON THE PHONE with the radio map in
+ * the APK. The WiFi list is never sent anywhere.
+ *
+ * Scans until it has a first position; after that only while `keepScanning()` (navigating).
+ * Nothing is scanned while the app is in the background.
+ */
 export class WifiProvider implements PositioningProvider {
   readonly method = 'wifi' as const;
   private timer: ReturnType<typeof setInterval> | null = null;
+  private run = 0;
   constructor(
     private onFallback: () => void,
-    private intervalMs = 3000,
+    private keepScanning: () => boolean = () => true,
+    private intervalMs = SCAN_EVERY_MS,
   ) {}
   static available() {
     return wifiScanner() !== null;
@@ -185,25 +199,54 @@ export class WifiProvider implements PositioningProvider {
   start(onFix: FixListener) {
     const plugin = wifiScanner();
     if (!plugin) return this.onFallback();
-    let allowed: boolean | null = null;
+    const run = ++this.run;
+    const stopped = () => run !== this.run;
+    let estimator: LocalGpEstimator | null = null;
+    let found = false;
+    let busy = false;
+    let misses = 0;
+    const fail = () => {
+      if (stopped()) return;
+      this.stop();
+      this.onFallback();
+    };
     const tick = async () => {
+      if (busy || document.hidden || (found && !this.keepScanning())) return;
+      busy = true;
       try {
-        if (allowed === null) allowed = await ensureWifiPermission(plugin);
-        if (!allowed) return this.onFallback();
+        if (!estimator) {
+          const { json } = (await plugin.radioMap?.()) ?? {};
+          if (!json) return fail(); // this APK was built without a radio map
+          estimator = new LocalGpEstimator();
+          estimator.loadRadioMap(JSON.parse(json) as GpRadioMap);
+          if (!(await ensureWifiPermission(plugin))) return fail();
+        }
         const { results } = await plugin.scan();
-        const rssi = cleanReadings(results);
-        if (rssi.length === 0) return; // empty scan (throttled); wait for the next one
-        const res = await api.position({ method: 'wifi', rssi, qrPayload: null, manual: null });
-        if (res.fallbackRequired) return this.onFallback();
-        onFix({ position: res.position, accuracyM: res.errorEstimateM, method: 'wifi' });
+        const readings = cleanReadings(results);
+        if (stopped() || readings.length === 0) return; // throttled: wait for the next one
+        const here = estimator.estimate(readings);
+        if (!here || here.fallbackRequired) {
+          if (++misses >= MAX_MISSES) fail();
+          return;
+        }
+        misses = 0;
+        found = true;
+        onFix({
+          position: { buildingCode: 'D', floor: here.floor, x: here.x, y: here.y },
+          accuracyM: here.errorM,
+          method: 'wifi',
+        });
       } catch {
-        this.onFallback();
+        fail();
+      } finally {
+        busy = false;
       }
     };
-    void tick();
     this.timer = setInterval(() => void tick(), this.intervalMs);
+    void tick();
   }
   stop() {
+    this.run += 1;
     if (this.timer) clearInterval(this.timer);
     this.timer = null;
   }
