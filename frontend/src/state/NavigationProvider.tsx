@@ -104,15 +104,17 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
   onFixRef.current = onFix;
   const [positioning] = useState(() => {
     const manual = new ManualProvider();
+    const canUseWifi = () => consent.current === 'granted' && WifiProvider.available();
     return new PositionManager(
       [
         asProvider(
           'wifi',
           (onError) => new WifiProvider(onError),
-          () => consent.current === 'granted' && WifiProvider.available(),
+          canUseWifi,
         ),
         // never scanned itself: scanQr() below hands the fix over, so it arrives once
-        asProvider('qr', () => new QrAnchorProvider()),
+        // it is only the stand-in for a failed WiFi: without WiFi (website) we start on manual
+        asProvider('qr', () => new QrAnchorProvider(), canUseWifi),
         asProvider('manual', () => manual),
       ],
       (fix) => onFixRef.current(fix),
