@@ -3,8 +3,8 @@
     service = NlpService(index)
     outcome = service.answer(text, origin=..., accessible=...)
 
-Order (LLD 3.3.1): fast path (an exact room code, no rules) -> local model (C-07, only if
-OLLAMA_URL is set) -> rule parser -> resolver -> validation -> composer. S-11 builds the CampusIndex from the database and puts /query around this.
+Order: fast path (an exact room code, no rules) -> rule parser -> local model (C-07, only if
+OLLAMA_URL is set and the rules found nothing) -> resolver -> validation -> composer. S-11 builds the CampusIndex from the database and puts /query around this.
 """
 
 from dataclasses import dataclass
@@ -48,18 +48,32 @@ class NlpService:
         now: datetime | None = None,
     ) -> Outcome:
         text = self.index.keep_codes_whole(text)
-        parsed = (
-            self._fast.parse_sync(text)
-            or (self._llm.parse_sync(text) if self._llm else None)
-            or self._rules.parse_sync(text)
-        )
+        parsed = self._fast.parse_sync(text) or self._rules.parse_sync(text)
         if parsed.intent is Intent.UNKNOWN:
             parsed = self._rescue(parsed)
+        if self._llm and parsed.parsed_by == "rules":
+            parsed = self._ask_model(parsed, origin, accessible)
         result = self._validation.validate(
             parsed, self._resolver.resolve(parsed, origin, accessible)
         )
         response = self._composer.response(result, parsed.parsed_by, now or datetime.now(TURKEY))
         return Outcome(parsed, result, response)
+
+    def _ask_model(
+        self, rules: ParsedQuery, origin: Origin | None, accessible: bool
+    ) -> ParsedQuery:
+        """The model is asked only when the rules found nothing, and believed only when its
+        suggestion leads to something in the database. Measured with qwen2.5:3b on the 200
+        evaluation questions: asking it first lowered intent accuracy from 97% to 85%.
+        """
+        if rules.intent is Intent.GENERAL_INFO or self._found(rules, origin, accessible):
+            return rules
+        assert self._llm is not None
+        model = self._llm.parse_sync(rules.text)
+        return model if model and self._found(model, origin, accessible) else rules
+
+    def _found(self, parsed: ParsedQuery, origin: Origin | None, accessible: bool) -> bool:
+        return self._resolver.resolve(parsed, origin, accessible).kind != "none"
 
     def _rescue(self, parsed: ParsedQuery) -> ParsedQuery:
         """A bare or half-named place ("pool", "libary", "dekanlık saat kaçta kapanır").
