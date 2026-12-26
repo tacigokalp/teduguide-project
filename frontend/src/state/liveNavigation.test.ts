@@ -50,4 +50,22 @@ describe('track', () => {
     r = track(r.tracker, fix(5, 9), route, 0);
     expect(r.events).toEqual(['OFF_ROUTE']);
   });
+
+  it('never reroutes because of steps alone (compass drift)', () => {
+    let r = track(initialTracker, fix(5, 0), route, 0);
+    for (let i = 0; i < 6; i++) {
+      r = track(r.tracker, { ...fix(5, 9), fromSteps: true }, route, 0);
+      expect(r.events).toEqual([]);
+    }
+  });
+
+  it('reroutes when a scanned sticker is off the route and the next step agrees', () => {
+    const qr = { ...fix(5, 9), method: 'qr' as const };
+    let r = track(initialTracker, fix(5, 0), route, 0);
+    r = track(r.tracker, { ...fix(5, 0), fromSteps: true }, route, 0);
+    r = track(r.tracker, qr, route, 0);
+    expect(r.events).toEqual([]);
+    r = track(r.tracker, { ...qr, fromSteps: true }, route, 0);
+    expect(r.events).toEqual(['OFF_ROUTE']);
+  });
 });

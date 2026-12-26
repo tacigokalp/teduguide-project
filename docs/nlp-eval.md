@@ -13,8 +13,24 @@ Set: `data/eval/nlp_queries.csv` (200 questions) on `data/eval/eval_campus.json`
 - Two mistakes are left on purpose, not hidden: the dean's office asked by a Turkish
   word form ("dekanlık" vs "dekanlığı": suffix change) and a menu question
   ("yemekhanede bugün ne var") that needs information we do not have.
-- The scores are for fast path + rules only. The local model (C-07, optional) is not measured here;
-  the same set must be run on it for a comparison.
+- The scores under Result are for fast path + rules only; the local model (C-07, optional)
+  is compared in its own section below.
+
+## With the local model (C-07)
+
+Measured on 2026-12-26 on the same 200 questions: `qwen2.5:3b` in Ollama on an RTX 3060 laptop.
+These numbers are written by hand; `tools/eval_nlp.py` does not run the model.
+
+| Chain | Intent accuracy | `verified` correct | Hallucination rate |
+|---|---|---|---|
+| Rules only | 97.0% | 98.5% | 0.0% |
+| Model asked first (first version, not kept) | 85.0% | - | 0.0% |
+| Rules first, model only when they find nothing (in use) | 97.5% | 98.0% | 0.0% |
+
+- The model was asked for 48 of the 200 questions; one answer took about 0.3 s (p95 of the whole
+  chain 0.3 s) once the model is loaded. The first load takes about 80 s, so warm it before a demo.
+- It adds one correct intent and loses a little on entities (F1 98.3% instead of 98.6%):
+  a small gain.
 
 ## Result
 
