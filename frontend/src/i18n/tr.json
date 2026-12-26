@@ -20,7 +20,7 @@
     "noPosition": "Konum henüz belirlenmedi",
     "stepFreeOn": "basamaksız mod açık",
     "quickSub": {
-      "map": "D Blok · 7 kat",
+      "map": "Kampüs ve D Blok · 7 kat",
       "on": "Açık",
       "off": "Kapalı",
       "settings": "Ses, dil, gizlilik"
@@ -111,11 +111,20 @@
     "filters": {
       "all": "Tümü",
       "rooms": "Derslikler",
+      "labs": "Laboratuvarlar",
       "offices": "Ofisler",
       "people": "Kişiler",
       "facilities": "Olanaklar"
     },
-    "suggestions": "Öneriler"
+    "suggestions": "Öneriler",
+    "clearRecent": "Temizle",
+    "popularTitle": "Popüler yerler",
+    "popular": {
+      "d232": "Derslik D232",
+      "d032": "Amfi D032",
+      "capin": "Prof. Çapın",
+      "cafe": "Kafeterya"
+    }
   },
   "voice": {
     "notHeard": "Üzgünüm, bir şey duyamadım.",
@@ -137,7 +146,10 @@
     "navigateToOffice": "Ofise yol tarifi",
     "roomUnknown": "Bu ofis henüz haritalarımızda yok.",
     "profile": "Personel profili",
-    "office": "Ofis"
+    "office": "Ofis",
+    "officeHours": "Görüşme saatleri",
+    "email": "E-posta",
+    "specialization": "Uzmanlık alanı"
   },
   "map": {
     "title": "{{block}} Blok haritası",
@@ -164,7 +176,26 @@
     },
     "startLabel": "{{code}} → BAŞLANGIÇ",
     "recentre": "Ortala",
-    "compass": "Baktığım yönü göster"
+    "compass": "Baktığım yönü göster",
+    "campusTitle": "TEDÜ Kampüsü",
+    "campusTab": "Kampüs",
+    "scopeLabel": "Harita kapsamı",
+    "campusAria": "TED Üniversitesi kampüs bina haritası",
+    "northStreet": "KURTULUŞ CADDESİ (KUZEY)",
+    "southStreet": "ZİYA GÖKALP CADDESİ (GÜNEY)",
+    "aksuEntrance": "Aksu Girişi",
+    "incesuEntrance": "İncesu Girişi",
+    "liveShort": "Canlı",
+    "campusTapHint": "Canlı iç harita için D Blok'a, bilgi için diğer binalara dokunun.",
+    "indoorSoon": "Bu bina için iç kat planları yakında eklenecek.",
+    "openDBlock": "D Blok iç haritasını aç",
+    "allBuildings": "Tüm binalar (A–K · Rektörlük)",
+    "indoorLive": "İç harita",
+    "directoryOnly": "Rehber",
+    "expandList": "Genişlet",
+    "zoomIn": "Yakınlaştır",
+    "zoomOut": "Uzaklaştır",
+    "resetView": "Görünümü sıfırla"
   },
   "position": {
     "title": "Neredesiniz?",
@@ -202,6 +233,7 @@
     "next": "Sonraki adım",
     "voiceOn": "Ses açık",
     "voiceOff": "Ses kapalı",
+    "access": "Basamaksız",
     "end": "Bitir",
     "simulate": "Demo: yürüyüşü canlandır",
     "steps": "Tüm adımlar",
@@ -271,7 +303,14 @@
     "consentManual": "Yalnızca elle konum.",
     "changeConsent": "Gizlilik seçimini değiştir",
     "map3dHint": "Cihaz destekliyorsa katları 3D göster. Döndürmek için sürükleyin, yakınlaştırmak için iki parmak kullanın.",
-    "mapView": "Harita görünümü"
+    "mapView": "Harita görünümü",
+    "mapTheme": "Harita teması",
+    "themes": {
+      "blueprint": "Mavi plan",
+      "light": "Açık",
+      "neon": "Neon",
+      "slate": "Koyu gri"
+    }
   },
   "admin": {
     "title": "Yönetim",

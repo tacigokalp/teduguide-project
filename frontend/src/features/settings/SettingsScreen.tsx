@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { Card, Screen } from '../../components/ui';
 import { speechOutputSupported } from '../../services/speech';
-import { MAP_VIEWS, useSettings, type Settings } from '../../state/settings';
+import { MAP_THEMES, MAP_VIEWS, useSettings, type Settings } from '../../state/settings';
 
 function Toggle({ id, label, hint, checked, onChange, disabled }: { id: string; label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void; disabled?: boolean }) {
   return (
@@ -68,6 +68,30 @@ export function SettingsScreen() {
             ))}
           </div>
           <p className="mt-2 text-sm text-text2">{t('settings.map3dHint')}</p>
+        </fieldset>
+      </Card>
+      <Card>
+        <fieldset>
+          <legend className="mb-2 font-semibold">{t('settings.mapTheme')}</legend>
+          <div className="grid grid-cols-2 gap-2">
+            {MAP_THEMES.map((theme) => (
+              <label
+                key={theme}
+                className={`flex min-h-touch cursor-pointer items-center justify-center gap-2 rounded-xl border px-2 ${
+                  settings.mapTheme === theme ? 'border-red/60 bg-red/10' : 'border-line bg-cardHi'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="map-theme"
+                  checked={settings.mapTheme === theme}
+                  onChange={() => update({ mapTheme: theme })}
+                  className="accent-[#dc2626]"
+                />
+                <span className="text-[13px] font-semibold">{t(`settings.themes.${theme}`)}</span>
+              </label>
+            ))}
+          </div>
         </fieldset>
       </Card>
       <Card>

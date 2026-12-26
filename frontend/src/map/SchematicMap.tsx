@@ -293,6 +293,40 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
         </button>
       )}
 
+      <div
+        onPointerDown={(e) => e.stopPropagation()}
+        onPointerUp={(e) => e.stopPropagation()}
+        className="absolute bottom-2.5 right-2.5 z-10 flex items-center gap-1 rounded-[10px] border border-line bg-bg/90 p-0.5 backdrop-blur"
+      >
+        <button
+          type="button"
+          aria-label={t('map.zoomIn')}
+          onClick={() => setView((v) => ({ ...v, span: Math.max(10, v.span * 0.78) }))}
+          className="flex h-8 w-8 items-center justify-center rounded-lg font-mono text-[15px] font-bold text-text hover:bg-cardHi focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
+        >
+          +
+        </button>
+        <button
+          type="button"
+          aria-label={t('map.zoomOut')}
+          onClick={() => setView((v) => ({ ...v, span: Math.min(140, v.span * 1.28) }))}
+          className="flex h-8 w-8 items-center justify-center rounded-lg font-mono text-[15px] font-bold text-text hover:bg-cardHi focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          aria-label={t('map.resetView')}
+          onClick={() => {
+            setFollowing(true);
+            setView(initial);
+          }}
+          className="flex h-8 w-8 items-center justify-center rounded-lg text-text hover:bg-cardHi focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue"
+        >
+          <Icon name="target" size={14} />
+        </button>
+      </div>
+
       {onRoomSelect &&
         roomList.map((r) => {
           const b = roomBox(r);

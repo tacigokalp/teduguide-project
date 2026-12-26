@@ -72,6 +72,9 @@ async function rawRequest<T>(method: string, path: string, body?: unknown, auth 
       const err = (json as ApiErrorBody | null)?.error;
       throw new ApiError(res.status, err?.code ?? `HTTP_${res.status}`, err?.message ?? res.statusText, err?.details);
     }
+    if (json === null) {
+      throw new ApiError(res.status, 'INVALID_RESPONSE', 'Unexpected response from the server.');
+    }
     return json as T;
   } catch (e) {
     if (e instanceof ApiError) throw e;

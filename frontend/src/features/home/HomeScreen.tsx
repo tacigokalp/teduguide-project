@@ -8,7 +8,7 @@ import { SuggestInput } from '../../components/SuggestInput';
 import { VoiceButton } from '../../components/VoiceButton';
 import { NEARBY, nearestOfType } from '../../lib/places';
 import { PIN } from '../../map/pins';
-import { recentSearches } from '../../lib/recent';
+import { clearRecent, recentSearches } from '../../lib/recent';
 import { useNavigation } from '../../state/NavigationProvider';
 import { useSettings } from '../../state/settings';
 
@@ -22,7 +22,7 @@ export function HomeScreen() {
   const nav = useNavigation();
   const { settings } = useSettings();
   const [q, setQ] = useState('');
-  const recents = recentSearches();
+  const [recents, setRecents] = useState<string[]>(() => recentSearches());
 
   function search(text: string) {
     const v = text.trim();
@@ -56,7 +56,7 @@ export function HomeScreen() {
 
   return (
     <div className="mx-auto min-h-screen max-w-md bg-bg text-text">
-      <main className="flex flex-col bg-bg px-[22px] pb-28 pt-4 text-text">
+      <main className="flex flex-col bg-bg px-[22px] pb-28 pt-[max(env(safe-area-inset-top),16px)] text-text">
         <header className="mb-5 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span aria-hidden="true" className="flex h-[42px] w-[42px] items-center justify-center rounded-xl bg-redStrong text-sm font-extrabold tracking-tight text-white shadow-[0_6px_20px_rgba(239,68,68,0.4)]">
@@ -75,7 +75,7 @@ export function HomeScreen() {
 
         <h1 className="mb-5 text-[28px] font-bold leading-[1.15] tracking-tight">{t('home.title')}</h1>
 
-        <form role="search" onSubmit={onSubmit} className="flex items-center gap-2.5 rounded-2xl border border-line bg-card py-2 pl-3.5 pr-2 focus-within:border-lineHi">
+        <form role="search" onSubmit={onSubmit} className="relative flex items-center gap-2.5 rounded-2xl border border-line bg-card py-2 pl-3.5 pr-2 focus-within:border-lineHi">
           <Icon name="search" size={17} className="text-text3" />
           <label htmlFor="home-search" className="sr-only">
             {t('home.searchLabel')}
@@ -131,30 +131,48 @@ export function HomeScreen() {
 
         <nav aria-label={t('home.quickNav')} className="mb-6">
           <ul className="grid grid-cols-2 gap-2.5">
-            {quick.map((a) => (
-              <li key={a.key}>
-                <Link
-                  to={a.to}
-                  aria-label={t(`home.quick.${a.key}`)}
-                  className={`flex h-[94px] flex-col justify-between rounded-[15px] border border-line bg-card px-3.5 py-3 hover:bg-cardHi ${focus}`}
-                >
-                  <IconTile icon={a.icon} size="sm" />
-                  <span>
-                    <span className="block text-[13px] font-semibold">{t(`home.quick.${a.key}`)}</span>
-                    <span className="block truncate text-[11px] text-text3">{a.sub}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {quick.map((a) => {
+              const activeAcc = a.key === 'accessible' && settings.stepFree;
+              return (
+                <li key={a.key}>
+                  <Link
+                    to={a.to}
+                    aria-label={t(`home.quick.${a.key}`)}
+                    className={`flex h-[94px] flex-col justify-between rounded-[15px] border px-3.5 py-3 hover:bg-cardHi ${focus} ${
+                      activeAcc ? 'border-green/50 bg-green/10' : 'border-line bg-card'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <IconTile icon={a.icon} tone={activeAcc ? 'green' : 'muted'} size="sm" />
+                      {activeAcc && <span className="rounded-md bg-green/20 px-1.5 py-0.5 font-mono text-[10px] font-bold text-green">{a.sub}</span>}
+                    </div>
+                    <span>
+                      <span className="block text-[13px] font-semibold">{t(`home.quick.${a.key}`)}</span>
+                      <span className="block truncate text-[11px] text-text2">{a.sub}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         {recents.length > 0 && (
           <section aria-labelledby="recent-h">
-            <div className="mb-2.5">
+            <div className="mb-2.5 flex items-center justify-between">
               <SectionLabel>
                 <span id="recent-h">{t('home.recent')}</span>
               </SectionLabel>
+              <button
+                type="button"
+                onClick={() => {
+                  clearRecent();
+                  setRecents([]);
+                }}
+                className={`rounded px-1.5 py-0.5 text-[11.5px] font-semibold text-red hover:underline ${focus}`}
+              >
+                {t('search.clearRecent')}
+              </button>
             </div>
             <ul className="flex flex-col gap-2">
               {recents.map((r) => (

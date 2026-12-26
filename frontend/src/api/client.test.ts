@@ -10,6 +10,11 @@ describe('API client', () => {
     expect(err).toMatchObject({ status: 404, code: 'LOCATION_NOT_FOUND' });
   });
 
+  it('throws INVALID_RESPONSE instead of silently returning null on non-JSON 200', async () => {
+    server.use(http.get(`${API_BASE}/health`, () => new HttpResponse('<html>fallback</html>', { status: 200 })));
+    await expect(api.health()).rejects.toMatchObject({ status: 200, code: 'INVALID_RESPONSE' });
+  });
+
   it('retries a GET once after a network error', async () => {
     let calls = 0;
     server.use(
