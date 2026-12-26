@@ -1,55 +1,92 @@
-# Putting the backend on the internet (A-14)
+# Putting the app on the internet (A-14)
 
-The database runs on **Supabase** (PostgreSQL with PostGIS), the backend on **Render** (from `backend/Dockerfile`).
-Both have free plans. Status: draft, written 26.12.2026 before the first real deploy; fix it when a step is different in reality.
+| Part | Where | Address |
+|---|---|---|
+| Database (PostgreSQL + PostGIS) | Supabase, region eu-central-1 (Frankfurt) | private |
+| Backend (FastAPI, `backend/Dockerfile`) | Render, region Frankfurt | https://teduguide-project.onrender.com |
+| Frontend (React, `frontend/`) | Vercel | https://teduguide-app.vercel.app |
+| Keep-alive and uptime record | UptimeRobot, every 5 minutes | `/api/v1/health` |
+
+All four are free plans. First deployed on 26.12.2026 by following the steps below.
+Passwords, the database address and `JWT_SECRET` live only in the dashboards and a password manager, never in Git.
 
 ## 1. Database on Supabase
 
-1. New project. Region: the one closest to Turkey (e.g. Frankfurt). Write the database password down (password manager, never in Git).
-2. *Connect* → choose the **Session pooler** connection string. Not "Direct connection" (IPv6 only, Render cannot reach it), not "Transaction pooler" (port 6543; it breaks the prepared statements that asyncpg uses).
-3. Change the start of the string from `postgresql://` to `postgresql+asyncpg://`. That is our `DATABASE_URL`.
+1. New project. Region: Frankfurt (eu-central-1). Save the database password in a password manager.
+2. *Connect* → *Direct* → Connection Method **Session pooler**, Type **URI**. Not "Direct connection" (IPv6 only, Render cannot reach it), not "Transaction pooler" (port 6543; it breaks the prepared statements that asyncpg uses).
+3. In the string, put the password in place of `[YOUR-DATABASE-PASSWORD]` (without the brackets) and change the start from `postgresql://` to `postgresql+asyncpg://`. That is our `DATABASE_URL`. If the password has characters like `@ # / ? %`, choose a new one with only letters and digits.
 
-The tables are made by the backend itself when it starts (`alembic upgrade head`), including the PostGIS and pg_trgm extensions.
+The tables (and the PostGIS and pg_trgm extensions) are made by the backend itself when it starts (`alembic upgrade head`).
 
 ## 2. Backend on Render
 
-1. *New* → *Web Service* → the GitHub repo `teduguide-project`, branch `main`.
-2. Language **Docker**. Dockerfile path `backend/Dockerfile`, build context `.` (the repo root, because the image needs `data/seed`).
-3. Plan **Free**. Health check path `/api/v1/health`.
-4. Environment variables (never in Git):
+1. *New* → *Web Service* → repo `teduguide-project`, branch `main`.
+2. Language **Docker**. Region **Frankfurt** (next to the database). Root Directory **empty** (the image needs `data/seed`). Dockerfile Path `./backend/Dockerfile`.
+3. Instance type **Free**. Health Check Path `/api/v1/health`.
+4. Environment variables:
 
 | Name | Value |
 |---|---|
 | `DATABASE_URL` | the Supabase string from step 1 |
-| `CORS_ORIGINS` | the address of the frontend, e.g. `https://<frontend>.vercel.app` (comma separated if more) |
-| `JWT_SECRET` | a long random text, e.g. from `python -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `JWT_SECRET` | a long random text: `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` |
+| `CORS_ORIGINS` | `https://teduguide-app.vercel.app,http://localhost:5173` (no `/` at the end) |
 
-Render builds the image and starts it. The log should end with `Uvicorn running on http://0.0.0.0:...`.
+The log should end with `Uvicorn running on http://0.0.0.0:10000`. `GET / 404` lines in the log are normal: there is no page at `/`.
+Every push to `main` builds and deploys again by itself.
 
-## 3. Put the D block in the database (once, and again when the map changes)
+## 3. Put the D block in the database
 
-From your laptop, in `backend/` with the venv on:
-
-```
-DATABASE_URL='<the Supabase string>' python ../tools/build_seed.py
-```
-
-Then restart the service on Render (*Manual Deploy* → *Restart*), because the server keeps the walking map in memory.
-
-## 4. Check
+Once, and again whenever the map data changes. From your laptop, in `backend/` with the venv on:
 
 ```
-curl https://<service>.onrender.com/api/v1/health
-curl "https://<service>.onrender.com/api/v1/locations/search?q=D232"
+read -r DATABASE_URL        # paste the Supabase string, then press Enter
+export DATABASE_URL
+python ../tools/build_seed.py
+clear                       # the string with the password was on the screen
 ```
+
+`read` waits for you to paste: press Enter only after pasting. The output lists the row counts (26.12.2026: 7 floors, 356 nav_nodes, 367 nav_edges, 125 locations, 7 people). It takes about a minute over the internet.
+If the map data changed later, restart the service on Render afterwards (*Manual Deploy* → *Restart service*), because the server keeps the walking map in memory.
+
+## 4. Frontend on Vercel
+
+1. *Add New* → *Project* → import `teduguide-project`. This is a new project; the course website (`tedu-guide`) is a different one.
+2. Vercel offers a "multi-service project" because the repo has several apps. Do not use it: choose Root Directory **`frontend`**; the preset becomes **Vite**.
+3. Environment variables:
+
+| Name | Value | Why |
+|---|---|---|
+| `VITE_API_URL` | `https://teduguide-project.onrender.com/api/v1` | where the backend is |
+| `VITE_USE_MOCK` | `1` | hybrid mode: what the backend does not have yet comes from the test data |
+| `VITE_LIVE_ENDPOINTS` | `health,search,query,route` | these go to the real backend; add a name when the backend gets that endpoint |
+
+`frontend/vercel.json` sends every path to `index.html`, so reloading `/search` or `/map` does not give a 404.
+`VITE_*` values are built into the site: after changing one, redeploy (*Deployments* → *Redeploy*).
+
+## 5. Keep it awake: UptimeRobot
+
+Render's free service sleeps after about 15 minutes without outside requests; the first request then takes 30-60 s. Render's own health checks do not count.
+UptimeRobot → *New monitor* → type **HTTP(s)**, URL `https://teduguide-project.onrender.com/api/v1/health`, interval **5 minutes**. It also e-mails when the server is down, and its uptime page is our evidence for NFR-03 (test MON-AVL-001).
+
+## 6. Check (test E2E-DEP-001)
+
+```
+curl https://teduguide-project.onrender.com/api/v1/health
+curl "https://teduguide-project.onrender.com/api/v1/locations/search?q=D232"
+```
+
+Then open the site, search "D232" and watch Render → *Logs* → *Live tail*: a line `"POST /api/v1/query HTTP/1.1" 200 OK` must appear (the typed text is never in the log, A-19).
+Note: the Diagnostics screen of the app shows the test data in hybrid mode, because its requests do not carry the live header. Use the log instead.
+
+Result on 26.12.2026: passed. Search and `/query` answer in about 0.25-1 s from outside (a few ms on a laptop), D032 → D232 gives 111.7 m.
 
 ## Known limits of the free plans
 
-- Render: the service sleeps after about 15 minutes without requests; the first request then takes 30-60 s. Before a demo, open `/health` a minute early (risk R-E).
-- Supabase: a free project is paused after about a week without activity. Open it in the dashboard before the demo.
-- Both companies change their free plans from time to time; check the numbers above on their sites.
+- Render: about 750 free hours a month, enough for one service that never sleeps (UptimeRobot keeps it awake). 0.1 CPU and 512 MB; the backend uses about 70 MB.
+- Supabase: a free project is paused after about a week without activity; the 5-minute checks reach the database only through real searches, so open the dashboard before the demo.
+- The companies change their free plans from time to time; check the numbers on their sites.
 
-## Try the image on your laptop
+## Try the backend image on your laptop
 
 ```
 docker compose up -d db
@@ -58,5 +95,3 @@ docker run --rm -p 8000:8000 \
   -e DATABASE_URL=postgresql+asyncpg://tedu:tedu@host.docker.internal:5432/tedu \
   teduguide-backend
 ```
-
-Tested 26.12.2026 on an empty database: tables created on start, seed loaded, `/health`, search and `/query` answer; about 70 MB of memory.
