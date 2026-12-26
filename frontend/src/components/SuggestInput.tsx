@@ -52,7 +52,7 @@ export function SuggestInput({
   };
 
   return (
-    <div className="relative min-w-0 flex-1">
+    <div className="min-w-0 flex-1">
       <input
         id={id}
         type="search"
@@ -77,7 +77,7 @@ export function SuggestInput({
           id={listId}
           role="listbox"
           aria-label={t('search.suggestions')}
-          className="absolute left-[-14px] right-[-60px] top-[calc(100%+10px)] z-[1100] overflow-hidden rounded-[14px] border border-lineHi bg-card shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+          className="absolute inset-x-0 top-[calc(100%+8px)] z-[1100] overflow-hidden rounded-[14px] border border-lineHi bg-card shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
         >
           {items.map((s, i) => (
             <li

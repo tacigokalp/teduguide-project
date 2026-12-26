@@ -5,6 +5,7 @@ import { api } from '../../api/client';
 import type { Location } from '../../api/types';
 import { Icon } from '../../components/Icon';
 import { Button, ErrorBox, IconTile, InfoRow, Screen, Spinner, TypeBadge, typeIcon, typeTone, useFloorName } from '../../components/ui';
+import { facultyExtra } from '../../data/facultyExtras';
 import { useAsync } from '../../lib/useAsync';
 import { useNavigation } from '../../state/NavigationProvider';
 
@@ -103,6 +104,7 @@ export function PersonScreen() {
   const floorName = useFloorName();
   const { data: p, error, loading, reload } = useAsync(() => api.person(Number(id)), [id]);
   const { data: loc } = useAsync(() => (p?.locationId ? api.location(p.locationId) : Promise.resolve(null)), [p?.locationId]);
+  const extra = p ? facultyExtra(p) : null;
 
   return (
     <Screen title={t('person.title')} eyebrow={t('person.profile')}>
@@ -130,6 +132,23 @@ export function PersonScreen() {
                 </span>
               )}
             </InfoRow>
+            {extra?.officeHours && (
+              <InfoRow icon="clock" label={t('person.officeHours')} tone="green">
+                <span className="text-green">{extra.officeHours}</span>
+              </InfoRow>
+            )}
+            {extra?.email && (
+              <InfoRow icon="mail" label={t('person.email')} tone="blue">
+                <a href={`mailto:${extra.email}`} className="text-[#93c5fd] underline underline-offset-2">
+                  {extra.email}
+                </a>
+              </InfoRow>
+            )}
+            {extra?.specialization && (
+              <InfoRow icon="star" label={t('person.specialization')} tone="orange">
+                <span className="text-text">{extra.specialization}</span>
+              </InfoRow>
+            )}
           </div>
 
           {loc ? (
