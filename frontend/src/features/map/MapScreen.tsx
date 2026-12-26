@@ -13,10 +13,19 @@ import { FloorMap } from '../../map/FloorMap';
 import { PIN } from '../../map/pins';
 import { useNavigation } from '../../state/NavigationProvider';
 
+const HIDDEN = new Set(['technical', 'storage', 'reserved']);
+
 const OCCUPANT_BY_LOC = new Map<number, string>();
 for (const p of campus.people) {
   if (p.locationId !== null && !OCCUPANT_BY_LOC.has(p.locationId)) {
     OCCUPANT_BY_LOC.set(p.locationId, `${p.title ?? ''} ${p.name}`.trim());
+  }
+}
+
+const ROOM_COUNT_BY_FLOOR = new Map<number, number>();
+for (const l of campus.locations) {
+  if (!HIDDEN.has(l.type)) {
+    ROOM_COUNT_BY_FLOOR.set(l.floor, (ROOM_COUNT_BY_FLOOR.get(l.floor) ?? 0) + 1);
   }
 }
 
@@ -97,6 +106,33 @@ export function MapScreen() {
                   className="h-[58vh] min-h-[300px]"
                 />
               )}
+              <div
+                role="group"
+                aria-label={t('map.floorStrip')}
+                className="-mx-[18px] flex gap-1.5 overflow-x-auto px-[18px] pb-0.5 [scrollbar-width:none]"
+              >
+                {[...floors.data]
+                  .sort((a, b) => a.floor - b.floor)
+                  .map((f) => {
+                    const active = f.floor === floor;
+                    const tag = f.floor < 0 ? `B${-f.floor}` : f.floor === 0 ? 'GF' : `F${f.floor}`;
+                    const cnt = ROOM_COUNT_BY_FLOOR.get(f.floor) ?? 0;
+                    return (
+                      <button
+                        key={f.floor}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setFloor(f.floor)}
+                        className={`flex min-h-[44px] min-w-[46px] shrink-0 flex-col items-center justify-center rounded-[10px] border px-2.5 py-1 font-mono transition-colors ${focusRing} ${
+                          active ? 'border-redStrong bg-redStrong text-white' : 'border-line bg-card text-text2 hover:bg-cardHi hover:text-text'
+                        }`}
+                      >
+                        <span className="text-[12px] font-bold leading-tight">{tag}</span>
+                        <span className="text-[10px] leading-tight opacity-80">{cnt}</span>
+                      </button>
+                    );
+                  })}
+              </div>
               <p className="flex items-center gap-2 text-[12px] text-text2">
                 <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full border border-blue bg-blue/25" />
                 {t('map.tapHint')}
@@ -109,8 +145,6 @@ export function MapScreen() {
     </Screen>
   );
 }
-
-const HIDDEN = new Set(['technical', 'storage', 'reserved']);
 
 /** "On this floor" panel: coloured icons, names, occupant preview, distance, and 1-tap navigate. */
 function FloorRoomList({

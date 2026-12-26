@@ -22,10 +22,11 @@ interface FloorShapes {
 }
 
 const C = {
-  roomFill: 'rgba(255,255,255,0.025)',
-  roomLine: 'rgba(255,255,255,0.07)',
-  corridor: 'rgba(255,255,255,0.03)',
-  outline: 'rgba(255,255,255,0.08)',
+  roomFill: 'rgba(255,255,255,0.045)',
+  roomLine: 'rgba(255,255,255,0.12)',
+  roomCode: '#e2e8f0',
+  corridor: 'rgba(255,255,255,0.045)',
+  outline: 'rgba(255,255,255,0.1)',
   text3: '#8e97ac',
   green: '#22c55e',
   orange: '#f59e0b',
@@ -97,6 +98,11 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
     return out;
   }, [floor.floor]);
 
+  const shafts = useMemo(
+    () => navD.nodes.filter((n) => n.floor === floor.floor && (n.kind === 'elevator' || n.kind === 'stairs')),
+    [floor.floor],
+  );
+
   // what to show first: the route on this floor + destination + you, with some room around it
   const initial = useMemo(() => {
     const pts: [number, number][] = [];
@@ -104,7 +110,7 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
     if (destBox) pts.push([destBox[0], destBox[1]], [destBox[2], destBox[3]]);
     if (youHere) pts.push([youHere.x, youHere.y]);
     const [[yMin, xMin], [yMax, xMax]] = floor.bounds;
-    if (!pts.length) return { cx: (xMin + xMax) / 2, cy: (yMin + yMax) / 2, span: Math.min(xMax - xMin, 60) };
+    if (!pts.length) return { cx: (xMin + xMax) / 2, cy: (yMin + yMax) / 2, span: Math.min(xMax - xMin, 42) };
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     const spanX = Math.max(...xs) - Math.min(...xs);
@@ -196,7 +202,7 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
         {outline && (
           <rect x={X(outline[0])} y={Y(outline[3])} width={(outline[2] - outline[0]) * k} height={(outline[3] - outline[1]) * k} rx={3} fill="none" stroke={C.outline} strokeWidth={1} strokeDasharray="4 4" />
         )}
-        <g opacity={0.035}>
+        <g opacity={0.05}>
           {corridors.map(([x1, y1, x2, y2], i) => (
             <line key={i} x1={X(x1)} y1={Y(y1)} x2={X(x2)} y2={Y(y2)} stroke="#fff" strokeWidth={Math.max(2.6 * k, 6)} strokeLinecap="round" />
           ))}
@@ -210,14 +216,14 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
           const name = t(`types.${r.type}`, { defaultValue: r.type });
           return (
             <g key={r.locationId}>
-              <rect x={X(b[0])} y={Y(b[3])} width={w} height={h} fill={C.roomFill} stroke={C.roomLine} strokeWidth={0.8} />
-              {w > 30 && h > 16 && (
-                <text x={X(b[0]) + w / 2} y={Y(b[3]) + h / 2 + (w > 46 && h > 34 ? -3 : 3.5)} textAnchor="middle" fill={C.text3} fontFamily="JetBrains Mono, monospace" fontSize={Math.min(13, Math.max(8.5, w / 6))} fontWeight={600}>
+              <rect x={X(b[0])} y={Y(b[3])} width={w} height={h} rx={3} fill={C.roomFill} stroke={C.roomLine} strokeWidth={0.9} />
+              {w > 22 && h > 13 && (
+                <text x={X(b[0]) + w / 2} y={Y(b[3]) + h / 2 + (w > 34 && h > 26 ? -3 : 3.5)} textAnchor="middle" fill={C.roomCode} fontFamily="JetBrains Mono, monospace" fontSize={Math.min(13, Math.max(8.5, w / 5.5))} fontWeight={700}>
                   {r.code}
                 </text>
               )}
-              {w > 46 && h > 34 && (
-                <text x={X(b[0]) + w / 2} y={Y(b[3]) + h / 2 + 12} textAnchor="middle" fill={C.text3} opacity={0.8} fontFamily="Inter, sans-serif" fontSize={Math.min(11, Math.max(8, w / 8))}>
+              {w > 34 && h > 26 && (
+                <text x={X(b[0]) + w / 2} y={Y(b[3]) + h / 2 + 11} textAnchor="middle" fill={C.text3} opacity={0.9} fontFamily="Inter, sans-serif" fontSize={Math.min(10.5, Math.max(7.5, w / 7.5))}>
                   {name}
                 </text>
               )}
@@ -226,7 +232,7 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
         })}
         {destBox && destHere && (
           <g>
-            <rect x={X(destBox[0])} y={Y(destBox[3])} width={(destBox[2] - destBox[0]) * k} height={(destBox[3] - destBox[1]) * k} fill="rgba(245,158,11,0.2)" stroke={C.orange} strokeWidth={1.5} />
+            <rect x={X(destBox[0])} y={Y(destBox[3])} width={(destBox[2] - destBox[0]) * k} height={(destBox[3] - destBox[1]) * k} rx={4} fill="rgba(245,158,11,0.22)" stroke={C.orange} strokeWidth={1.6} />
             <text x={X((destBox[0] + destBox[2]) / 2)} y={Y(destBox[3]) + Math.min(18, ((destBox[3] - destBox[1]) * k) / 2)} textAnchor="middle" fill={C.orange} fontFamily="JetBrains Mono, monospace" fontSize={13} fontWeight={700}>
               {destHere.code}
             </text>
@@ -235,6 +241,23 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
             </text>
           </g>
         )}
+        {shafts.map((n) => (
+          <g key={n.id} aria-label={n.kind === 'elevator' ? t('navigate.tl.lift') : t('navigate.tl.stairs')} role="img">
+            <rect
+              x={X(n.x) - 11}
+              y={Y(n.y) - 10}
+              width={22}
+              height={20}
+              rx={4}
+              fill={n.kind === 'elevator' ? '#16233a' : '#141a26'}
+              stroke={n.kind === 'elevator' ? C.blue : C.roomLine}
+              strokeWidth={1.1}
+            />
+            <text x={X(n.x)} y={Y(n.y) + 4} textAnchor="middle" fill={n.kind === 'elevator' ? '#93c5fd' : '#8a94a8'} fontSize={11} fontWeight={700}>
+              {n.kind === 'elevator' ? '⇅' : '≡'}
+            </text>
+          </g>
+        ))}
         {line && (
           <>
             <path d={path} fill="none" stroke={C.green} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" opacity={0.12} />

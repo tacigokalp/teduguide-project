@@ -22,6 +22,16 @@ body {
   animation: voicePulse 1.8s ease-out infinite;
 }
 
+@keyframes tgRouteFlow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+
+.tg-route {
+  animation: tgRouteFlow 1.2s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

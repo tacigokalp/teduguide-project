@@ -62,7 +62,7 @@ const MENU: { to: string; key: string; icon: IconName; end?: boolean }[] = [
   { to: '/', key: 'home', icon: 'home', end: true },
   { to: '/map', key: 'map', icon: 'map' },
   { to: '/navigate', key: 'navigate', icon: 'nav' },
-  { to: '/search', key: 'search', icon: 'search' },
+  { to: '/settings', key: 'settings', icon: 'settings' },
 ];
 
 /** The prototype's tab bar: Home · Map · Navigate · Search. */
