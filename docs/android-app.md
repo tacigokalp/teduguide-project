@@ -15,7 +15,7 @@ The workflow runs on every change under `frontend/` and can also be started by h
 | Repository variable `VITE_API_URL` | APK uses |
 |---|---|
 | not set (today) | the built-in test data (same as `npm run build:mock`) |
-| `https://<backend>/api/v1` | the real backend (Area A). The backend must allow the origin `https://localhost` (CORS), because that is the page's address inside the app. |
+| `https://<backend>/api/v1` | hybrid, like the website: the endpoints in `VITE_LIVE_ENDPOINTS` (e.g. `health,search,query,route,nav-graph`) come from the real backend (Area A), the rest (position, admin) from the built-in test data, because the backend has no `/position`. The workflow sets `VITE_USE_MOCK=1` for this. The backend must allow the origin `https://localhost` (CORS), because that is the page's address inside the app. |
 
 `VITE_LIVE_ENDPOINTS` works the same way as on the website (hybrid mode).
 
