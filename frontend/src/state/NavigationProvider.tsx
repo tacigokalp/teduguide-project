@@ -30,6 +30,8 @@ interface NavContext {
   position: Position | null;
   positionSource: PositionSource | null;
   accuracyM: number | null;
+  /** The room the user picked as the start (room list), shown as the route's start. null for WiFi, QR or a map tap. */
+  startRoom: string | null;
   /** Ask for a route to `loc`. Returns false if we do not know where the user is yet. */
   goTo: (loc: Location) => Promise<boolean>;
   start: () => void;
@@ -38,7 +40,7 @@ interface NavContext {
   reset: () => void;
   retry: () => void;
   useLastRoute: () => Promise<boolean>;
-  setManualPosition: (p: Position) => void;
+  setManualPosition: (p: Position, roomCode?: string) => void;
   scanQr: (payload: string) => Promise<void>;
   simulateWalk: (opts?: { intervalMs?: number; noiseM?: number }) => void;
   stopTracking: () => void;
@@ -53,6 +55,7 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
   const [position, setPosition] = useState<Position | null>(null);
   const [positionSource, setPositionSource] = useState<PositionSource | null>(null);
   const [accuracyM, setAccuracyM] = useState<number | null>(null);
+  const [startRoom, setStartRoom] = useState<string | null>(null);
 
   const graph = useRef<Indexed | null>(null);
   const tracker = useRef<TrackerState>(initialTracker);
@@ -90,6 +93,8 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
       setPositionSource(fix.method);
       setAccuracyM(fix.accuracyM);
       const { state: s, destination: dest } = latest.current;
+      // a new WiFi fix before navigating means the user is somewhere else now: forget the picked room
+      if (fix.method === 'wifi' && s.status !== 'NAVIGATING' && s.status !== 'REROUTING') setStartRoom(null);
       if ((s.status === 'NAVIGATING' || s.status === 'REROUTING') && s.route) {
         const res = track(tracker.current, { ...fix, position: snapped.position }, s.route, s.stepIndex);
         tracker.current = res.tracker;
@@ -174,6 +179,7 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
       position,
       positionSource,
       accuracyM,
+      startRoom,
       goTo,
       start: () => {
         tracker.current = initialTracker;
@@ -199,9 +205,13 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
         dispatch({ type: 'ROUTE_RECEIVED', route: saved.route });
         return true;
       },
-      setManualPosition: (p) => positioning.selectPoint(p),
+      setManualPosition: (p, roomCode) => {
+        setStartRoom(roomCode ?? null);
+        positioning.selectPoint(p);
+      },
       scanQr: async (payload) => {
         // a QR scan is one fix, not a running provider: deliver it directly
+        setStartRoom(null);
         positioning.accept(await qr.current.scan(payload));
       },
       simulateWalk: (opts) => {
@@ -210,7 +220,7 @@ export function NavigationProvider({ children, building = 'D' }: { children: Rea
       },
       stopTracking: () => positioning.use('manual'),
     }),
-    [state, destination, position, positionSource, accuracyM, goTo, requestRoute, positioning, building],
+    [state, destination, position, positionSource, accuracyM, startRoom, goTo, requestRoute, positioning, building],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

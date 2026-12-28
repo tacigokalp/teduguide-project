@@ -292,10 +292,11 @@ export function NavigateScreen({ block = "D" }: { block?: string }) {
             onFloorChange={setViewFloor}
             block={block}
             follow={navigating}
+            startCode={nav.startRoom}
             className="h-[340px]"
           />
 
-          <RouteTimeline route={route} destinationCode={destination.code} />
+          <RouteTimeline route={route} destinationCode={destination.code} startCode={nav.startRoom} />
 
           <div className="grid grid-cols-3 gap-2">
             <Stat
@@ -552,21 +553,24 @@ function nearestRoomCode(route: Route): string | null {
 function RouteTimeline({
   route,
   destinationCode,
+  startCode,
 }: {
   route: Route;
   destinationCode: string;
+  /** the room the user picked; the nearest room is only a guess for WiFi, QR or a map tap */
+  startCode?: string | null;
 }) {
   const { t } = useTranslation();
   const nodes = useMemo(
     () =>
-      summariseRoute(route, nearestRoomCode(route), destinationCode, {
+      summariseRoute(route, startCode ?? nearestRoomCode(route), destinationCode, {
         start: t("navigate.tl.start"),
         end: t("navigate.tl.end"),
         corridor: t("navigate.tl.corridor"),
         stairs: t("navigate.tl.stairs"),
         lift: t("navigate.tl.lift"),
       }),
-    [route, destinationCode, t],
+    [route, destinationCode, startCode, t],
   );
   return (
     <ol

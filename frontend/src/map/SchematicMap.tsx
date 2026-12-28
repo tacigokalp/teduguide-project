@@ -68,9 +68,11 @@ export interface SchematicMapProps {
   follow?: boolean;
   /** Compass heading (degrees from north) for the direction arrow, or null. */
   heading?: number | null;
+  /** The room the user picked as the start; without it the room around the dot is used. */
+  startCode?: string | null;
 }
 
-export function SchematicMap({ floor, route, position, destination, rooms = [], onRoomSelect, onMapClick, follow = false, heading = null }: SchematicMapProps) {
+export function SchematicMap({ floor, route, position, destination, rooms = [], onRoomSelect, onMapClick, follow = false, heading = null, startCode: pickedStart = null }: SchematicMapProps) {
   const { t, i18n } = useTranslation();
   const C = THEMES[useContext(SettingsContext)?.settings.mapTheme ?? 'blueprint'] ?? THEMES.blueprint;
   const tr = i18n.language.startsWith('tr');
@@ -204,10 +206,12 @@ export function SchematicMap({ floor, route, position, destination, rooms = [], 
     return [Math.min(...boxes.map((b) => b[0])) - 1.5, Math.min(...boxes.map((b) => b[1])) - 1.5, Math.max(...boxes.map((b) => b[2])) + 1.5, Math.max(...boxes.map((b) => b[3])) + 1.5] as Box;
   }, [shapes]);
   const startCode = useMemo(() => {
-    if (!youHere || !line || !shapes) return null;
+    if (!youHere || !line) return null;
+    if (pickedStart) return pickedStart;
+    if (!shapes) return null;
     const inside = Object.entries(shapes.rooms).find(([, b]) => youHere.x >= b[0] - 1 && youHere.x <= b[2] + 1 && youHere.y >= b[1] - 1 && youHere.y <= b[3] + 1);
     return inside?.[0] ?? null;
-  }, [youHere, line, shapes]);
+  }, [youHere, line, shapes, pickedStart]);
   const path = line ? line.map(([x, y], i) => `${i ? 'L' : 'M'} ${X(x).toFixed(1)} ${Y(y).toFixed(1)}`).join(' ') : '';
 
   return (

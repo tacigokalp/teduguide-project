@@ -91,3 +91,19 @@ describe('E2E-POS-001 QR sticker link', () => {
     await waitFor(() => expect(screen.queryByRole('heading', { name: 'Where are you?' })).not.toBeInTheDocument());
   });
 });
+
+describe('the start is the room the user picked (B-12)', () => {
+  it('picking D026 from the room list shows D026 as the start, not the nearby cafeteria D0-13', async () => {
+    renderApp('/search?q=D232');
+    const list = await screen.findByRole('region', { name: /1 place/ });
+    fireEvent.click(within(list).getByRole('button', { name: 'Navigate to D232' }));
+    expect(await screen.findByRole('heading', { name: 'Where are you?' })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Filter rooms'), { target: { value: 'D026' } });
+    fireEvent.click(await screen.findByRole('button', { name: /D026/ }));
+
+    expect(await screen.findByText('Route preview', {}, { timeout: 3000 })).toBeInTheDocument();
+    const timeline = screen.getByRole('list', { name: 'Route overview' });
+    expect(within(timeline).getByText('D026')).toBeInTheDocument();
+    expect(within(timeline).queryByText('D0-13')).toBeNull();
+  });
+});

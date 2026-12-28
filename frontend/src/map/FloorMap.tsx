@@ -154,6 +154,8 @@ export interface FloorMapProps {
   plan?: boolean;
   /** Navigation: keep the map on you while you walk. */
   follow?: boolean;
+  /** The room the user picked as the start, so the map and the route list name the same room. */
+  startCode?: string | null;
 }
 
 export function FloorMap({
@@ -174,6 +176,7 @@ export function FloorMap({
   allow3d = true,
   plan = false,
   follow = false,
+  startCode = null,
 }: FloorMapProps) {
   const { t, i18n } = useTranslation();
   const tr = i18n.language.startsWith('tr');
@@ -208,11 +211,11 @@ export function FloorMap({
   return (
     <div data-map-theme={theme} className={`relative overflow-hidden rounded-[14px] border border-line bg-bg2 ${className}`} data-testid="floor-map">
       {view === 'simple' ? (
-        <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} follow={follow} heading={heading} />
+        <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} follow={follow} heading={heading} startCode={startCode} />
       ) : view === '3d' ? (
         <ErrorBoundary
           fallback={
-            <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} follow={follow} heading={heading} />
+            <SchematicMap floor={floor} route={route} position={position} destination={destination} rooms={rooms} onRoomSelect={onRoomSelect} onMapClick={onMapClick} follow={follow} heading={heading} startCode={startCode} />
           }
         >
           <Suspense fallback={<p className="flex h-full items-center justify-center font-mono text-xs text-text2">{t('common.loading')}</p>}>
