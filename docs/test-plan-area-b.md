@@ -178,7 +178,7 @@ NLP, route planner, schemas and CORS are the real code), started locally on port
 | UT-UI-003 | Search screen with the mock API | Vitest | **Pass** (4) |
 | UT-UI-004 | Route layer on the map | Vitest | **Pass** (7) |
 | UT-UI-005 | Navigation reducer table | Vitest | **Pass** (70) |
-| UT-DATA-001 | graph_check on the D-block graph (all 7 floors, 356 nodes, 367 edges; D032 -> D232 exists) | `tools/graph_check.py` | **Pass** |
+| UT-DATA-001 | graph_check on the D-block graph (all 7 floors, 358 nodes, 370 edges; D032 -> D232 exists) | `tools/graph_check.py` | **Pass** |
 | UT-DATA-002 | Room extraction from the PDFs | pytest | **Pass** (16) |
 | UT-POS-004 | Map matching (snap to corridor) | Vitest | **Pass** (16 in the file, incl. QR payloads and entrance stickers) |
 | E2E-NAV-001 | Search -> choose result -> its page | Vitest flow, mock **and live** | **Pass** (mock + live) |
