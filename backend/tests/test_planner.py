@@ -210,6 +210,13 @@ def test_db014_to_db018_is_23_metres(d_block):
     assert path.length_m == pytest.approx(23, abs=0.1)
 
 
+def test_ground_floor_route_goes_through_the_open_hall(d_block):
+    # The path through the hall was missing, so the route went around it (96.3).
+    graph, door = d_block
+    path = plan_route(graph, door["D026"], door["D232"])
+    assert path.length_m == pytest.approx(73.3, abs=0.1)
+
+
 @pytest.mark.parametrize("accessible", [False, True])
 def test_same_cost_as_networkx_on_the_d_block(d_block, accessible):
     graph, door = d_block

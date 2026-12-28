@@ -47,7 +47,7 @@ python ../tools/build_seed.py
 clear                       # the string with the password was on the screen
 ```
 
-`read` waits for you to paste: press Enter only after pasting. The output lists the row counts (26.12.2026: 7 floors, 356 nav_nodes, 367 nav_edges, 125 locations, 7 people). It takes about a minute over the internet.
+`read` waits for you to paste: press Enter only after pasting. The output lists the row counts (28.12.2026: 7 floors, 358 nav_nodes, 370 nav_edges, 125 locations, 7 people). It takes about a minute over the internet.
 If the map data changed later, restart the service on Render afterwards (*Manual Deploy* → *Restart service*), because the server keeps the walking map in memory.
 
 ## 4. Frontend on Vercel
@@ -84,7 +84,7 @@ curl "https://teduguide-api.onrender.com/api/v1/locations/search?q=D232"
 Then open the site, search "D232" and watch Render → *Logs* → *Live tail*: a line `"POST /api/v1/query HTTP/1.1" 200 OK` must appear (the typed text is never in the log, A-19).
 Note: the Diagnostics screen of the app shows the test data in hybrid mode, because its requests do not carry the live header. Use the log instead.
 
-Result on 26.12.2026: passed. From Turkey, one search or `/query` takes about 70-80 ms (a few ms on a laptop); D032 → D232 gives 111.7 m. With 100 users at once: [perf/README.md](perf/README.md).
+Result on 26.12.2026: passed. From Turkey, one search or `/query` takes about 70-80 ms (a few ms on a laptop); D032 → D232 gave 111.7 m (88.7 m since the hall path was added on 28.12). With 100 users at once: [perf/README.md](perf/README.md).
 
 ## Known limits of the free plans
 
