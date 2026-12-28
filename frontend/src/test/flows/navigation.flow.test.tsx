@@ -105,5 +105,9 @@ describe('the start is the room the user picked (B-12)', () => {
     const timeline = screen.getByRole('list', { name: 'Route overview' });
     expect(within(timeline).getByText('D026')).toBeInTheDocument();
     expect(within(timeline).queryByText('D0-13')).toBeNull();
+    // the map names the start room in the preview, but not while walking (the dot moves away from it)
+    expect(await screen.findByText('D026 → START')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Start' }));
+    await waitFor(() => expect(screen.queryByText('D026 → START')).toBeNull());
   });
 });
