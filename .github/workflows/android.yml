@@ -6,7 +6,9 @@ name: Android APK
 #
 # Which data the APK uses:
 #   - repository variable VITE_API_URL not set  -> built-in test data (same as `npm run build:mock`)
-#   - VITE_API_URL set (Settings -> Variables)  -> the real backend, e.g. https://<render-app>/api/v1
+#   - VITE_API_URL set (Settings -> Variables)  -> hybrid, like the website: the endpoints in VITE_LIVE_ENDPOINTS
+#     go to the real backend (e.g. https://<render-app>/api/v1), the rest (position, admin) stay on the test data,
+#     because the backend has no /position. Without VITE_USE_MOCK=1 the room-list position would fail.
 on:
   push:
     paths: ["frontend/**", ".github/workflows/android.yml"]
@@ -26,6 +28,7 @@ jobs:
     env:
       VITE_API_URL: ${{ vars.VITE_API_URL }}
       VITE_LIVE_ENDPOINTS: ${{ vars.VITE_LIVE_ENDPOINTS }}
+      VITE_USE_MOCK: '1'
     steps:
       - uses: actions/checkout@v4
 
