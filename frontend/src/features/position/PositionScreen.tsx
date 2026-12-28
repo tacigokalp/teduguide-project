@@ -52,7 +52,7 @@ export function PositionScreen({ block = 'D' }: { block?: string }) {
     setError(null);
     try {
       const res = await api.position({ method: 'manual', manual: { locationId: l.locationId }, qrPayload: null, rssi: null });
-      nav.setManualPosition(res.position);
+      nav.setManualPosition(res.position, l.code);
       await done();
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
