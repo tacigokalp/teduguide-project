@@ -48,6 +48,7 @@ clear                       # the string with the password was on the screen
 ```
 
 `read` waits for you to paste: press Enter only after pasting. The output lists the row counts (28.12.2026: 7 floors, 358 nav_nodes, 370 nav_edges, 125 locations, 7 people). It takes about a minute over the internet.
+**Careful (A-18):** this writes the names, offices and other details from the file over what an admin changed in the app. Copy such changes into the data file first.
 If the map data changed later, restart the service on Render afterwards (*Manual Deploy* → *Restart service*), because the server keeps the walking map in memory.
 
 ## 4. Frontend on Vercel

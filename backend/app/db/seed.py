@@ -69,6 +69,15 @@ def validate_seed(data: dict[str, Any]) -> None:
             raise ValueError(f"person {person['full_name']}: unknown office {person['office']}")
 
 
+def location_search_text(code: str, name: str, name_tr: str | None) -> str:
+    """The same function that folds the user's search text (A-05). Also used by A-18."""
+    return fold_tr(f"{code} {name} {name_tr or ''}")
+
+
+def person_search_text(title: str | None, full_name: str) -> str:
+    return fold_tr(f"{title or ''} {full_name}")
+
+
 def _point(x: float, y: float) -> WKTElement:
     return WKTElement(f"POINT({x} {y})", srid=0)
 
@@ -151,8 +160,7 @@ async def seed(session: AsyncSession, data: dict[str, Any]) -> None:
             "geom": _point(loc["x"], loc["y"]),
             "door_node_id": node_ids.get(loc.get("door", "")),
             "is_accessible": loc["accessible"],
-            # The same function that will fold the user's search text (A-05).
-            "search_text": fold_tr(f"{loc['code']} {loc['name']} {loc.get('name_tr') or ''}"),
+            "search_text": location_search_text(loc["code"], loc["name"], loc.get("name_tr")),
         }
         location_ids[loc["code"]] = await _upsert(session, Location, values, [Location.code])
 
@@ -167,7 +175,7 @@ async def seed(session: AsyncSession, data: dict[str, Any]) -> None:
             "email": person.get("email"),
             "office_hours": person.get("office_hours"),
             "location_id": location_ids[person["office"]],
-            "search_text": fold_tr(f"{person.get('title') or ''} {person['full_name']}"),
+            "search_text": person_search_text(person.get("title"), person["full_name"]),
         }
         found = await session.scalar(
             select(Person.id).where(Person.full_name == person["full_name"])
