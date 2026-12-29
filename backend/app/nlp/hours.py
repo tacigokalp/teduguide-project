@@ -116,6 +116,43 @@ def status_at(hours: Any, now: datetime) -> HoursStatus | None:
     return HoursStatus(False, opens_at=min(later) if later else None, intervals_today=tuple(today))
 
 
+def _day_problem(day: str, value: Any) -> str | None:
+    if _intervals(value) is None:
+        return f'"{day}" is not readable. Write for example "08:30-22:00" or "closed".'
+    return None
+
+
+def hours_problem(hours: dict[str, Any]) -> str | None:
+    """What is wrong with hours an admin typed (A-18)? None = we can read all of it.
+
+    Reading is forgiving (see the top of this file), but saving is strict: otherwise a typo
+    would be stored silently and the place would have "no hours known".
+    """
+    weekly = hours.get("weekly", {k: v for k, v in hours.items() if k != "exceptions"})
+    if not isinstance(weekly, dict):
+        return '"weekly" must be a list of days.'
+    if "weekly" in hours and set(hours) - {"weekly", "exceptions"}:
+        return 'Put every day inside "weekly".'
+    for name, value in weekly.items():
+        if _LONG.get(name.lower(), name.lower()) not in _DAYS:
+            return f'"{name}" is not a day. Use mon, tue, wed, thu, fri, sat, sun.'
+        if problem := _day_problem(name, value):
+            return problem
+    exceptions = hours.get("exceptions", [])
+    if not isinstance(exceptions, list):
+        return '"exceptions" must be a list.'
+    for exception in exceptions:
+        try:
+            day = date.fromisoformat(exception["date"]).isoformat()
+        except (TypeError, KeyError, ValueError):
+            return 'Every exception needs a "date" like "2026-12-25".'
+        if exception.get("closed") is True:
+            continue
+        if problem := _day_problem(day, exception.get("intervals")):
+            return problem
+    return None
+
+
 def format_time(value: time) -> str:
     return f"{value.hour:02d}:{value.minute:02d}"
 

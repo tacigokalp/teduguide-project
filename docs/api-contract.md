@@ -143,6 +143,7 @@ Two roles: **editor** (rooms, people, hours) and **admin** (everything).
 | `/admin/refresh` | POST | anyone with a refresh token | get a new token without the password |
 | `/admin/locations` | GET, POST | editor | list rooms, add a room |
 | `/admin/locations/{id}` | PUT, DELETE | editor | change or delete a room |
+| `/admin/people` | GET | editor | list people |
 | `/admin/people/{id}` | PUT | editor | change a person |
 | `/admin/hours/{locationId}` | PUT | editor | change opening hours |
 | `/admin/graph/import` | POST | admin | load a new walking map |
@@ -159,7 +160,19 @@ Every change is saved in an audit log. No token → `401`. Wrong role → `403`.
 - After that, `POST /admin/refresh` with `{"refreshToken": "kX3..."}` gives a new pair in the same shape. A refresh token works **once** and for 7 days at most.
 - A wrong password and an unknown user give the same answer: `401 INVALID_CREDENTIALS`. More than 5 tries in a minute: `429 RATE_LIMITED`.
 
-**Audit log (A-17, built).** `GET /admin/audit` gives the newest 100 changes: `[{"id": 1, "adminId": "taci", "action": "update", "table": "locations", "recordId": 123, "performedAt": "2026-12-29T19:00:00Z", "diff": {}}]`. `adminId` is the username, or `"deleted"` if the account is gone. It stays empty until A-18 writes changes.
+**Audit log (A-17, built).** `GET /admin/audit` gives the newest 100 changes: `[{"id": 1, "adminId": "taci", "action": "update", "table": "locations", "recordId": 123, "performedAt": "2026-12-29T19:00:00Z", "diff": {}}]`. `adminId` is the username, or `"deleted"` if the account is gone. `diff` is `{"before": {...}, "after": {...}}` with only the fields that changed.
+
+**Rooms (A-18, built).** An admin Location is a Location plus `nameTr` and `openingHours` (both can be `null`).
+- `PUT /admin/locations/{id}`: send only what changes: `name`, `nameTr`, `type`, `accessible`. The code, the floor and the place on the map belong to the map data and cannot be changed here (`400`).
+- `type` is one of `classroom`, `lab`, `amphi`, `studio`, `meeting`, `office`, `facility`, `wc`.
+- `POST /admin/locations`: `{"code": "D299", "name": "...", "type": "office", "building": "D", "floor": 2}`, optional `nameTr`, `x` and `y` (metres), `accessible`, `openingHours`. Answer `201`. A code that exists: `409 CONFLICT`. Search finds the new room, but there is no route to it until it has a door on the walking map.
+- `DELETE /admin/locations/{id}`: `204`. The room is hidden, not erased; a `POST` with the same code brings it back.
+
+**Opening hours (A-18, built).** `PUT /admin/hours/{locationId}` with the hours themselves: `{"mon": "08:30-22:00", "sun": "closed"}`. Days are `mon` to `sun`; a day that is missing means closed. `{}` means "hours not known". `{"Mon-Fri": "..."}` is **not** accepted (`400`; the reason is in `details.errors[0].msg`).
+
+**People (A-18, built).** An admin Person is a Person plus `room`, the code of the office. `PUT /admin/people/{id}`: send only what changes: `fullName`, `title`, `role`, `department`, `faculty`, `email`, `officeHours`, `room` (`"D215"`, or `null` for no office). An unknown room: `404`.
+
+Every change is visible in `/locations/search` and `/query` at once, without a restart.
 
 ## 3. Who builds what
 

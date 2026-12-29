@@ -15,11 +15,13 @@ from app.nlp.llm import OllamaIntentParser
 from app.nlp.service import NlpService
 
 _service: NlpService | None = None
+_changes = 0  # how many times the data changed since the server started
 
 
 async def get_nlp(repo: Annotated[CampusRepository, Depends(get_repository)]) -> NlpService:
     global _service
     if _service is None:
+        seen = _changes
         locations = await repo.all_location_records()
         people = await repo.all_person_records()
         index = CampusIndex(locations, people)
@@ -32,11 +34,14 @@ async def get_nlp(repo: Annotated[CampusRepository, Depends(get_repository)]) ->
         service = NlpService(index, llm)
         if not locations:
             return service  # the database is still empty: look again next time
+        if seen != _changes:
+            return service  # an admin saved something while we were reading: do not keep it
         _service = service
     return _service
 
 
 def forget_nlp() -> None:
     """Call this after places or people changed in the database (A-18 admin edits)."""
-    global _service
+    global _service, _changes
     _service = None
+    _changes += 1
