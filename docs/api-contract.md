@@ -53,7 +53,7 @@ Example of a list: `[Location, Location]` means "a list with two rooms in it".
 ```json
 {"error": {"code": "ROUTE_NOT_FOUND", "message": "No route found.", "details": {}}}
 ```
-Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged in), `FORBIDDEN` (403, no permission), `NOT_FOUND` (404), `ROUTE_NOT_FOUND` (404), `NO_ACCESSIBLE_ROUTE` (409), `POSITION_OFF_GRAPH` (422), `GRAPH_VERSION_MISMATCH` (409), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500).
+Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged in), `FORBIDDEN` (403, no permission), `NOT_FOUND` (404), `ROUTE_NOT_FOUND` (404), `NO_ACCESSIBLE_ROUTE` (409), `POSITION_OFF_GRAPH` (422), `GRAPH_VERSION_MISMATCH` (409), `RATE_LIMITED` (429), `INTERNAL_ERROR` (500). Admin login only: `INVALID_CREDENTIALS` (401), `INVALID_REFRESH` (401), `ADMIN_LOGIN_OFF` (503, the server has no safe `JWT_SECRET`).
 
 **General rules:** all addresses start with `/api/v1`. Data is JSON. Field names are written like `locationId` (camelCase). Only the `/admin/...` addresses need a login token; everyone else (guests) needs no login. The server **never saves or logs** a user's position or question.
 
@@ -140,6 +140,7 @@ Two roles: **editor** (rooms, people, hours) and **admin** (everything).
 | Address | Method | Who | What |
 |---|---|---|---|
 | `/admin/login` | POST | anyone | log in, get a token (max 5 tries per minute) |
+| `/admin/refresh` | POST | anyone with a refresh token | get a new token without the password |
 | `/admin/locations` | GET, POST | editor | list rooms, add a room |
 | `/admin/locations/{id}` | PUT, DELETE | editor | change or delete a room |
 | `/admin/people/{id}` | PUT | editor | change a person |
@@ -149,6 +150,16 @@ Two roles: **editor** (rooms, people, hours) and **admin** (everything).
 | `/admin/audit` | GET | admin | who changed what and when |
 
 Every change is saved in an audit log. No token → `401`. Wrong role → `403`. (The full list is in Project.md §10.4; we add details when we build each one.)
+
+**Login (A-17, built).** `POST /admin/login` with `{"username": "...", "password": "..."}` gives:
+```json
+{"accessToken": "eyJ...", "refreshToken": "kX3...", "expiresIn": 900}
+```
+- Send the access token with every admin request: `Authorization: Bearer eyJ...`. It works for 15 minutes (`expiresIn` is in seconds).
+- After that, `POST /admin/refresh` with `{"refreshToken": "kX3..."}` gives a new pair in the same shape. A refresh token works **once** and for 7 days at most.
+- A wrong password and an unknown user give the same answer: `401 INVALID_CREDENTIALS`. More than 5 tries in a minute: `429 RATE_LIMITED`.
+
+**Audit log (A-17, built).** `GET /admin/audit` gives the newest 100 changes: `[{"id": 1, "adminId": "taci", "action": "update", "table": "locations", "recordId": 123, "performedAt": "2026-12-29T19:00:00Z", "diff": {}}]`. `adminId` is the username, or `"deleted"` if the account is gone. It stays empty until A-18 writes changes.
 
 ## 3. Who builds what
 
