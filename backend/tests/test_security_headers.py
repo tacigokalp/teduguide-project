@@ -1,11 +1,21 @@
 """A-19: every answer carries the security headers. No database needed."""
 
+import pytest
 from fastapi.testclient import TestClient
 
+from app.api.v1 import health
 from app.core.security import API_ONLY, HEADERS
 from app.main import app
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def no_database(monkeypatch):
+    async def unknown():
+        return "unknown"
+
+    monkeypatch.setattr(health, "radio_map_state", unknown)
 
 
 def test_api_answers_have_all_headers():

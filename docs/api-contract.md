@@ -62,7 +62,8 @@ Codes: `VALIDATION_ERROR` (400, wrong request), `UNAUTHORIZED` (401, not logged 
 ### 2.1 Is the server alive?
 `GET /api/v1/health`
 - You send: nothing.
-- You get: `{"status": "ok", "version": "0.1.0", "db": "ok"}`
+- You get: `{"status": "ok", "version": "0.1.0", "radioMap": "missing"}`
+- `radioMap`: `ok`, `missing` (no WiFi map is published: use QR or manual position) or `unknown` (the database did not answer). `status` stays `ok` in all three cases.
 - Used by: hosting, the demo-day check.
 
 ### 2.2 Search for a room or a person
@@ -147,7 +148,7 @@ Two roles: **editor** (rooms, people, hours) and **admin** (everything).
 | `/admin/people/{id}` | PUT | editor | change a person |
 | `/admin/hours/{locationId}` | PUT | editor | change opening hours |
 | `/admin/graph/import` | POST | admin | load a new walking map |
-| `/admin/recalibrate` | POST | admin | build and publish a new WiFi map |
+| `/admin/recalibrate` | POST | admin | check and publish a new WiFi map |
 | `/admin/audit` | GET | admin | who changed what and when |
 
 Every change is saved in an audit log. No token → `401`. Wrong role → `403`. (The full list is in Project.md §10.4; we add details when we build each one.)
@@ -173,6 +174,11 @@ Every change is saved in an audit log. No token → `401`. Wrong role → `403`.
 **People (A-18, built).** An admin Person is a Person plus `room`, the code of the office. `PUT /admin/people/{id}`: send only what changes: `fullName`, `title`, `role`, `department`, `faculty`, `email`, `officeHours`, `room` (`"D215"`, or `null` for no office). An unknown room: `404`.
 
 Every change is visible in `/locations/search` and `/query` at once, without a restart.
+
+**WiFi map (A-20, built).** `POST /admin/recalibrate?public=true` (role admin) with the file `radio_map_gp.json` that `tools/train_positioning.py` makes on a laptop. The server does not build the map from the survey itself. `public=true` is required: after this **anyone** can download the map with its WiFi ids, so the team must agree first.
+- The map becomes active only if it is not clearly worse than the active one: floor accuracy at most 2 points lower and median error at most 10% higher. The numbers are the ones in the file (`metrics`); the server does not measure them again.
+- Answer: `{"version": "...", "building": "D", "previousVersion": null, "metrics": {"floorAcc": 1.0, "medianM": 2.99, "p90M": 5.59}}`. Too bad: `409 WORSE_RADIO_MAP`, and the old map stays active. `&force=true` skips the comparison. A broken file: `400`.
+- Old versions are kept. Sending an old file again brings that version back (same check).
 
 ## 3. Who builds what
 

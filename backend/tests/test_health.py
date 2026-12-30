@@ -1,10 +1,20 @@
 """UT-API-001: GET /api/v1/health answers 200 {"status": "ok"}."""
 
+import pytest
 from fastapi.testclient import TestClient
 
+from app.api.v1 import health
 from app.main import app
 
 client = TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def no_database(monkeypatch):
+    async def unknown():
+        return "unknown"
+
+    monkeypatch.setattr(health, "radio_map_state", unknown)
 
 
 def test_health_ok():
